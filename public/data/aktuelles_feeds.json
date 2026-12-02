@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-23T17:27:34.856631+00:00",
+  "generatedAt": "2026-12-02T00:42:12.639443+00:00",
   "lastUpdated": {
-    "news": "2026-11-23T17:27:34.856631+00:00",
-    "events": "2026-11-17T22:48:13.601154+00:00",
-    "blogs": "2026-11-17T22:48:13.601154+00:00"
+    "news": "2026-12-02T00:42:12.639443+00:00",
+    "events": "2026-12-02T00:42:12.639443+00:00",
+    "blogs": "2026-12-02T00:42:12.639443+00:00"
   },
   "news": [
     {
@@ -133,100 +133,76 @@
   "events": [],
   "blogs": [
     {
-      "id": "sdub-bca8a4b64c",
-      "title": "DuB Essentials Nr. 4: Islamische Perspektiven für den interreligiösen Dialog",
-      "date": "2026-09-17T16:05:34+00:00",
-      "author": "Stiftung Dialog und Bildung",
-      "partnerName": "Stiftung Dialog und Bildung",
-      "partnerUrl": "https://sdub.de/",
-      "category": "Dialog",
-      "image": "https://sdub.de/wp-content/uploads/2026/09/4-dub-essentials-_1-721x1024.jpeg",
-      "excerpt": "In der vierten Ausgabe dieser Reihe widmen wir uns dem Text „Islamische Perspektiven für den interreligiösen Dialog: Die Stimme von Fethullah Gülen“ des Religionswissenschaftlers Douglas Pratt. Dieser Beitrag bietet ein…",
-      "link": "https://sdub.de/dub-essentials-nr-4-islamische-perspektiven/"
-    },
-    {
-      "id": "fidev-8d087f3cce",
-      "title": "Filmempfehlung: „Gazelle“ – Ein eindringlicher Blick auf Exil, Warten und Identität",
-      "date": "2026-09-17T14:56:39+00:00",
+      "id": "fidev-eefddf9deb",
+      "title": "Herbst - Entdeckungsreisen 2026",
+      "date": "2026-11-17T13:53:05+00:00",
       "author": "Forum für Interkulturellen Dialog",
       "partnerName": "Forum für Interkulturellen Dialog",
       "partnerUrl": "https://www.fidev.org/",
       "category": "Integration",
-      "image": "https://static.wixstatic.com/media/2d6f92_f374a79243514690a76cc73b69130bd9~mv2.png/v1/fit/w_1000,h_646,al_c,q_80/file.png",
-      "excerpt": "Als Forum für Interkulturellen Dialog e.V. setzen wir uns seit vielen Jahren für Dialogräume ein, die persönliche Geschichten von Migration, Flucht und gesellschaftlichem Ankommen sichtbar machen. Mit großer Freude möch…",
-      "link": "https://www.fidev.org/post/filmempfehlung-gazelle-ein-eindringlicher-blick-auf-exil-warten-und-identit%C3%A4t"
+      "image": "https://static.wixstatic.com/media/2d6f92_610d253a46424c57a66a311aefc51031~mv2.jpg/v1/fit/w_925,h_520,al_c,q_80/file.png",
+      "excerpt": "Junge Menschen mit Migrations- und Fluchterfahrung entdeckten im Rahmen der Herbst-Entdeckungsreisen 2026 Europa mit dem Zug – kostenlos und selbstgestaltet! Die Herbst-Entdeckungsreisen 2026 ermöglichten 25 jungen Mens…",
+      "link": "https://www.fidev.org/post/herbst-entdeckungsreisen-2026"
     },
     {
-      "id": "fidev-b0ae247724",
-      "title": "Tage des Exils - Beeing a Refugee",
-      "date": "2026-09-17T11:17:15+00:00",
+      "id": "fidev-b712540919",
+      "title": "Seit 2002 für Dialog, Demokratie und Zusammenhalt in Frankfurt",
+      "date": "2026-11-17T08:08:14+00:00",
       "author": "Forum für Interkulturellen Dialog",
       "partnerName": "Forum für Interkulturellen Dialog",
       "partnerUrl": "https://www.fidev.org/",
       "category": "Dialog",
-      "image": "https://static.wixstatic.com/media/2d6f92_32f02e2406664668a1646bb7e27bbfdd~mv2.png/v1/fit/w_1000,h_486,al_c,q_80/file.png",
-      "excerpt": "Am 2. September 2026 veranstaltete das Forum für Interkulturellen Dialog e.V. (FID e.V.) im Rahmen der „Tage des Exils“ eine Filmvorführung des Dokumentarfilms „Being a Refugee“ der israelischen Regisseurin Dr. Nurit Ca…",
-      "link": "https://www.fidev.org/post/tage-des-exils-beeing-a-refugee"
+      "image": "https://static.wixstatic.com/media/a7ec0d_a7c5e519668f4fdd88a25d87335dfee5~mv2.png/v1/fit/w_1000,h_504,al_c,q_80/file.png",
+      "excerpt": "Seit 2002 engagiert sich FIDeV für interkulturellen Dialog, Demokratie und gesellschaftlichen Zusammenhalt in Frankfurt. Unsere Stellungnahme vom 17. November 2026.",
+      "link": "https://www.fidev.org/post/fidev-dialog-demokratie-zusammenhalt-frankfurt"
     },
     {
-      "id": "fidev-b2e5d82c32",
-      "title": "Nachbericht: Marktplatz der Initiativen in der Orangerie im Günthersburgpark",
-      "date": "2026-09-17T11:15:16+00:00",
-      "author": "Forum für Interkulturellen Dialog",
-      "partnerName": "Forum für Interkulturellen Dialog",
-      "partnerUrl": "https://www.fidev.org/",
+      "id": "sdub-04b61446da",
+      "title": "Nachruf auf Dr. Helmut Dinse: Ein Architekt der Bildung",
+      "date": "2026-11-13T13:00:00+00:00",
+      "author": "Stiftung Dialog und Bildung",
+      "partnerName": "Stiftung Dialog und Bildung",
+      "partnerUrl": "https://sdub.de/",
       "category": "Community",
-      "image": "https://static.wixstatic.com/media/2d6f92_6b1b1c671ce64c448ff4884a8471bb97~mv2.png/v1/fit/w_1000,h_562,al_c,q_80/file.png",
-      "excerpt": "Mit unserem Sommerfest in der Orangerie im Günthersburgpark haben wir gemeinnützige Initiativen aus Frankfurt und Umgebung zu einem „Marktplatz der Initiativen“ zusammengebracht und damit einen Raum geschaffen, in dem s…",
-      "link": "https://www.fidev.org/post/nachbericht-marktplatz-der-initiativen-in-der-orangerie-im-g%C3%BCnthersburgpark"
+      "image": "https://sdub.de/wp-content/uploads/2026/11/4093d4fa-eb97-4aee-8abc-48a3b3074461-320x427.jpg",
+      "excerpt": "Dr. Helmut Dinse, Pädagoge, Schulleiter und langjähriger Wegbegleiter, ist verstorben. Wir erinnern an einen Menschen, der Bildung nicht beschrieben, sondern gebaut hat. Wir erinnern an einen Menschen, der in den besten…",
+      "link": "https://sdub.de/nachruf-auf-dr-helmut-dinse/"
     },
     {
-      "id": "house-of-one-492923b1b2",
-      "title": "Bau mit an unserer ersten Laubhütte!",
-      "date": "2026-09-17T00:00:00+00:00",
-      "author": "House of One",
-      "partnerName": "House of One",
-      "partnerUrl": "https://house-of-one.org/",
+      "id": "fidev-f4a2567531",
+      "title": "AGORA Demokratiepreis 2026: Ein Abend für das demokratische Miteinander in Frankfurt",
+      "date": "2026-11-11T18:24:45+00:00",
+      "author": "Forum für Interkulturellen Dialog",
+      "partnerName": "Forum für Interkulturellen Dialog",
+      "partnerUrl": "https://www.fidev.org/",
       "category": "Dialog",
-      "image": "https://house-of-one.org/_next/image?url=&w=3840&q=75",
-      "excerpt": "Zum jüdischen Laubhüttenfest Sukkot baut das House of One in diesem Jahr zum ersten Mal eine eigene Laubhütte. Sie entsteht in jüdisch-muslimisch-chri... Weiterlesen",
-      "link": "https://house-of-one.org/news/bau-mit-unserer-ersten-laubhuette"
+      "image": "https://static.wixstatic.com/media/2d6f92_769752f8db3a47a99da22bf77379207d~mv2.jpeg/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+      "excerpt": "Mit der Verleihung des AGORA Demokratiepreises 2026 haben wir am 10. November im Festsaal des Historischen Museums Frankfurt Menschen und Initiativen geehrt, die sich Tag für Tag für Zusammenhalt und respektvollen Dialo…",
+      "link": "https://www.fidev.org/post/agora-demokratiepreis-2026-ein-abend-f%C3%BCr-das-demokratische-miteinander-in-frankfurt"
     },
     {
-      "id": "house-of-one-19e840629e",
-      "title": "House of One baut eine Laubhütte",
-      "date": "2026-09-04T00:00:00+00:00",
-      "author": "House of One",
-      "partnerName": "House of One",
-      "partnerUrl": "https://house-of-one.org/",
-      "category": "Dialog",
-      "image": "data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%27450%27%20height=%27250%27/%3e",
-      "excerpt": "Wir feiern Sukkot im House of One – und laden Dich ein, dabei zu sein Das Laubhüttenfest Sukkot zählt zu den wichtigsten Festen im jüdischen Kalender.... Weiterlesen",
-      "link": "https://house-of-one.org/news/house-one-baut-eine-laubhuette"
+      "id": "fidev-e53a4454b2",
+      "title": "Resilienz bei Jugendlichen stärken: Gemeinschaft, Mitbestimmung und neue Erfahrungen",
+      "date": "2026-11-07T11:33:39+00:00",
+      "author": "Forum für Interkulturellen Dialog",
+      "partnerName": "Forum für Interkulturellen Dialog",
+      "partnerUrl": "https://www.fidev.org/",
+      "category": "Jugend",
+      "image": "https://static.wixstatic.com/media/a7ec0d_f2e206c186bb462eb62e4d70a4d2761b~mv2.png/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+      "excerpt": "Resilienz ist keine angeborene Unverwundbarkeit. Vertrauensvolle Beziehungen, echte Beteiligung und zugängliche Gemeinschaft können Jugendliche im Alltag stärken.",
+      "link": "https://www.fidev.org/post/resilienz-jugendliche-gemeinschaft-mitbestimmung"
     },
     {
-      "id": "house-of-one-bc00b061c4",
-      "title": "Mendelssohn-Preis für Rabbiner Nachama",
-      "date": "2026-09-03T00:00:00+00:00",
-      "author": "House of One",
-      "partnerName": "House of One",
-      "partnerUrl": "https://house-of-one.org/",
-      "category": "Dialog",
-      "image": "data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%27450%27%20height=%27250%27/%3e",
-      "excerpt": "Andreas Nachama, Rabbiner im House of One und Gründungsmitglied der Stiftung, ist mit dem Moses-Mendelssohn-Preis des Landes Berlin 2026 ausgezeichnet... Weiterlesen",
-      "link": "https://house-of-one.org/news/mendelssohn-preis-fuer-rabbiner-nachama"
-    },
-    {
-      "id": "house-of-one-fc881ac030",
-      "title": "Helene Braun – die neue Stimme im House of One-Podcast",
-      "date": "2026-09-03T00:00:00+00:00",
-      "author": "House of One",
-      "partnerName": "House of One",
-      "partnerUrl": "https://house-of-one.org/",
-      "category": "Dialog",
-      "image": "data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%27450%27%20height=%27250%27/%3e",
-      "excerpt": "Wir sind aus der Sommerpause zurück – erholt und mit neuer Stimme in unserer Mitte: Helene Braun, alias Leni, ist die neue jüdische Stimme in unserer ... Weiterlesen",
-      "link": "https://house-of-one.org/news/helene-braun-die-neue-stimme-im-house-one-podcast"
+      "id": "sdub-56de427de0",
+      "title": "20 Jahre Hilfe, die ankommt: Time to Help e.V. feiert Jubiläum",
+      "date": "2026-11-04T15:40:52+00:00",
+      "author": "Stiftung Dialog und Bildung",
+      "partnerName": "Stiftung Dialog und Bildung",
+      "partnerUrl": "https://sdub.de/",
+      "category": "Community",
+      "image": "https://sdub.de/wp-content/uploads/2026/10/time_to_help_jubilaeumsgala_einladung1-1024x371.jpg",
+      "excerpt": "https://youtube.com/shorts/nVFZhlSUbAwhttps://www.youtube.com/watch?v=kmCKSUYx-L4 https://youtu.be/bZY02uoB4_4?si=I_Fnk_C5N6YmWCVw Berlin, 4. November 2026 Time to Help e.V. hat sein 20-jähriges Bestehen gefeiert. Rund…",
+      "link": "https://sdub.de/tth-20jahre-gala/"
     }
   ]
 }
