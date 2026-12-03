@@ -31,6 +31,7 @@ async function startServer() {
   app.use(
     helmet({
       frameguard: { action: "sameorigin" },
+      crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" },
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
@@ -42,6 +43,7 @@ async function startServer() {
             "https://challenges.cloudflare.com",
             "https://*.cloudflare.com",
             "https://*.firebaseapp.com",
+            "https://accounts.google.com",
             "https://*.jotform.com",
             "https://script.google.com",
             "https://script.googleusercontent.com",
@@ -64,6 +66,8 @@ async function startServer() {
           scriptSrc: [
             "'self'",
             "'unsafe-inline'",
+            "https://apis.google.com",
+            "https://www.gstatic.com",
             "https://*.jotform.com",
             "https://challenges.cloudflare.com",
             "https://*.cloudflare.com",
