@@ -13,6 +13,7 @@ const DEFAULT_FIREBASE_CONFIG = {
 };
 
 let apiKey = import.meta.env.VITE_FIREBASE_API_KEY || import.meta.env.VITE_API_KEY || "";
+export const isFirebaseConfigured = Boolean(apiKey && !apiKey.startsWith("AIzaSy_Placeholder"));
 
 if (!apiKey) {
   console.warn("VITE_FIREBASE_API_KEY is not set. Using a placeholder API key to prevent frontend runtime crashes.");
@@ -112,3 +113,4 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
   console.error('Firestore Error: ', JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
 }
+
