@@ -1,19 +1,59 @@
 [
   {
-    "id": "fidev-eefddf9deb",
-    "title": "Herbst - Entdeckungsreisen 2026",
-    "link": "https://www.fidev.org/post/herbst-entdeckungsreisen-2026",
-    "date": "2026-11-17T13:53:05+00:00",
+    "id": "sdub-90df3ec4a7",
+    "title": "DuB Essentials Nr. 5: Schulen bauen und Bildung ermöglichen",
+    "link": "https://sdub.de/dub-essentials-nr-5-schulen-bauen/",
+    "date": "2026-11-30T10:58:28+00:00",
+    "source_name": "Stiftung Dialog und Bildung",
+    "image_url": "https://sdub.de/wp-content/uploads/2026/11/essentials-5-cover.png",
+    "category": "Jugend",
+    "author": "Stiftung Dialog und Bildung",
+    "partnerName": "Stiftung Dialog und Bildung",
+    "partnerUrl": "https://sdub.de/",
+    "image": "https://sdub.de/wp-content/uploads/2026/11/essentials-5-cover.png",
+    "excerpt": "In der fünften Ausgabe der DuB Essentials widmen wir uns dem Text „Schulen bauen und Bildung ermöglichen – Bildungsziele der Hizmet-Bewegung“ der Soziologin Ursula Boos-Nünning. Er erschien erstmals 2015 in der dritten…",
+    "tags": [
+      "Jugend",
+      "DuB Zeitschrift",
+      "Islam"
+    ],
+    "external": true,
+    "sourceId": "sdub"
+  },
+  {
+    "id": "fidev-76e6e69de3",
+    "title": "Ausbildung der N.O.A.H.S.-Dialogbotschafter:innen abgeschlossen",
+    "link": "https://www.fidev.org/post/ausbildung-der-n-o-a-h-s-dialogbotschafter-innen-abgeschlossen",
+    "date": "2026-11-26T10:06:09+00:00",
     "source_name": "Forum für Interkulturellen Dialog",
-    "image_url": "https://static.wixstatic.com/media/2d6f92_610d253a46424c57a66a311aefc51031~mv2.jpg/v1/fit/w_925,h_520,al_c,q_80/file.png",
-    "category": "Integration",
+    "image_url": "https://static.wixstatic.com/media/2d6f92_b6d6bb80e6854738bef4c17d719bc14a~mv2.jpeg/v1/fit/w_1000,h_720,al_c,q_80/file.png",
+    "category": "Dialog",
     "author": "Forum für Interkulturellen Dialog",
     "partnerName": "Forum für Interkulturellen Dialog",
     "partnerUrl": "https://www.fidev.org/",
-    "image": "https://static.wixstatic.com/media/2d6f92_610d253a46424c57a66a311aefc51031~mv2.jpg/v1/fit/w_925,h_520,al_c,q_80/file.png",
-    "excerpt": "Junge Menschen mit Migrations- und Fluchterfahrung entdeckten im Rahmen der Herbst-Entdeckungsreisen 2026 Europa mit dem Zug – kostenlos und selbstgestaltet! Die Herbst-Entdeckungsreisen 2026 ermöglichten 25 jungen Mens…",
+    "image": "https://static.wixstatic.com/media/2d6f92_b6d6bb80e6854738bef4c17d719bc14a~mv2.jpeg/v1/fit/w_1000,h_720,al_c,q_80/file.png",
+    "excerpt": "Sieben neue Dialogbotschafterinnen sind startklar: Ab sofort bringen sie unser Workshopformat Im Oktober und November haben wir sieben Dialogbotschafter*innen für unser Projekt „N.O.A.H.S. – Das Leben einer Kichererbse“…",
     "tags": [
-      "Integration"
+      "Dialog"
+    ],
+    "external": true,
+    "sourceId": "fidev"
+  },
+  {
+    "id": "fidev-c191cbb737",
+    "title": "Frankfurter Team gewinnt FIDeV-Frauenvolleyballturnier",
+    "link": "https://www.fidev.org/post/frankfurter-team-gewinnt-fidev-frauenvolleyballturnier",
+    "date": "2026-11-26T10:05:58+00:00",
+    "source_name": "Forum für Interkulturellen Dialog",
+    "image_url": "https://static.wixstatic.com/media/2d6f92_c68eccad294b41748fbbeb62b2b5a00e~mv2.jpeg/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+    "category": "Community",
+    "author": "Forum für Interkulturellen Dialog",
+    "partnerName": "Forum für Interkulturellen Dialog",
+    "partnerUrl": "https://www.fidev.org/",
+    "image": "https://static.wixstatic.com/media/2d6f92_c68eccad294b41748fbbeb62b2b5a00e~mv2.jpeg/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+    "excerpt": "Spannende Ballwechsel, viel Teamgeist und Pizza zur Stärkung: Am 7. November 2026 haben fast 40 Spielerinnen aus der gesamten Rhein-Main-Region bei unserem Frauenvolleyballturnier um den Titel gespielt. Am Samstag, den…",
+    "tags": [
+      "Community"
     ],
     "external": true,
     "sourceId": "fidev"
@@ -139,6 +179,25 @@
     "sourceId": "sdub"
   },
   {
+    "id": "house-of-one-84b2aaafc1",
+    "title": "Interreligiöses Festkonzert in der Emmauskirche",
+    "link": "https://house-of-one.org/news/interreligioeses-festkonzert-der-emmauskirche",
+    "date": "2026-10-20T00:00:00+00:00",
+    "source_name": "House of One",
+    "image_url": "data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%27450%27%20height=%27250%27/%3e",
+    "category": "Dialog",
+    "author": "House of One",
+    "partnerName": "House of One",
+    "partnerUrl": "https://house-of-one.org/",
+    "image": "data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%27450%27%20height=%27250%27/%3e",
+    "excerpt": "„Es betet Hafis”: Interreligiöses Festkonzert in der Emmauskirche Am 20. und 21. November singt der Ölbergchor Kreuzberg Werke von Gernsheim, Meyerbee... Weiterlesen",
+    "tags": [
+      "Dialog"
+    ],
+    "external": true,
+    "sourceId": "house-of-one"
+  },
+  {
     "id": "fidev-d41a92b8bb",
     "title": "Auftakt für FRIEDEPlus: Gelungener Kick-off im Bibelhaus ErlebnisMuseum",
     "link": "https://www.fidev.org/post/auftakt-f%C3%BCr-friedeplus-gelungener-kick-off-im-bibelhaus-erlebnismuseum",
@@ -153,25 +212,6 @@
     "excerpt": "In Zeiten zunehmender gesellschaftlicher Polarisierung und spaltender Diskurse braucht es engagierte Menschen, die Brücken bauen und den interreligiösen Dialog aktiv gestalten. Genau hier setzt FRIEDEPlus an: Das Progra…",
     "tags": [
       "Dialog"
-    ],
-    "external": true,
-    "sourceId": "fidev"
-  },
-  {
-    "id": "fidev-c31648ba62",
-    "title": "Streetart-Workshop am Weltkindertag: Urbane Kunst als Raum für Dialog",
-    "link": "https://www.fidev.org/post/streetart-workshop-am-weltkindertag-urbane-kunst-als-raum-f%C3%BCr-dialog",
-    "date": "2026-09-30T10:44:40+00:00",
-    "source_name": "Forum für Interkulturellen Dialog",
-    "image_url": "https://static.wixstatic.com/media/2d6f92_07a83ea35f9748e1b1679293416e82c9~mv2.jpeg/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
-    "category": "Jugend",
-    "author": "Forum für Interkulturellen Dialog",
-    "partnerName": "Forum für Interkulturellen Dialog",
-    "partnerUrl": "https://www.fidev.org/",
-    "image": "https://static.wixstatic.com/media/2d6f92_07a83ea35f9748e1b1679293416e82c9~mv2.jpeg/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
-    "excerpt": "Am Weltkindertag, dem 20. September 2026, verwandelte sich die Frankfurter Jugend-Kultur-Kirche sankt peter in ein lebendiges Kreativlabor. Im Rahmen unseres Projekts AGORA lud das Forum für Interkulturellen Dialog e.V.…",
-    "tags": [
-      "Jugend"
     ],
     "external": true,
     "sourceId": "fidev"
@@ -293,25 +333,6 @@
     "sourceId": "house-of-one"
   },
   {
-    "id": "house-of-one-d835ae9fda",
-    "title": "Für die Opfer des Anschlags auf den Berliner CSD",
-    "link": "https://house-of-one.org/news/fuer-die-opfer-des-anschlags-auf-den-berliner-csd",
-    "date": "2026-07-28T00:00:00+00:00",
-    "source_name": "House of One",
-    "image_url": "data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%27450%27%20height=%27250%27/%3e",
-    "category": "Dialog",
-    "author": "House of One",
-    "partnerName": "House of One",
-    "partnerUrl": "https://house-of-one.org/",
-    "image": "data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%27450%27%20height=%27250%27/%3e",
-    "excerpt": "Gemeinsam gegen Hass und Gewalt – ein multireligiöses Friedensgebet  von Imam Kadir Sanci – Pfarrerin Marion Gardei – Rabbiner Andreas Nachama   Mit t... Weiterlesen",
-    "tags": [
-      "Dialog"
-    ],
-    "external": true,
-    "sourceId": "house-of-one"
-  },
-  {
     "id": "sdub-04b262d270",
     "title": "Protone: Symposium in Berlin",
     "link": "https://sdub.de/protonesymposiumberlin/",
@@ -328,27 +349,6 @@
       "Dialog",
       "Islam",
       "Konferenzen"
-    ],
-    "external": true,
-    "sourceId": "sdub"
-  },
-  {
-    "id": "sdub-a2e85c74b0",
-    "title": "Stellungnahme Anschlag in Berlin",
-    "link": "https://sdub.de/stellungnahme-anschlag-csd-berlin/",
-    "date": "2026-07-26T16:26:03+00:00",
-    "source_name": "Stiftung Dialog und Bildung",
-    "image_url": "https://sdub.de/wp-content/uploads/2026/07/stellungnahme-sdub_wide1-480x264.jpg",
-    "category": "Dialog",
-    "author": "Stiftung Dialog und Bildung",
-    "partnerName": "Stiftung Dialog und Bildung",
-    "partnerUrl": "https://sdub.de/",
-    "image": "https://sdub.de/wp-content/uploads/2026/07/stellungnahme-sdub_wide1-480x264.jpg",
-    "excerpt": "Nach dem Anschlag in Berlin: Stellungnahme der Stiftung Dialog und Bildung Berlin, 26. Juli 2026 Die Stiftung Dialog und Bildung ist erschüttert über den Anschlag auf den Christopher Street Day in Berlin. Wir trauern um…",
-    "tags": [
-      "Dialog",
-      "Pressemitteilungen",
-      "Stellungnahmen"
     ],
     "external": true,
     "sourceId": "sdub"
@@ -418,12 +418,12 @@
     "link": "https://bddi.org/pflege-in-deutschland/",
     "date": "2017-10-22T19:47:30+00:00",
     "source_name": "Bund Deutscher Dialog Institutionen",
-    "image_url": "http://bddi.org/wp-content/uploads/2017/10/22687767_1168283973304956_2874337484879267879_n-300x300.jpg",
+    "image_url": "https://bddi.org/wp-content/uploads/2017/10/22687767_1168283973304956_2874337484879267879_n-300x300.jpg",
     "category": "Community",
     "author": "Bund Deutscher Dialog Institutionen",
     "partnerName": "Bund Deutscher Dialog Institutionen",
     "partnerUrl": "https://bddi.org/",
-    "image": "http://bddi.org/wp-content/uploads/2017/10/22687767_1168283973304956_2874337484879267879_n-300x300.jpg",
+    "image": "https://bddi.org/wp-content/uploads/2017/10/22687767_1168283973304956_2874337484879267879_n-300x300.jpg",
     "excerpt": "Ein Radio Beitrag über die Pflege in Deutschland. Was sieht die Zukunft aus? Was kann die Pflege in Deutschland?",
     "tags": [
       "Community",
