@@ -190,8 +190,9 @@ export default function AktuellesPage() {
                         referrerPolicy="no-referrer"
                         onError={(e) => {
                           const target = e.currentTarget;
-                          if (n.gallery && n.gallery.length > 1 && !target.src.includes('still')) {
-                            target.src = '/assets/gazelle_film_still.jpeg';
+                          target.onerror = null;
+                          if (n.gallery && n.gallery.length > 1 && n.gallery[1]?.url) {
+                            target.src = n.gallery[1].url;
                           }
                         }}
                       />
