@@ -314,10 +314,11 @@ export default function HomeAktuellesHeader() {
                   referrerPolicy="no-referrer"
                   onError={(e) => {
                     const target = e.currentTarget;
-                    if (target.src.includes('poster')) {
+                    target.onerror = null;
+                    if (target.src.includes('gazelle') && target.src.includes('poster')) {
                       target.src = '/assets/gazelle_film_still.jpeg';
                     } else {
-                      target.src = 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200';
+                      target.src = '/bvm-logo.svg';
                     }
                   }}
                 />
@@ -486,10 +487,11 @@ export default function HomeAktuellesHeader() {
                     referrerPolicy="no-referrer"
                     onError={(e) => {
                       const target = e.currentTarget;
-                      if (target.src.includes('poster')) {
+                      target.onerror = null;
+                      if (target.src.includes('gazelle') && target.src.includes('poster')) {
                         target.src = '/assets/gazelle_film_still.jpeg';
                       } else {
-                        target.src = 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=200';
+                        target.src = '/bvm-logo.svg';
                       }
                     }}
                   />
