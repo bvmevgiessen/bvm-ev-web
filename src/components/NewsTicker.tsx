@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { Link } from 'react-router';
 import eventsData from '../data/events.json';
 import blogsData from '../data/blogs.json';
-import { Calendar, FileText, Sparkles, Pause, Play } from 'lucide-react';
+import { Calendar, FileText, Newspaper, Sparkles, Pause, Play } from 'lucide-react';
 import { parseDateSafe } from '../utils/date';
 import { motion } from 'framer-motion';
+import { useAktuelles } from '../data/aktuelles';
 
 export default function NewsTicker() {
   const [isPaused, setIsPaused] = useState(false);
+  const feeds = useAktuelles();
   const now = new Date();
   
   // Filter upcoming events
@@ -31,8 +33,24 @@ export default function NewsTicker() {
     })
     .slice(0, 3);
 
+  // Get latest 3 Vereins-News
+  const latestNews = [...(feeds.news || [])]
+    .sort((a, b) => {
+      const dateA = parseDateSafe(a.date);
+      const dateB = parseDateSafe(b.date);
+      return (dateB?.getTime() || 0) - (dateA?.getTime() || 0);
+    })
+    .slice(0, 3);
+
   // Combine items to show in ticker
   const tickerItems = [
+    ...latestNews.map(news => ({
+      id: `news-${news.id}`,
+      type: 'news' as const,
+      title: news.title,
+      link: `/aktuelles#news-${news.id}`,
+      date: news.date
+    })),
     ...upcomingEvents.map(event => ({
       id: `event-${event.id}`,
       type: 'event' as const,
@@ -84,7 +102,9 @@ export default function NewsTicker() {
                 const isExternal = item.link.startsWith('http');
                 const content = (
                   <>
-                    {item.type === 'event' ? (
+                    {item.type === 'news' ? (
+                      <Newspaper className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                    ) : item.type === 'event' ? (
                       <Calendar className="w-4 h-4 text-brand-teal shrink-0" aria-hidden="true" />
                     ) : (
                       <FileText className="w-4 h-4 text-[#ffb800] shrink-0" aria-hidden="true" />
@@ -129,7 +149,9 @@ export default function NewsTicker() {
                 const isExternal = item.link.startsWith('http');
                 const content = (
                   <>
-                    {item.type === 'event' ? (
+                    {item.type === 'news' ? (
+                      <Newspaper className="w-4 h-4 text-emerald-400 shrink-0" />
+                    ) : item.type === 'event' ? (
                       <Calendar className="w-4 h-4 text-brand-teal shrink-0" />
                     ) : (
                       <FileText className="w-4 h-4 text-[#ffb800] shrink-0" />
