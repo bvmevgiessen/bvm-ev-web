@@ -65,8 +65,11 @@ export default function NewsPhotoGallery({
             onClick={() => setLightboxOpen(true)}
             onError={(e) => {
               const target = e.currentTarget;
+              target.onerror = null;
               if (target.src.includes('gazelle_film_poster') || target.src.includes('gazelle_poster')) {
                 target.src = '/assets/gazelle_film_still.jpeg';
+              } else if (fallbackImage && target.src !== fallbackImage) {
+                target.src = fallbackImage;
               }
             }}
           />
