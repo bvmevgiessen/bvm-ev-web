@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/bvm-logo.png" alt="Bildung und Verständigung Mittelhessen e.V." width="420" />
+  <img src="public/bvm-logo.svg" alt="Bildung und Verständigung Mittelhessen e.V." width="420" />
 
   <h1>bvm-ev.de</h1>
   <p>
@@ -12,7 +12,6 @@
     <a href="https://bvm-ev.de">🌐 bvm-ev.de</a>
   </p>
 </div>
-
 ---
 
 ## ✨ Funktionen & Seiten im Überblick
