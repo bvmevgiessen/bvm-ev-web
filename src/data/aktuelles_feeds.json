@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-04T16:58:52.414487+00:00",
+  "generatedAt": "2026-12-04T19:17:14.291798+00:00",
   "lastUpdated": {
-    "news": "2026-12-04T16:58:52.414487+00:00",
-    "events": "2026-12-04T16:58:52.414487+00:00",
-    "blogs": "2026-12-04T16:58:52.414487+00:00"
+    "news": "2026-12-04T19:17:14.291798+00:00",
+    "events": "2026-12-04T19:17:14.291798+00:00",
+    "blogs": "2026-12-04T19:17:14.291798+00:00"
   },
   "news": [
     {
@@ -11,25 +11,25 @@
       "category": "Jugend & Begegnung",
       "date": "2026-10-08T17:00:00",
       "title": "Kreativer Keramikabend der Jugend-Plattform: Freundschaft, Tee & gemeinsame Zeit",
-      "image": "/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.13_148f4b37.jpeg",
+      "image": "https://images.unsplash.com/photo-1595351298020-038700609878?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
       "gallery": [
         {
-          "url": "/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.13_148f4b37.jpeg",
+          "url": "/assets/keramikabend_tisch.jpeg",
           "title": "Gemeinsames Töpfern & Gestalten am Tisch",
           "caption": "Junge Erwachsene formen bei Tee, Gebäck und Kerzenschein in entspannter Runde individuelle Keramik-Unikate."
         },
         {
-          "url": "/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.12_bcdc980e.jpeg",
+          "url": "/assets/keramikabend_schalen_1.jpeg",
           "title": "Handgeformte Schalen & Deko-Teller",
           "caption": "Mit viel Liebe zum Detail entstanden farbenfrohe Schalen und kleine Teller – von geschwungenen Formen bis hin zu feinen Herz- und Vogelmotiven."
         },
         {
-          "url": "/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.12__1__bc6afba3.jpeg",
+          "url": "/assets/keramikabend_schalen_2.jpeg",
           "title": "Kreative Unikate aus dem Jugend-Atelier",
           "caption": "Kombinierte Tonarbeiten in Salbeigrün, Terrakotta und Rosa zeigen die Vielfalt und Kreativität des Abends."
         },
         {
-          "url": "/assets/aistudio/Screenshot_2026-12-04_at_17.36.03_8b73ec13.png",
+          "url": "/assets/keramikabend_einladung.png",
           "title": "Einladung zum gemütlichen Tee- & Keramikabend",
           "caption": "Offizielle Einladung der BVM Jugend-Plattform für Donnerstag, den 8. Oktober um 17:00 Uhr im Kulturzentrum."
         }
