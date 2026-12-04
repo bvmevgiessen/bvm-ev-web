@@ -1,6 +1,48 @@
 {
   "news": [
     {
+      "id": "news-jugend-keramikabend-2026",
+      "category": "Jugend & Begegnung",
+      "date": "2026-10-08T17:00:00",
+      "title": "Kreativer Keramikabend der Jugend-Plattform: Freundschaft, Tee & gemeinsame Zeit",
+      "image": "/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.13_148f4b37.jpeg",
+      "gallery": [
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.13_148f4b37.jpeg",
+          "title": "Gemeinsames Töpfern & Gestalten am Tisch",
+          "caption": "Junge Erwachsene formen bei Tee, Gebäck und Kerzenschein in entspannter Runde individuelle Keramik-Unikate."
+        },
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.12_bcdc980e.jpeg",
+          "title": "Handgeformte Schalen & Deko-Teller",
+          "caption": "Mit viel Liebe zum Detail entstanden farbenfrohe Schalen und kleine Teller – von geschwungenen Formen bis hin zu feinen Herz- und Vogelmotiven."
+        },
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.12__1__bc6afba3.jpeg",
+          "title": "Kreative Unikate aus dem Jugend-Atelier",
+          "caption": "Kombinierte Tonarbeiten in Salbeigrün, Terrakotta und Rosa zeigen die Vielfalt und Kreativität des Abends."
+        },
+        {
+          "url": "/assets/aistudio/Screenshot_2026-12-04_at_17.36.03_8b73ec13.png",
+          "title": "Einladung zum gemütlichen Tee- & Keramikabend",
+          "caption": "Offizielle Einladung der BVM Jugend-Plattform für Donnerstag, den 8. Oktober um 17:00 Uhr im Kulturzentrum."
+        }
+      ],
+      "location": "Kulturzentrum BVM e.V., Siemensstr. 18, 35394 Gießen",
+      "shortText": "Auf Einladung unserer Jugend-Plattform verbrachten junge Erwachsene am Donnerstag, den 8. Oktober ab 17:00 Uhr einen gemütlichen und kreativen Keramikabend im Kulturzentrum. Bei warmem Tee, Gebäck und vielen guten Gesprächen entstanden handgefertigte Unikate – und vor allem wertvolle gemeinsame Zeit mit Freundinnen und Freunden.",
+      "customSectionTitle": "Ein Ort für Freundschaft, Zusammenhalt, Integration und Dialog",
+      "customSectionContent": "Mit diesem besonderen Abend hat unsere Jugend-Plattform erneut gezeigt, wofür Bildung und Verständigung Mittelhessen e.V. (BVM e.V.) steht: Wir schaffen offene und herzliche Räume, in denen junge Erwachsene abseits des Alltagsstresses zusammenkommen, kreativ sein und echte Freundschaften pflegen können.\n\nZwischen Ton, Teegläsern und Kerzenschein wurde gelacht, gestaltet und miteinander geteilt. Ob geschwungene Schalen, kleine Teller mit Herz- und Vogelmotiven oder kunstvoll verzierte Tonarbeiten – jedes Stück erzählt von einem Abend voller Offenheit und Lebensfreude. So bleibt unser Verein auch weiterhin ein lebendiger Ort der Freundschaft, des Zusammenhalts, der Integration und des gelebten Dialogs.",
+      "highlights": [
+        "Organisiert von der Jugend-Plattform des BVM e.V. für junge Erwachsene und ihren Freundeskreis.",
+        "Keramik-Kreativaktion: Gemeinsames Formen, Ausrollen und Verzieren individueller Schalen, Teller und Deko-Objekte.",
+        "Gemütliches Beisammensein bei Tee, Gebäck, Kerzenschein und persönlichen Gesprächen in herzlicher Atmosphäre.",
+        "Termin & Ort: Donnerstag, 8. Oktober, ab 17:00 Uhr im Kulturzentrum (Siemensstr. 18, 35394 Gießen).",
+        "Starke Gemeinschaft: Unser Verein bleibt ein fester Anlaufpunkt für Freundschaft, Zusammenhalt, Integration und Dialog."
+      ],
+      "speech": "»Während wir unseren Tee gemeinsam genießen, möchten wir einen gemütlichen Abend verbringen.« Genau diesem Motto folgend wurde unser Kulturzentrum zu einem Ort voller Kreativität, Freundschaft, Zusammenhalt, Integration und Dialog.",
+      "persons": []
+    },
+    {
       "id": "news-gazelle-film-frankfurt-2026",
       "category": "Kino & Dialog",
       "date": "2026-09-20T12:00:00",
