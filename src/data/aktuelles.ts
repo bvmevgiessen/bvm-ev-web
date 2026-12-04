@@ -178,7 +178,7 @@ export function useAktuelles(): AktuellesFeeds {
   const [feeds, setFeeds] = useState<AktuellesFeeds>(AKTUELLES_FALLBACK);
   useEffect(() => {
     let active = true;
-    fetch(AKTUELLES_URL, { cache: 'no-cache' })
+    fetch(AKTUELLES_URL, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d: AktuellesFeeds) => {
         if (active && d && Array.isArray(d.news)) {
