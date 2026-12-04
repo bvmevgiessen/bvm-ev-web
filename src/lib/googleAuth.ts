@@ -1,5 +1,5 @@
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, User } from 'firebase/auth';
-import { auth } from './firebase';
+import { auth, isFirebaseConfigured } from './firebase';
 
 const provider = new GoogleAuthProvider();
 // Add required Google Sheets and Google Drive scopes
@@ -39,6 +39,12 @@ export const googleSignIn = async (): Promise<{ user: User; accessToken: string 
     return null;
   }
 
+  if (!isFirebaseConfigured) {
+    throw new Error(
+      'Google-Anmeldung ist in dieser Umgebung nicht aktiviert (keine Firebase-Konfiguration hinterlegt). Bitte nutzen Sie stattdessen den BVM-Zugangscode direkt darunter.'
+    );
+  }
+
   try {
     isSigningIn = true;
     const result = await signInWithPopup(auth, provider);
@@ -50,20 +56,34 @@ export const googleSignIn = async (): Promise<{ user: User; accessToken: string 
     cachedAccessToken = credential.accessToken;
     return { user: result.user, accessToken: cachedAccessToken };
   } catch (error: any) {
-    console.error('Sign in error:', error);
-    
-    // Check if the error is due to iframe security constraints or popup blocking
+    const errCode = error?.code || '';
     const errMsg = error?.message || String(error);
-    if (errMsg.includes('cancelled-popup-request') || errMsg.includes('popup-closed-by-user')) {
+    console.warn('[GoogleAuth] Sign-in failed:', errCode || errMsg);
+
+    if (
+      errCode === 'auth/cancelled-popup-request' ||
+      errCode === 'auth/popup-closed-by-user' ||
+      errCode === 'auth/popup-blocked' ||
+      errMsg.includes('cancelled-popup-request') ||
+      errMsg.includes('popup-closed-by-user') ||
+      errMsg.includes('popup-blocked')
+    ) {
       throw new Error(
-        'Anmeldung abgebrochen oder blockiert. Da die App in einer sicheren AI Studio Vorschau (iframe) läuft, blockieren Browser oft Google-Anmeldefenster. Bitte klicken Sie unten auf "In neuem Tab öffnen" und versuchen Sie es dort noch einmal.'
+        'Anmeldung abgebrochen oder blockiert. Da die App in einer sicheren Vorschau (iframe) läuft, blockieren Browser oft Google-Anmeldefenster. Bitte öffnen Sie die App in einem neuen Tab oder nutzen Sie den BVM-Zugangscode.'
       );
-    } else if (errMsg.includes('auth/internal-error') || errMsg.includes('network-request-failed')) {
+    } else if (
+      errCode === 'auth/internal-error' ||
+      errCode === 'auth/network-request-failed' ||
+      errCode === 'auth/api-key-not-valid' ||
+      errMsg.includes('auth/internal-error') ||
+      errMsg.includes('network-request-failed') ||
+      errMsg.includes('api-key-not-valid')
+    ) {
       throw new Error(
-        'Interner Authentifizierungsfehler. Dies wird meist durch Drittanbieter-Cookie-Blockaden im AI Studio iframe verursacht. Bitte öffnen Sie die Anwendung in einem neuen Tab, um die Anmeldung erfolgreich abzuschließen.'
+        'Interner Authentifizierungsfehler (meist durch Drittanbieter-Cookie-Blockaden im iframe oder fehlende Firebase-Konfiguration). Bitte öffnen Sie die Anwendung in einem neuen Tab oder nutzen Sie den BVM-Zugangscode.'
       );
     }
-    
+
     throw error;
   } finally {
     isSigningIn = false;

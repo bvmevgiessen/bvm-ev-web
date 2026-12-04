@@ -30,12 +30,22 @@ import Navbar from '../components/Navbar';
 import PuzzleBackground from '../components/PuzzleBackground';
 import { postToAppsScript } from '../lib/appsScriptProxy';
 import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
-import { db, auth } from '../lib/firebase';
+import { db, auth, isFirebaseConfigured } from '../lib/firebase';
 import { googleSignIn, logout as googleLogout } from '../lib/googleAuth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { safeStorage } from '../lib/SafeStorage';
 
 export const DEFAULT_TAETIGKEITSBERICHT_GAS_URL = 'https://script.google.com/macros/s/AKfycbVB7mpSdQpm-QvzoJCTLn74BqLNdUD99ILxAoD9I7_kU3WPxNYLxF4luvr7kyDSTiE/exec';
+
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`${label} timeout after ${ms}ms`)), ms);
+    promise.then(
+      (val) => { clearTimeout(timer); resolve(val); },
+      (err) => { clearTimeout(timer); reject(err); }
+    );
+  });
+}
 
 interface FinanceItem {
   id: string;
@@ -156,26 +166,36 @@ export default function TaetigkeitsberichtPage() {
     setQuickGasUrl(trimmed);
     safeStorage.setItem('bvm_gas_url', trimmed);
 
-    // 1. Post to Express Server API
-    try {
-      await fetch('/api/survey-settings/config', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ taetigkeitsberichtGasUrl: trimmed })
-      });
-    } catch (e) {
-      console.warn("Could not save config via Express API:", e);
+    // 1. Post to Express Server API (only outside static hosting)
+    const hostname = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+    const isStaticHost = hostname === 'bvm-ev.de' || hostname === 'www.bvm-ev.de' || hostname.endsWith('.github.io');
+    if (!isStaticHost) {
+      try {
+        await fetch('/api/survey-settings/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ taetigkeitsberichtGasUrl: trimmed })
+        });
+      } catch (e) {
+        console.warn("Could not save config via Express API:", e);
+      }
     }
 
-    // 2. Save directly via Firestore SDK
-    try {
-      const docRef = doc(db, 'survey_settings', 'config');
-      await setDoc(docRef, {
-        taetigkeitsberichtGasUrl: trimmed,
-        updatedAt: new Date().toISOString()
-      }, { merge: true });
-    } catch (err) {
-      console.warn("Could not save to Firestore, saved to local storage:", err);
+    // 2. Save directly via Firestore SDK (with timeout so UI never hangs)
+    if (isFirebaseConfigured) {
+      try {
+        const docRef = doc(db, 'survey_settings', 'config');
+        await withTimeout(
+          setDoc(docRef, {
+            taetigkeitsberichtGasUrl: trimmed,
+            updatedAt: new Date().toISOString()
+          }, { merge: true }),
+          4000,
+          'Firestore saveGasUrlConfig'
+        );
+      } catch (err) {
+        console.warn("Could not save to Firestore, saved to local storage:", err);
+      }
     }
     setQuickSaveStatus('saved');
     setTimeout(() => setQuickSaveStatus('idle'), 3000);
@@ -293,8 +313,8 @@ export default function TaetigkeitsberichtPage() {
         }
       }
     } catch (err: any) {
-      console.error(err);
-      setAdminAuthError(err.message || 'Fehler bei der Google-Anmeldung.');
+      console.warn('[AdminAuth] Google login could not be completed:', err?.message || err);
+      setAdminAuthError(err?.message || 'Fehler bei der Google-Anmeldung.');
     } finally {
       setIsAuthenticating(false);
     }
@@ -307,22 +327,30 @@ export default function TaetigkeitsberichtPage() {
       const enteredHash = await hashPasscode(passcode);
       let targetHash = "7840df5f73d4a36f52e50dfdf599c424076e48cb6daeeeb6b1c60f4da963fa1d"; // Default BVM2026 hash
       
-      // 1. Try server-side API proxy (always works, even in iframe)
-      try {
-        const response = await fetch('/api/survey-settings/config');
-        if (response.ok) {
-          const data = await response.json();
-          if (data.adminPasscodeHash) {
-            targetHash = data.adminPasscodeHash;
+      const hostname = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+      const isStaticHost = hostname === 'bvm-ev.de' || hostname === 'www.bvm-ev.de' || hostname.endsWith('.github.io');
+
+      // 1. Try server-side API proxy (when running with Express server)
+      let loadedFromApi = false;
+      if (!isStaticHost) {
+        try {
+          const response = await fetch('/api/survey-settings/config');
+          if (response.ok) {
+            const data = await response.json();
+            if (data.adminPasscodeHash) {
+              targetHash = data.adminPasscodeHash;
+            }
+            loadedFromApi = true;
           }
-        } else {
-          throw new Error('API response not ok');
+        } catch (apiErr) {
+          console.warn("API config fetch failed, falling back to direct Firestore SDK:", apiErr);
         }
-      } catch (apiErr) {
-        console.warn("API config fetch failed, falling back to direct Firestore SDK:", apiErr);
-        // 2. Fallback: Direct Firestore SDK
+      }
+
+      if (!loadedFromApi && isFirebaseConfigured) {
+        // 2. Fallback: Direct Firestore SDK (with timeout)
         const docRef = doc(db, 'survey_settings', 'config');
-        const docSnap = await getDoc(docRef);
+        const docSnap = await withTimeout(getDoc(docRef), 4000, 'Firestore adminPasscode');
         if (docSnap.exists() && docSnap.data().adminPasscodeHash) {
           targetHash = docSnap.data().adminPasscodeHash;
         }
@@ -366,14 +394,21 @@ export default function TaetigkeitsberichtPage() {
     
     setPasscodeSaveStatus('saving');
     try {
+      if (!isFirebaseConfigured) {
+        throw new Error('Firebase ist in dieser Umgebung nicht konfiguriert.');
+      }
       const hash = await hashPasscode(newPasscode);
       
       // Save hash in Firestore survey_settings/config
       const docRef = doc(db, 'survey_settings', 'config');
-      await setDoc(docRef, {
-        adminPasscodeHash: hash,
-        updatedAt: new Date().toISOString()
-      }, { merge: true });
+      await withTimeout(
+        setDoc(docRef, {
+          adminPasscodeHash: hash,
+          updatedAt: new Date().toISOString()
+        }, { merge: true }),
+        4000,
+        'Firestore savePasscode'
+      );
       
       setPasscodeSaveStatus('success');
       setNewPasscode('');
@@ -401,26 +436,28 @@ export default function TaetigkeitsberichtPage() {
       }
 
       // 2. Direct Firestore SDK (works on static GitHub Pages & fullstack)
-      try {
-        const docRef = doc(db, 'survey_settings', 'config');
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-          const data = docSnap.data();
-          if (data.taetigkeitsberichtGasUrl && !data.taetigkeitsberichtGasUrl.includes('AKfycb_j2093')) {
-            setGasUrl(data.taetigkeitsberichtGasUrl);
-            setQuickGasUrl(data.taetigkeitsberichtGasUrl);
-            safeStorage.setItem('bvm_gas_url', data.taetigkeitsberichtGasUrl);
-            return;
+      if (isFirebaseConfigured) {
+        try {
+          const docRef = doc(db, 'survey_settings', 'config');
+          const docSnap = await withTimeout(getDoc(docRef), 4000, 'Firestore getConfig');
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            if (data.taetigkeitsberichtGasUrl && !data.taetigkeitsberichtGasUrl.includes('AKfycb_j2093')) {
+              setGasUrl(data.taetigkeitsberichtGasUrl);
+              setQuickGasUrl(data.taetigkeitsberichtGasUrl);
+              safeStorage.setItem('bvm_gas_url', data.taetigkeitsberichtGasUrl);
+              return;
+            }
           }
+        } catch (err) {
+          // Direct Firestore fallback handles offline or permission limits cleanly
         }
-      } catch (err) {
-        // Direct Firestore fallback handles offline or permission limits cleanly
       }
 
       // 3. Optional Express API call if not running on static hosting like GitHub Pages
       const isStaticSite = typeof window !== 'undefined' && (() => {
-        const hostname = window.location.hostname;
-        const isBvmHost = hostname === 'bvm-ev.de';
+        const hostname = window.location.hostname.toLowerCase();
+        const isBvmHost = hostname === 'bvm-ev.de' || hostname === 'www.bvm-ev.de';
         const isGithubPagesHost = /^[a-z0-9-]+\.github\.io$/i.test(hostname);
         return isBvmHost || isGithubPagesHost;
       })();
@@ -876,37 +913,43 @@ export default function TaetigkeitsberichtPage() {
       belege: processedBelege
     };
 
-    // 1. Save report entry directly to Firebase Firestore database ("taetigkeitsberichte" collection)
-    try {
-      const reportId = `tb_${Date.now()}_${(titel || 'bericht').replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30)}`;
-      const docRef = doc(db, 'taetigkeitsberichte', reportId);
-      await setDoc(docRef, {
-        verein: verein || 'Bildung und Verständigung Mittelhessen e.V. (BVM)',
-        titel: titel || '',
-        datum: datum || '',
-        ort: ort || '',
-        verantwortlichePerson: verantwortlichePerson || '',
-        ziel: ziel || '',
-        kurzprotokoll: kurzprotokoll || '',
-        beschreibung: beschreibung || '',
-        ablageort: ablageort || 'Google Drive Ordner',
-        einnahmen: einnahmen || [],
-        ausgaben: ausgaben || [],
-        totalEinnahmen,
-        totalAusgaben,
-        bilanz,
-        erstellerName: erstellerName || '',
-        funktion: funktion || '',
-        erstellungsDatum: erstellungsDatum || '',
-        unterschrift: unterschrift || '',
-        fotoAnzahl: fotos.length,
-        belegAnzahl: belege.length,
-        hatPdf: !!pdfData,
-        erstelltAmTimestamp: new Date().toISOString()
-      });
-      console.log('[Firestore] Tätigkeitsbericht in Firestore-Datenbank (Sammlung "taetigkeitsberichte") gespeichert with ID:', reportId);
-    } catch (fsErr) {
-      console.warn('[Firestore] Hinweis: Konnte Tätigkeitsbericht nicht in Firestore-Datenbank speichern:', fsErr);
+    // 1. Save report entry to Firebase Firestore database ("taetigkeitsberichte" collection) with bounded timeout
+    if (isFirebaseConfigured) {
+      try {
+        const reportId = `tb_${Date.now()}_${(titel || 'bericht').replace(/[^a-zA-Z0-9]/g, '_').slice(0, 30)}`;
+        const docRef = doc(db, 'taetigkeitsberichte', reportId);
+        await withTimeout(
+          setDoc(docRef, {
+            verein: verein || 'Bildung und Verständigung Mittelhessen e.V. (BVM)',
+            titel: titel || '',
+            datum: datum || '',
+            ort: ort || '',
+            verantwortlichePerson: verantwortlichePerson || '',
+            ziel: ziel || '',
+            kurzprotokoll: kurzprotokoll || '',
+            beschreibung: beschreibung || '',
+            ablageort: ablageort || 'Google Drive Ordner',
+            einnahmen: einnahmen || [],
+            ausgaben: ausgaben || [],
+            totalEinnahmen,
+            totalAusgaben,
+            bilanz,
+            erstellerName: erstellerName || '',
+            funktion: funktion || '',
+            erstellungsDatum: erstellungsDatum || '',
+            unterschrift: unterschrift || '',
+            fotoAnzahl: fotos.length,
+            belegAnzahl: belege.length,
+            hatPdf: !!pdfData,
+            erstelltAmTimestamp: new Date().toISOString()
+          }),
+          4000,
+          'Firestore saveReport'
+        );
+        console.log('[Firestore] Tätigkeitsbericht in Firestore-Datenbank (Sammlung "taetigkeitsberichte") gespeichert with ID:', reportId);
+      } catch (fsErr) {
+        console.warn('[Firestore] Hinweis: Konnte Tätigkeitsbericht nicht rechtzeitig in Firestore-Datenbank speichern (fahre mit Google Apps Script fort):', fsErr);
+      }
     }
 
     // 2. Resolve Apps Script URL
@@ -917,10 +960,8 @@ export default function TaetigkeitsberichtPage() {
 
     if (!targetUrl) {
       setWasSubmittedToGas(false);
-      setTimeout(() => {
-        setSubmitting(false);
-        setStep(4);
-      }, 1000);
+      setSubmitting(false);
+      setStep(4);
       return;
     }
 
@@ -928,11 +969,11 @@ export default function TaetigkeitsberichtPage() {
       await postToAppsScript(targetUrl, payload);
 
       setWasSubmittedToGas(true);
-      setSubmitting(false);
       setStep(4);
     } catch (err: any) {
       console.error(err);
-      setSubmitError('Verbindung zum Google Apps Script Server fehlgeschlagen. Bitte überprüfen Sie Ihre Google Apps Script-URL oder Ihre Internetverbindung.');
+      setSubmitError(err?.message || 'Verbindung zum Google Apps Script Server fehlgeschlagen. Bitte überprüfen Sie Ihre Google Apps Script-URL oder Ihre Internetverbindung.');
+    } finally {
       setSubmitting(false);
     }
   };
@@ -1005,7 +1046,10 @@ export default function TaetigkeitsberichtPage() {
                         </p>
                         <div className="flex flex-col sm:flex-row gap-3">
                           <input 
+                            id="tb-gas-url"
+                            name="taetigkeitsberichtGasUrl"
                             type="url"
+                            aria-label="Google Apps Script Web-App URL"
                             placeholder="https://script.google.com/macros/s/.../exec"
                             value={gasUrl}
                             onChange={(e) => {
@@ -1016,16 +1060,23 @@ export default function TaetigkeitsberichtPage() {
                             className="flex-1 bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-teal"
                           />
                           <button 
+                            type="button"
                             onClick={async () => {
                               setShowConfig(false);
-                              try {
-                                const docRef = doc(db, 'survey_settings', 'config');
-                                await setDoc(docRef, {
-                                  taetigkeitsberichtGasUrl: gasUrl,
-                                  updatedAt: new Date().toISOString()
-                                }, { merge: true });
-                              } catch (err) {
-                                console.error("Error saving Tätigkeitsbericht GAS URL to Firestore:", err);
+                              if (isFirebaseConfigured) {
+                                try {
+                                  const docRef = doc(db, 'survey_settings', 'config');
+                                  await withTimeout(
+                                    setDoc(docRef, {
+                                      taetigkeitsberichtGasUrl: gasUrl,
+                                      updatedAt: new Date().toISOString()
+                                    }, { merge: true }),
+                                    4000,
+                                    'Firestore saveGasUrl'
+                                  );
+                                } catch (err) {
+                                  console.error("Error saving Tätigkeitsbericht GAS URL to Firestore:", err);
+                                }
                               }
                             }}
                             className="bg-brand-teal text-white hover:bg-brand-teal-dark px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0"
@@ -1066,8 +1117,10 @@ export default function TaetigkeitsberichtPage() {
                             </p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               <div className="space-y-1.5">
-                                <label className="text-xs font-bold text-slate-450">Neuer Zugangscode</label>
+                                <label htmlFor="tb-new-passcode" className="text-xs font-bold text-slate-450">Neuer Zugangscode</label>
                                 <input 
+                                  id="tb-new-passcode"
+                                  name="newPasscode"
                                   type="password"
                                   placeholder="Mindestens 6 Zeichen"
                                   value={newPasscode}
@@ -1076,8 +1129,10 @@ export default function TaetigkeitsberichtPage() {
                                 />
                               </div>
                               <div className="space-y-1.5">
-                                <label className="text-xs font-bold text-slate-450">Code bestätigen</label>
+                                <label htmlFor="tb-new-passcode-confirm" className="text-xs font-bold text-slate-450">Code bestätigen</label>
                                 <input 
+                                  id="tb-new-passcode-confirm"
+                                  name="newPasscodeConfirm"
                                   type="password"
                                   placeholder="Code wiederholen"
                                   value={newPasscodeConfirm}
@@ -1171,8 +1226,10 @@ export default function TaetigkeitsberichtPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-slate-700">Verein</label>
+                        <label htmlFor="tb-verein" className="text-sm font-bold text-slate-700">Verein</label>
                         <input 
+                          id="tb-verein"
+                          name="verein"
                           type="text"
                           required
                           value={verein}
@@ -1182,8 +1239,10 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-slate-700">Titel der Veranstaltung / Tätigkeit *</label>
+                        <label htmlFor="tb-titel" className="text-sm font-bold text-slate-700">Titel der Veranstaltung / Tätigkeit *</label>
                         <input 
+                          id="tb-titel"
+                          name="titel"
                           type="text"
                           required
                           placeholder="z.B. Asure-Tag Picknick, Kultureller Integrationsnachmittag"
@@ -1194,10 +1253,12 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-slate-700">Datum der Tätigkeit *</label>
+                        <label htmlFor="tb-datum" className="text-sm font-bold text-slate-700">Datum der Tätigkeit *</label>
                         <div className="relative">
                           <Calendar className="absolute left-4 top-3.5 text-slate-400" size={18} />
                           <input 
+                            id="tb-datum"
+                            name="datum"
                             type="date"
                             required
                             value={datum}
@@ -1208,10 +1269,12 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-slate-700">Ort *</label>
+                        <label htmlFor="tb-ort" className="text-sm font-bold text-slate-700">Ort *</label>
                         <div className="relative">
                           <MapPin className="absolute left-4 top-3.5 text-slate-400" size={18} />
                           <input 
+                            id="tb-ort"
+                            name="ort"
                             type="text"
                             required
                             placeholder="z.B. Wieseckaue Park, Siemensstraße Gießen"
@@ -1223,10 +1286,12 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5 md:col-span-2">
-                        <label className="text-sm font-bold text-slate-700">Verantwortliche Person *</label>
+                        <label htmlFor="tb-verantwortliche-person" className="text-sm font-bold text-slate-700">Verantwortliche Person *</label>
                         <div className="relative">
                           <User className="absolute left-4 top-3.5 text-slate-400" size={18} />
                           <input 
+                            id="tb-verantwortliche-person"
+                            name="verantwortlichePerson"
                             type="text"
                             required
                             placeholder="Vorname und Nachname des Hauptorganisators"
@@ -1238,8 +1303,10 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5 md:col-span-2">
-                        <label className="text-sm font-bold text-slate-700">Ziel / Zweck der Veranstaltung</label>
+                        <label htmlFor="tb-ziel" className="text-sm font-bold text-slate-700">Ziel / Zweck der Veranstaltung</label>
                         <textarea 
+                          id="tb-ziel"
+                          name="ziel"
                           placeholder="Welches Ziel verfolgte das Event? (z.B. Förderung des kulturellen Austausches, Begegnung von Nachbarn, etc.)"
                           rows={3}
                           value={ziel}
@@ -1249,8 +1316,10 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5 md:col-span-2">
-                        <label className="text-sm font-bold text-slate-700">Kurzprotokoll / Zusammenfassung der wichtigsten Punkte</label>
+                        <label htmlFor="tb-kurzprotokoll" className="text-sm font-bold text-slate-700">Kurzprotokoll / Zusammenfassung der wichtigsten Punkte</label>
                         <textarea 
+                          id="tb-kurzprotokoll"
+                          name="kurzprotokoll"
                           placeholder="Fassen Sie den Ablauf, Inhalt und Kernpunkte kurz zusammen"
                           rows={3}
                           value={kurzprotokoll}
@@ -1260,8 +1329,10 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5 md:col-span-2">
-                        <label className="text-sm font-bold text-slate-700">Beschreibung des Ablaufs, Teilnehmerzahl & besondere Vorkommnisse</label>
+                        <label htmlFor="tb-beschreibung" className="text-sm font-bold text-slate-700">Beschreibung des Ablaufs, Teilnehmerzahl & besondere Vorkommnisse</label>
                         <textarea 
+                          id="tb-beschreibung"
+                          name="beschreibung"
                           placeholder="Detaillierte Beschreibung: Wie viele Personen nahmen teil? Gab es besondere Vorkommnisse?"
                           rows={4}
                           value={beschreibung}
@@ -1271,10 +1342,12 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5 md:col-span-2">
-                        <label className="text-sm font-bold text-slate-700">Ablageort / Dateiname im Vereinsarchiv (Optional)</label>
+                        <label htmlFor="tb-ablageort" className="text-sm font-bold text-slate-700">Ablageort / Dateiname im Vereinsarchiv (Optional)</label>
                         <div className="relative">
                           <FileCode className="absolute left-4 top-3.5 text-slate-400" size={18} />
                           <input 
+                            id="tb-ablageort"
+                            name="ablageort"
                             type="text"
                             placeholder="z.B. Google Drive Ordner / Berichte_2026 / Asure_Picknick.pdf"
                             value={ablageort}
@@ -1338,6 +1411,9 @@ export default function TaetigkeitsberichtPage() {
                             <div key={item.id} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
                               <div className="sm:col-span-3">
                                 <input 
+                                  id={`einnahme-datum-${item.id}`}
+                                  name={`einnahmeDatum_${item.id}`}
+                                  aria-label="Datum der Einnahme"
                                   type="date"
                                   required
                                   value={item.datum}
@@ -1347,6 +1423,9 @@ export default function TaetigkeitsberichtPage() {
                               </div>
                               <div className="sm:col-span-6">
                                 <input 
+                                  id={`einnahme-beschreibung-${item.id}`}
+                                  name={`einnahmeBeschreibung_${item.id}`}
+                                  aria-label="Beschreibung der Einnahme"
                                   type="text"
                                   required
                                   placeholder="Einnahmequelle / Beschreibung"
@@ -1358,6 +1437,9 @@ export default function TaetigkeitsberichtPage() {
                               <div className="sm:col-span-2">
                                 <div className="relative">
                                   <input 
+                                    id={`einnahme-betrag-${item.id}`}
+                                    name={`einnahmeBetrag_${item.id}`}
+                                    aria-label="Betrag der Einnahme in Euro"
                                     type="number"
                                     required
                                     min="0"
@@ -1410,6 +1492,9 @@ export default function TaetigkeitsberichtPage() {
                             <div key={item.id} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
                               <div className="sm:col-span-3">
                                 <input 
+                                  id={`ausgabe-datum-${item.id}`}
+                                  name={`ausgabeDatum_${item.id}`}
+                                  aria-label="Datum der Ausgabe"
                                   type="date"
                                   required
                                   value={item.datum}
@@ -1419,6 +1504,9 @@ export default function TaetigkeitsberichtPage() {
                               </div>
                               <div className="sm:col-span-6">
                                 <input 
+                                  id={`ausgabe-beschreibung-${item.id}`}
+                                  name={`ausgabeBeschreibung_${item.id}`}
+                                  aria-label="Beschreibung der Ausgabe"
                                   type="text"
                                   required
                                   placeholder="Ausgabe / Verwendungszweck"
@@ -1430,6 +1518,9 @@ export default function TaetigkeitsberichtPage() {
                               <div className="sm:col-span-2">
                                 <div className="relative">
                                   <input 
+                                    id={`ausgabe-betrag-${item.id}`}
+                                    name={`ausgabeBetrag_${item.id}`}
+                                    aria-label="Betrag der Ausgabe in Euro"
                                     type="number"
                                     required
                                     min="0"
@@ -1518,7 +1609,7 @@ export default function TaetigkeitsberichtPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Photos Zone */}
                       <div className="space-y-3">
-                        <label className="text-sm font-bold text-slate-700 flex items-center gap-1.5">
+                        <label htmlFor="tb-fotos-upload" className="text-sm font-bold text-slate-700 flex items-center gap-1.5">
                           <ImageIcon size={16} className="text-brand-teal" /> Fotos von der Veranstaltung (.png, .jpg)
                         </label>
                         <div 
@@ -1533,6 +1624,8 @@ export default function TaetigkeitsberichtPage() {
                             <p className="text-[10px] text-slate-400 mt-1">PNG, JPEG, JPG (max. 5MB pro Datei)</p>
                           </div>
                           <input 
+                            id="tb-fotos-upload"
+                            name="fotos"
                             type="file"
                             multiple
                             accept="image/png, image/jpeg, image/jpg"
@@ -1574,7 +1667,7 @@ export default function TaetigkeitsberichtPage() {
 
                       {/* Documents / Receipts Zone */}
                       <div className="space-y-3">
-                        <label className="text-sm font-bold text-slate-700 flex items-center gap-1.5">
+                        <label htmlFor="tb-belege-upload" className="text-sm font-bold text-slate-700 flex items-center gap-1.5">
                           <FileText size={16} className="text-brand-teal" /> Belege / Rechnungen (.pdf, .png)
                         </label>
                         <div 
@@ -1589,6 +1682,8 @@ export default function TaetigkeitsberichtPage() {
                             <p className="text-[10px] text-slate-400 mt-1">PDF, PNG (max. 5MB pro Datei)</p>
                           </div>
                           <input 
+                            id="tb-belege-upload"
+                            name="belege"
                             type="file"
                             multiple
                             accept="application/pdf, image/png, image/jpeg"
@@ -1629,8 +1724,10 @@ export default function TaetigkeitsberichtPage() {
                     {/* Sign-off Info */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-slate-100">
                       <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-slate-700">Erstellt von (Name) *</label>
+                        <label htmlFor="tb-ersteller-name" className="text-sm font-bold text-slate-700">Erstellt von (Name) *</label>
                         <input 
+                          id="tb-ersteller-name"
+                          name="erstellerName"
                           type="text"
                           required
                           placeholder="Ihr Name"
@@ -1641,8 +1738,10 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-slate-700">Funktion im Verein *</label>
+                        <label htmlFor="tb-funktion" className="text-sm font-bold text-slate-700">Funktion im Verein *</label>
                         <input 
+                          id="tb-funktion"
+                          name="funktion"
                           type="text"
                           required
                           placeholder="z.B. Jugendleiter, Kulturbeauftragter"
@@ -1653,8 +1752,10 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-sm font-bold text-slate-700">Datum der Erstellung *</label>
+                        <label htmlFor="tb-erstellungs-datum" className="text-sm font-bold text-slate-700">Datum der Erstellung *</label>
                         <input 
+                          id="tb-erstellungs-datum"
+                          name="erstellungsDatum"
                           type="date"
                           required
                           value={erstellungsDatum}
@@ -1664,8 +1765,10 @@ export default function TaetigkeitsberichtPage() {
                       </div>
 
                       <div className="space-y-1.5 sm:col-span-3">
-                        <label className="text-sm font-bold text-slate-700">Unterschrift (getippter Name als elektronische Signatur) *</label>
+                        <label htmlFor="tb-unterschrift" className="text-sm font-bold text-slate-700">Unterschrift (getippter Name als elektronische Signatur) *</label>
                         <input 
+                          id="tb-unterschrift"
+                          name="unterschrift"
                           type="text"
                           required
                           placeholder="Durch Tippen Ihres vollen Namens bestätigen Sie die Richtigkeit aller Angaben"
@@ -1704,6 +1807,9 @@ export default function TaetigkeitsberichtPage() {
                         </p>
                         <div className="pt-1 flex flex-col sm:flex-row gap-2">
                           <input 
+                            id="tb-quick-gas-url-step3"
+                            name="quickGasUrlStep3"
+                            aria-label="Google Apps Script Web-App URL"
                             type="url"
                             placeholder="https://script.google.com/macros/s/.../exec"
                             value={quickGasUrl}
@@ -1810,6 +1916,9 @@ export default function TaetigkeitsberichtPage() {
                         </p>
                         <div className="pt-1 flex flex-col sm:flex-row gap-2">
                           <input 
+                            id="tb-quick-gas-url-step4"
+                            name="quickGasUrlStep4"
+                            aria-label="Google Apps Script Web-App URL"
                             type="url"
                             placeholder="https://script.google.com/macros/s/.../exec"
                             value={quickGasUrl}
@@ -2192,9 +2301,11 @@ export default function TaetigkeitsberichtPage() {
 
                 <form onSubmit={handlePasscodeAdminLogin} className="space-y-3">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-bold text-slate-500 uppercase">Individueller BVM-Zugangscode</label>
+                    <label htmlFor="tb-admin-passcode" className="text-[10px] font-bold text-slate-500 uppercase">Individueller BVM-Zugangscode</label>
                     <div className="relative">
                       <input 
+                        id="tb-admin-passcode"
+                        name="adminPasscode"
                         type="password"
                         required
                         placeholder="Zugangscode eingeben"
