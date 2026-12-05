@@ -131,6 +131,63 @@ export function deriveAutoNewsFromEvents(events: EventItem[] = [], existingNews:
 const KERAMIKABEND_COVER_URL =
   'https://images.unsplash.com/photo-1595351298020-038700609878?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
 
+const ACAI_BOWL_COVER_URL =
+  'https://images.unsplash.com/photo-1627308594190-a057cd4bfac8?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
+
+const BUILTIN_VEREINS_NEWS: NewsItem[] = [
+  {
+    id: 'news-maedelsabend-acai-bowl-2026',
+    category: 'Jugend & Begegnung',
+    date: '2026-11-28T17:00:00',
+    title: 'Gemütlicher Mädelsabend: »Make your own Açaí Bowl« voller Genuss & neuer Freundschaften',
+    image: ACAI_BOWL_COVER_URL,
+    gallery: [
+      {
+        url: '/assets/acai_bowls.jpeg',
+        title: 'Selbstgemachte Açaí Bowls mit Lieblingstoppings',
+        caption: 'Frisch zubereitete Açaí Bowls, liebevoll dekoriert mit Bananen, Kiwi, Blaubeeren, Granola, Kokosraspeln und Schokodrops.',
+      },
+      {
+        url: '/assets/acai_tisch.jpeg',
+        title: 'Festlich gedeckte Tafel im Kulturzentrum',
+        caption: 'Bei Kerzenschein, Kaminfeuer-Atmosphäre und einer großen Auswahl an Toppings kamen junge Frauen in gemütlicher Runde zusammen.',
+      },
+      {
+        url: '/assets/acai_zutaten.jpeg',
+        title: 'Frische Beeren, Bananen & Bio-Açaí-Zubereitung',
+        caption: 'Mit Bio-Açaí-Drops, frischen Erdbeeren, Brombeeren, Himbeeren und Bananen wurden die Bowls direkt gemeinsam frisch gemixt.',
+      },
+      {
+        url: '/assets/acai_einladung.jpeg',
+        title: 'Einladung zum »Make your own Açaí Bowl« Mädelsabend',
+        caption: 'Offizielle Einladung unserer Jugend-Plattform für Samstag, den 28. November ab 17:00 Uhr.',
+      },
+      {
+        url: '/assets/acai_video.mp4',
+        type: 'video',
+        poster: '/assets/acai_tisch.jpeg',
+        title: 'Video-Einblick: Gemütliche Atmosphäre am Tisch',
+        caption: 'Kurzer Eindruck vom liebevoll eingedeckten Buffet mit Toppings, Teelichtern und gemütlicher Musik vor dem Kaminfeuer.',
+      },
+    ],
+    location: 'Kulturzentrum BVM e.V., Siemensstr. 18, 35394 Gießen',
+    shortText:
+      'Unter dem Motto »Make your own Açaí Bowl« lud unsere Jugend-Plattform am Samstag, den 28. November ab 17:00 Uhr zu einem herzlichen Mädelsabend ins Kulturzentrum ein. In festlicher Atmosphäre mit Kerzenschein, vielfältigen Lieblingstoppings und frischen Bowls entstanden schöne Gespräche und neue Bekanntschaften.',
+    customSectionTitle: 'Gemeinschaft, Genuss & gelebtes Miteinander',
+    customSectionContent:
+      'An der festlich in Bordeauxrot und Gold gedeckten Tafel warteten frische Beeren, Bananen, knuspriges Granola, Nussmuse, Kokosraspel und Schokoladendrops darauf, nach eigenem Geschmack kombiniert zu werden.\n\nNeben dem gemeinsamen Zubereiten der gesunden Bowls stand vor allem das Miteinander im Mittelpunkt: In entspannter Atmosphäre vor dem warmen Kaminfeuer auf der Leinwand wurde gelacht, erzählt und der Alltag für ein paar Stunden vergessen. So stärkt unsere Jugend-Plattform Freundschaften, Zusammenhalt und neue Begegnungen in Mittelhessen.',
+    highlights: [
+      'Organisiert von der Jugend-Plattform des BVM e.V. als gemütlicher Mädelsabend am Samstag, 28. November ab 17:00 Uhr.',
+      'DIY Açaí-Bowl-Station mit Bio-Açaí, frischen Beeren, Obst, Granola, Chia, Nussmusen und Schokodrops.',
+      'Liebevoll gedeckte Tafel mit Kerzenschein und Kaminfeuer-Stimmung im Kulturzentrum (Siemensstr. 18, 35394 Gießen).',
+      'Raum für schöne Gespräche, offene Begegnungen und neue Bekanntschaften in herzlicher Gemeinschaft.',
+    ],
+    speech:
+      '»Gestalte deine eigene Açaí Bowl mit deinen Lieblingstoppings! Freu dich auf einen gemütlichen Mädelsabend voller leckerer Bowls, schöner Gespräche und neuer Bekanntschaften.«',
+    persons: [],
+  },
+];
+
 const LEGACY_ASSET_MAP: Record<string, string> = {
   '/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.13_148f4b37.jpeg': '/assets/keramikabend_tisch.jpeg',
   '/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.12_bcdc980e.jpeg': '/assets/keramikabend_schalen_1.jpeg',
@@ -159,14 +216,23 @@ function processFeeds(raw: AktuellesFeeds): AktuellesFeeds {
   if (!raw) return raw;
   // News wird separat geführt und enthält nur echte Vereinsnachrichten (keine Duplikate aus Events)
   const rawNews = Array.isArray(raw.news) ? raw.news : [];
-  const normalizedNews = rawNews
+  const existingIds = new Set(rawNews.map((n) => n.id));
+  const combinedRawNews = [
+    ...BUILTIN_VEREINS_NEWS.filter((b) => !existingIds.has(b.id)),
+    ...rawNews,
+  ];
+
+  const normalizedNews = combinedRawNews
     .map((n) => {
       const rawImg = n.image || '';
       const resolvedImage =
         n.id === 'news-jugend-keramikabend-2026' &&
         (!rawImg || rawImg.includes('/assets/aistudio/') || rawImg.includes('keramikabend_tisch'))
           ? KERAMIKABEND_COVER_URL
-          : normalizeAssetUrl(rawImg);
+          : n.id === 'news-maedelsabend-acai-bowl-2026' &&
+              (!rawImg || rawImg.includes('/assets/aistudio/'))
+            ? ACAI_BOWL_COVER_URL
+            : normalizeAssetUrl(rawImg);
 
       return {
         ...n,
