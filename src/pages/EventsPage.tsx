@@ -167,7 +167,9 @@ export default function EventsPage() {
                               <div className={`absolute bottom-4 left-4 px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-sm ${
                                 isCancelled
                                   ? 'bg-rose-600 text-white'
-                                  : 'bg-amber-500 text-white animate-pulse'
+                                  : event.requiresRegistration === false
+                                    ? 'bg-emerald-600 text-white'
+                                    : 'bg-amber-500 text-white animate-pulse'
                               }`}>
                                 {event.badge || (cardLang === 'tr' ? 'Ertelendi' : 'Verschoben')}
                               </div>
