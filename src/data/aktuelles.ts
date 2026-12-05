@@ -126,29 +126,49 @@ export function deriveAutoNewsFromEvents(events: EventItem[] = [], existingNews:
   return combined;
 }
 
+const KERAMIKABEND_COVER_URL =
+  'https://images.unsplash.com/photo-1595351298020-038700609878?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
+
+const LEGACY_ASSET_MAP: Record<string, string> = {
+  '/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.13_148f4b37.jpeg': '/assets/keramikabend_tisch.jpeg',
+  '/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.12_bcdc980e.jpeg': '/assets/keramikabend_schalen_1.jpeg',
+  '/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.12__1__bc6afba3.jpeg': '/assets/keramikabend_schalen_2.jpeg',
+  '/assets/aistudio/Screenshot_2026-12-04_at_17.36.03_8b73ec13.png': '/assets/keramikabend_einladung.png',
+};
+
 function normalizeAssetUrl(url?: string): string {
   if (!url) return '';
   if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:') || url.startsWith('//')) {
     return url;
   }
+  const normalizedPath = url.startsWith('/') ? url : `/${url}`;
+  const mappedPath = LEGACY_ASSET_MAP[normalizedPath] || normalizedPath;
   const base = import.meta.env.BASE_URL || '/';
   const prefix = base.endsWith('/') ? base.slice(0, -1) : base;
-  const path = url.startsWith('/') ? url : `/${url}`;
-  return `${prefix}${path}`;
+  return `${prefix}${mappedPath}`;
 }
 
 function processFeeds(raw: AktuellesFeeds): AktuellesFeeds {
   if (!raw) return raw;
   // News wird separat geführt und enthält nur echte Vereinsnachrichten (keine Duplikate aus Events)
   const rawNews = Array.isArray(raw.news) ? raw.news : [];
-  const normalizedNews = rawNews.map((n) => ({
-    ...n,
-    image: normalizeAssetUrl(n.image),
-    gallery: n.gallery?.map((g) => ({
-      ...g,
-      url: normalizeAssetUrl(g.url),
-    })),
-  }));
+  const normalizedNews = rawNews.map((n) => {
+    const rawImg = n.image || '';
+    const resolvedImage =
+      n.id === 'news-jugend-keramikabend-2026' &&
+      (!rawImg || rawImg.includes('/assets/aistudio/') || rawImg.includes('keramikabend_tisch'))
+        ? KERAMIKABEND_COVER_URL
+        : normalizeAssetUrl(rawImg);
+
+    return {
+      ...n,
+      image: resolvedImage,
+      gallery: n.gallery?.map((g) => ({
+        ...g,
+        url: normalizeAssetUrl(g.url),
+      })),
+    };
+  });
   return {
     ...raw,
     news: normalizedNews,
