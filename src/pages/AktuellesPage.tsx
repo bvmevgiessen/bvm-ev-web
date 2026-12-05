@@ -211,11 +211,20 @@ export default function AktuellesPage() {
                             Event-Rückblick
                           </span>
                         )}
-                        {n.gallery && n.gallery.length > 0 && (
-                          <span className="rounded-full bg-white/90 backdrop-blur px-2.5 py-0.5 text-[9px] font-bold text-brand-navy">
-                            {n.gallery.length} Fotos
-                          </span>
-                        )}
+                        {n.gallery && n.gallery.length > 0 && (() => {
+                          const videoCount = n.gallery.filter(
+                            (g) => g.type === 'video' || g.url.toLowerCase().endsWith('.mp4') || g.url.toLowerCase().endsWith('.webm')
+                          ).length;
+                          const photoCount = n.gallery.length - videoCount;
+                          const label = videoCount > 0
+                            ? `${photoCount} Fotos · ${videoCount} Video`
+                            : `${photoCount} Fotos`;
+                          return (
+                            <span className="rounded-full bg-white/90 backdrop-blur px-2.5 py-0.5 text-[9px] font-bold text-brand-navy">
+                              {label}
+                            </span>
+                          );
+                        })()}
                       </div>
                     </div>
                     <div className="flex flex-1 flex-col p-6">

@@ -11,6 +11,8 @@ export interface NewsGalleryItem {
   url: string;
   title?: string;
   caption?: string;
+  type?: 'image' | 'video';
+  poster?: string;
 }
 
 export interface NewsItem {
@@ -134,6 +136,11 @@ const LEGACY_ASSET_MAP: Record<string, string> = {
   '/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.12_bcdc980e.jpeg': '/assets/keramikabend_schalen_1.jpeg',
   '/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.12__1__bc6afba3.jpeg': '/assets/keramikabend_schalen_2.jpeg',
   '/assets/aistudio/Screenshot_2026-12-04_at_17.36.03_8b73ec13.png': '/assets/keramikabend_einladung.png',
+  '/assets/aistudio/WhatsApp_Image_2026-12-04_at_19.59.49_4b1995d2.jpeg': '/assets/acai_einladung.jpeg',
+  '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.23.24_777905a4.jpeg': '/assets/acai_tisch.jpeg',
+  '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.23.24__1__c9a2e568.jpeg': '/assets/acai_zutaten.jpeg',
+  '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.23.24__2__71430ea5.jpeg': '/assets/acai_bowls.jpeg',
+  '/assets/aistudio/WhatsApp_Video_2026-12-04_at_21.23.26_105eb20f.mp4': '/assets/acai_video.mp4',
 };
 
 function normalizeAssetUrl(url?: string): string {
@@ -152,23 +159,27 @@ function processFeeds(raw: AktuellesFeeds): AktuellesFeeds {
   if (!raw) return raw;
   // News wird separat geführt und enthält nur echte Vereinsnachrichten (keine Duplikate aus Events)
   const rawNews = Array.isArray(raw.news) ? raw.news : [];
-  const normalizedNews = rawNews.map((n) => {
-    const rawImg = n.image || '';
-    const resolvedImage =
-      n.id === 'news-jugend-keramikabend-2026' &&
-      (!rawImg || rawImg.includes('/assets/aistudio/') || rawImg.includes('keramikabend_tisch'))
-        ? KERAMIKABEND_COVER_URL
-        : normalizeAssetUrl(rawImg);
+  const normalizedNews = rawNews
+    .map((n) => {
+      const rawImg = n.image || '';
+      const resolvedImage =
+        n.id === 'news-jugend-keramikabend-2026' &&
+        (!rawImg || rawImg.includes('/assets/aistudio/') || rawImg.includes('keramikabend_tisch'))
+          ? KERAMIKABEND_COVER_URL
+          : normalizeAssetUrl(rawImg);
 
-    return {
-      ...n,
-      image: resolvedImage,
-      gallery: n.gallery?.map((g) => ({
-        ...g,
-        url: normalizeAssetUrl(g.url),
-      })),
-    };
-  });
+      return {
+        ...n,
+        image: resolvedImage,
+        gallery: n.gallery?.map((g) => ({
+          ...g,
+          url: normalizeAssetUrl(g.url),
+          poster: g.poster ? normalizeAssetUrl(g.poster) : undefined,
+        })),
+      };
+    })
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
   return {
     ...raw,
     news: normalizedNews,
@@ -201,8 +212,18 @@ export function useAktuelles(): AktuellesFeeds {
     fetch(AKTUELLES_URL, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d: AktuellesFeeds) => {
-        if (active && d && Array.isArray(d.news)) {
-          setFeeds(processFeeds(d));
+        if (!active || !d || !Array.isArray(d.news)) return;
+        const processed = processFeeds(d);
+        // Falls eine ältere statische JSON-Datei geladen wird, neuere Fallback-News behalten
+        const remoteIds = new Set(processed.news.map((n) => n.id));
+        const missingFromRemote = AKTUELLES_FALLBACK.news.filter((n) => !remoteIds.has(n.id));
+        if (missingFromRemote.length > 0) {
+          const mergedNews = [...missingFromRemote, ...processed.news].sort(
+            (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+          );
+          setFeeds({ ...processed, news: mergedNews });
+        } else {
+          setFeeds(processed);
         }
       })
       .catch(() => {});
