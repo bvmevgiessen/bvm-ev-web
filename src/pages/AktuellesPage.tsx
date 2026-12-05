@@ -303,7 +303,8 @@ export default function AktuellesPage() {
                         referrerPolicy="no-referrer"
                         onError={(e) => {
                           const target = e.currentTarget;
-                          if (target.src.includes('poster')) {
+                          target.onerror = null;
+                          if (target.src.includes('gazelle') && target.src.includes('poster')) {
                             target.src = '/assets/gazelle_film_still.jpeg';
                           }
                         }}
