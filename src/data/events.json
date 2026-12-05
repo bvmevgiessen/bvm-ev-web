@@ -793,5 +793,38 @@
       "Üyelerimiz ve davet ettikleri arkadaşlarıyla keyifli vakit"
     ],
     "fuerWenTr": "Dernek üyemiz genç kadınlar ve üyelerimizin bizzat davet ettiği arkadaşları (kayıt alınmamaktadır)."
+  },
+  {
+    "id": "adventsfruehstueck-frauen-2026",
+    "title": "Herzliche Einladung zum Adventsfrühstück!",
+    "category": "DIALOG",
+    "stream": "Interreligiöser Austausch",
+    "date": "2026-12-12T10:00:00",
+    "location": "Kulturzentrum BVM e.V., Siemensstr. 18, 35394 Gießen",
+    "image": "https://images.unsplash.com/photo-1734700012869-ec175eea4a54?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "posterImage": "/assets/aistudio/Screenshot_2026-12-05_at_23.11.42_37667bb4.png",
+    "badge": "Nur für Frauen",
+    "requiresRegistration": true,
+    "description": "Liebe Freundinnen, liebe Nachbarinnen,\n\nwir laden Sie ganz herzlich zu unserem gemütlichen Adventsfrühstück ein! Lassen Sie uns in besinnlicher Atmosphäre die Vorweihnachtszeit feiern, gute Gespräche führen und einander begegnen.\n\nEs erwartet Sie ein reichhaltiges, offenes Buffet mit hausgemachten Leckereien, warmen Getränken und einer herzlichen Gemeinschaft. Diese Veranstaltung richtet sich ausschließlich an Frauen – wir freuen uns über Ihre Anmeldung.",
+    "wasErwartetSie": [
+      "Reichhaltiges, offenes Buffet mit hausgemachten Leckereien",
+      "Warme Getränke in besinnlicher Vorweihnachtsatmosphäre",
+      "Gute Gespräche, Dialog & Begegnung",
+      "Herzliche Gemeinschaft für Freundinnen und Nachbarinnen"
+    ],
+    "fuerWen": "Ausschließlich für Frauen – alle Freundinnen und Nachbarinnen sind herzlich eingeladen (Anmeldung erforderlich).",
+    "titleTr": "Advent Kahvaltısına İçten Davet!",
+    "categoryTr": "DİYALOG",
+    "streamTr": "Dinlerarası Diyalog",
+    "locationTr": "Kültür Merkezi BVM e.V., Siemensstr. 18, 35394 Gießen",
+    "badgeTr": "Sadece Kadınlara Özel",
+    "descriptionTr": "Sevgili dostlarımız, değerli komşularımız,\n\nSizleri samimi Advent Kahvaltımıza gönülden davet ediyoruz! Huzurlu bir atmosferde Noel öncesi dönemi birlikte kutlayalım, güzel sohbetler edelim ve birbirimizle buluşalım.\n\nEv yapımı lezzetlerden oluşan zengin açık büfe, sıcak içecekler ve samimi bir ortam sizleri bekliyor. Bu etkinlik yalnızca kadınlara özeldir ve katılım için kayıt gereklidir.",
+    "wasErwartetSieTr": [
+      "Ev yapımı lezzetlerle zengin açık büfe kahvaltı",
+      "Sıcak içecekler ve huzurlu Advent atmosferi",
+      "Güzel sohbetler, dinlerarası diyalog ve buluşma",
+      "Kadın dostlarımız ve komşularımız için sıcak bir ortam"
+    ],
+    "fuerWenTr": "Yalnızca kadınlar içindir – tüm kadın dostlarımız ve komşularımız davetlidir (kayıt gereklidir)."
   }
 ]

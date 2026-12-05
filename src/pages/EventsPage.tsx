@@ -169,7 +169,9 @@ export default function EventsPage() {
                                   ? 'bg-rose-600 text-white'
                                   : event.requiresRegistration === false
                                     ? 'bg-emerald-600 text-white'
-                                    : 'bg-amber-500 text-white animate-pulse'
+                                    : (event as any).notice || event.badge?.toLowerCase().includes('verschoben') || event.badge?.toLowerCase().includes('ertelendi')
+                                      ? 'bg-amber-500 text-white animate-pulse'
+                                      : 'bg-brand-teal text-white'
                               }`}>
                                 {event.badge || (cardLang === 'tr' ? 'Ertelendi' : 'Verschoben')}
                               </div>
