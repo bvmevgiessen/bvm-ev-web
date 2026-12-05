@@ -752,5 +752,46 @@
       "Çay ve kahve eşliğinde sıcak, samimi ve saygılı bir buluşma"
     ],
     "fuerWenTr": "Dini konulara ve dinlerarası diyaloğa ilgi duyan herkes davetlidir. Düşüncelerinizi, bakış açınızı ve samimiyetinizi getirin!"
+  },
+  {
+    "id": "kerzen-bemalungs-workshop-2026",
+    "title": "Kerzen Bemalungs-Workshop – Gestalte deine eigene Kerze!",
+    "category": "JUGEND",
+    "stream": "Youth & Education",
+    "date": "2026-12-17T17:30:00",
+    "location": "Kulturzentrum BVM e.V., Siemensstraße 18, 35394 Gießen",
+    "image": "https://images.unsplash.com/photo-1603905179139-db12ab535ca9?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "posterImage": "/assets/kerzen_workshop_einladung.jpeg",
+    "badge": "Nur für Mitglieder · Keine Anmeldung",
+    "requiresRegistration": false,
+    "registrationBadge": "Nur für Mitglieder",
+    "noRegistrationTitle": "Keine Anmeldung erforderlich",
+    "noRegistrationText": "Für diesen Workshop werden keine Anmeldungen entgegengenommen. Die Veranstaltung ist ausschließlich für unsere Vereinsmitglieder – Mitglieder können jedoch gerne ihre Freundinnen einladen.",
+    "noRegistrationFooter": "Für Mitglieder & eingeladene Freundinnen",
+    "description": "Sei kreativ – gestalte deine eigene Kerze! Bei unserem Kerzen Bemalungs-Workshop im Kulturzentrum bemalen wir gemeinsam Stabkerzen, Stumpenkerzen und Teelichtgläser mit floralen Motiven, Herzen und individuellen Mustern.\n\nHinweis: Für dieses Programm gibt es keine öffentliche Anmeldung. Die Teilnahme ist unseren Vereinsmitgliedern sowie deren persönlich eingeladenen Freundinnen vorbehalten.",
+    "wasErwartetSie": [
+      "Kreatives Bemalen und Gestalten eigener Kerzen",
+      "Farben, Pinsel und vielfältige Kerzenformen vor Ort",
+      "Gemütliche Atmosphäre im Kulturzentrum",
+      "Exklusives Beisammensein für Mitglieder & eingeladene Freundinnen"
+    ],
+    "fuerWen": "Alle jungen Frauen aus unserem Verein sowie deren persönlich eingeladene Freundinnen (keine öffentliche Anmeldung).",
+    "titleTr": "Mum Boyama Atölyesi – Kendi Mumunu Tasarla!",
+    "categoryTr": "GENÇLİK",
+    "streamTr": "Gençlik & Eğitim",
+    "locationTr": "Kültür Merkezi BVM e.V., Siemensstraße 18, 35394 Gießen",
+    "badgeTr": "Üyelere Özel · Kayıt Alınmaz",
+    "registrationBadgeTr": "Üyelere Özel",
+    "noRegistrationTitleTr": "Kayıt Alınmamaktadır",
+    "noRegistrationTextTr": "Bu atölye için kayıt alınmamaktadır. Etkinlik yalnızca dernek üyelerimize özeldir; ancak üyelerimiz kendi arkadaşlarını davet edebilirler.",
+    "noRegistrationFooterTr": "Üyelerimiz ve davet ettikleri arkadaşları için",
+    "descriptionTr": "Yaratıcılığını göster – kendi mumunu tasarla! Kültür merkezimizde düzenlediğimiz Mum Boyama Atölyesi'nde çiçek desenleri, kalpler ve özgün motiflerle kendi mumlarımızı boyuyoruz.\n\nNot: Bu etkinlik için herkese açık kayıt alınmamaktadır. Katılım yalnızca dernek üyelerimiz ve üyelerimizin davet ettiği arkadaşları içindir.",
+    "wasErwartetSieTr": [
+      "Kendi mumlarını boyama ve özgün tasarım imkanı",
+      "Gerekli boya, fırça ve mum malzemeleri",
+      "Kültür merkezinde samimi ve sıcak bir ortam",
+      "Üyelerimiz ve davet ettikleri arkadaşlarıyla keyifli vakit"
+    ],
+    "fuerWenTr": "Dernek üyemiz genç kadınlar ve üyelerimizin bizzat davet ettiği arkadaşları (kayıt alınmamaktadır)."
   }
 ]

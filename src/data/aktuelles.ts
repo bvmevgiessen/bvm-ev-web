@@ -188,6 +188,28 @@ const BUILTIN_VEREINS_NEWS: NewsItem[] = [
   },
 ];
 
+const KERZEN_WORKSHOP_COVER_URL =
+  'https://images.unsplash.com/photo-1603905179139-db12ab535ca9?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
+
+const BUILTIN_UPCOMING_EVENTS: EventItem[] = [
+  {
+    id: 'kerzen-bemalungs-workshop-2026',
+    title: 'Kerzen Bemalungs-Workshop – Gestalte deine eigene Kerze!',
+    titleTr: 'Mum Boyama Atölyesi – Kendi Mumunu Tasarla!',
+    date: '2026-12-17T17:30:00',
+    location: 'Kulturzentrum BVM e.V., Siemensstraße 18, 35394 Gießen',
+    locationTr: 'Kültür Merkezi BVM e.V., Siemensstraße 18, 35394 Gießen',
+    category: 'JUGEND',
+    categoryTr: 'GENÇLİK',
+    image: KERZEN_WORKSHOP_COVER_URL,
+    description:
+      'Sei kreativ – gestalte deine eigene Kerze! Bei unserem Kerzen Bemalungs-Workshop im Kulturzentrum bemalen wir gemeinsam eigene Kerzen. Exklusiv für Vereinsmitglieder & eingeladene Freundinnen (keine öffentliche Anmeldung).',
+    descriptionTr:
+      'Yaratıcılığını göster – kendi mumunu tasarla! Kültür merkezimizde kendi mumlarımızı boyuyoruz. Yalnızca üyelerimiz ve davet ettikleri arkadaşları içindir (kayıt alınmamaktadır).',
+    link: '/events/kerzen-bemalungs-workshop-2026',
+  },
+];
+
 const LEGACY_ASSET_MAP: Record<string, string> = {
   '/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.13_148f4b37.jpeg': '/assets/keramikabend_tisch.jpeg',
   '/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.12_bcdc980e.jpeg': '/assets/keramikabend_schalen_1.jpeg',
@@ -198,6 +220,7 @@ const LEGACY_ASSET_MAP: Record<string, string> = {
   '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.23.24__1__c9a2e568.jpeg': '/assets/acai_zutaten.jpeg',
   '/assets/aistudio/WhatsApp_Image_2026-12-04_at_21.23.24__2__71430ea5.jpeg': '/assets/acai_bowls.jpeg',
   '/assets/aistudio/WhatsApp_Video_2026-12-04_at_21.23.26_105eb20f.mp4': '/assets/acai_video.mp4',
+  '/assets/aistudio/WhatsApp_Image_2026-12-04_at_17.23.37_0867cf44.jpeg': '/assets/kerzen_workshop_einladung.jpeg',
 };
 
 function normalizeAssetUrl(url?: string): string {
@@ -246,9 +269,27 @@ function processFeeds(raw: AktuellesFeeds): AktuellesFeeds {
     })
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+  const startOfTodayMs = new Date().setHours(0, 0, 0, 0);
+  const rawEvents = Array.isArray(raw.events) ? raw.events : [];
+  const existingEventIds = new Set(rawEvents.map((e) => e.id));
+  const combinedEvents = [
+    ...BUILTIN_UPCOMING_EVENTS.filter((e) => !existingEventIds.has(e.id)),
+    ...rawEvents,
+  ]
+    .map((e) => ({
+      ...e,
+      image: normalizeAssetUrl(e.image),
+    }))
+    .filter((e) => {
+      const t = new Date(e.date).getTime();
+      return !isNaN(t) && t >= startOfTodayMs;
+    })
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+
   return {
     ...raw,
     news: normalizedNews,
+    events: combinedEvents,
   };
 }
 
@@ -280,17 +321,27 @@ export function useAktuelles(): AktuellesFeeds {
       .then((d: AktuellesFeeds) => {
         if (!active || !d || !Array.isArray(d.news)) return;
         const processed = processFeeds(d);
-        // Falls eine ältere statische JSON-Datei geladen wird, neuere Fallback-News behalten
-        const remoteIds = new Set(processed.news.map((n) => n.id));
-        const missingFromRemote = AKTUELLES_FALLBACK.news.filter((n) => !remoteIds.has(n.id));
-        if (missingFromRemote.length > 0) {
-          const mergedNews = [...missingFromRemote, ...processed.news].sort(
-            (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-          );
-          setFeeds({ ...processed, news: mergedNews });
-        } else {
-          setFeeds(processed);
-        }
+        // Falls eine ältere statische JSON-Datei geladen wird, neuere Fallback-News & Events behalten
+        const remoteNewsIds = new Set(processed.news.map((n) => n.id));
+        const missingNews = AKTUELLES_FALLBACK.news.filter((n) => !remoteNewsIds.has(n.id));
+        const remoteEventIds = new Set(processed.events.map((e) => e.id));
+        const missingEvents = AKTUELLES_FALLBACK.events.filter((e) => !remoteEventIds.has(e.id));
+
+        const mergedNews =
+          missingNews.length > 0
+            ? [...missingNews, ...processed.news].sort(
+                (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+              )
+            : processed.news;
+
+        const mergedEvents =
+          missingEvents.length > 0
+            ? [...missingEvents, ...processed.events].sort(
+                (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+              )
+            : processed.events;
+
+        setFeeds({ ...processed, news: mergedNews, events: mergedEvents });
       })
       .catch(() => {});
     return () => {

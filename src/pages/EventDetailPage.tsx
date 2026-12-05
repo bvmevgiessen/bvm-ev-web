@@ -243,6 +243,22 @@ export default function EventDetailPage() {
                     <span className="font-bold text-brand-navy">{event.location}</span>
                   </div>
                 </div>
+
+                {event.posterImage && (
+                  <div className="bg-slate-50 p-6 md:p-8 rounded-[2rem] border border-slate-100">
+                    <h2 className="text-xl font-bold text-brand-navy mb-4">
+                      {currentLang === 'tr' ? 'Etkinlik Davetiyesi' : 'Veranstaltungseinladung'}
+                    </h2>
+                    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm max-w-md">
+                      <img
+                        src={event.posterImage}
+                        alt={event.title}
+                        className="w-full h-auto object-contain"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Registration / Info Box */}
@@ -276,7 +292,7 @@ export default function EventDetailPage() {
                               : isPastEvent 
                                 ? strings.pastEvent 
                                 : isNoRegistration 
-                                  ? strings.openToAll 
+                                  ? (event.registrationBadge || strings.openToAll)
                                   : strings.requestQuery}
                         </span>
                       </div>
@@ -339,14 +355,16 @@ export default function EventDetailPage() {
                         <Sparkles size={30} />
                       </div>
                       <div>
-                        <h3 className="text-lg font-bold text-brand-navy mb-1.5">{strings.noRegistrationNeeded}</h3>
+                        <h3 className="text-lg font-bold text-brand-navy mb-1.5">
+                          {event.noRegistrationTitle || strings.noRegistrationNeeded}
+                        </h3>
                         <p className="text-slate-600 text-sm leading-relaxed">
-                          {strings.noRegistrationText}
+                          {event.noRegistrationText || strings.noRegistrationText}
                         </p>
                       </div>
                       <div className="pt-2">
                         <span className="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 bg-white px-4 py-2 rounded-xl border border-emerald-200/60 shadow-sm">
-                          <CheckCircle2 size={15} className="text-emerald-600" /> {strings.freeAdmission}
+                          <CheckCircle2 size={15} className="text-emerald-600" /> {event.noRegistrationFooter || strings.freeAdmission}
                         </span>
                       </div>
                     </div>
@@ -500,3 +518,4 @@ export default function EventDetailPage() {
     </div>
   );
 }
+

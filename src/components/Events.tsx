@@ -169,7 +169,9 @@ export default function Events() {
                         <div className={`px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-lg ${
                           isCancelled
                             ? 'bg-rose-600 text-white'
-                            : 'bg-amber-500 text-white animate-pulse'
+                            : event.requiresRegistration === false
+                              ? 'bg-emerald-600 text-white'
+                              : 'bg-amber-500 text-white animate-pulse'
                         }`}>
                           {event.badge || (lang === 'tr' ? 'Ertelendi' : 'Verschoben')}
                         </div>

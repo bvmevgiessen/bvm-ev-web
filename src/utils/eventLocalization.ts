@@ -21,6 +21,15 @@ export interface BVMEvent {
   badge?: string;
   badgeTr?: string;
   requiresRegistration?: boolean;
+  posterImage?: string;
+  registrationBadge?: string;
+  registrationBadgeTr?: string;
+  noRegistrationTitle?: string;
+  noRegistrationTitleTr?: string;
+  noRegistrationText?: string;
+  noRegistrationTextTr?: string;
+  noRegistrationFooter?: string;
+  noRegistrationFooterTr?: string;
   notice?: {
     type?: string;
     title: string;
@@ -175,6 +184,10 @@ export function getLocalizedEvent(event: any, lang: EventLanguage) {
     fuerWen: isTr && event.fuerWenTr ? event.fuerWenTr : event.fuerWen,
     badge: isTr && event.badgeTr ? event.badgeTr : event.badge,
     location: isTr && event.locationTr ? event.locationTr : event.location,
+    registrationBadge: isTr && event.registrationBadgeTr ? event.registrationBadgeTr : event.registrationBadge,
+    noRegistrationTitle: isTr && event.noRegistrationTitleTr ? event.noRegistrationTitleTr : event.noRegistrationTitle,
+    noRegistrationText: isTr && event.noRegistrationTextTr ? event.noRegistrationTextTr : event.noRegistrationText,
+    noRegistrationFooter: isTr && event.noRegistrationFooterTr ? event.noRegistrationFooterTr : event.noRegistrationFooter,
     notice: event.notice ? {
       ...event.notice,
       title: isTr && event.notice.titleTr ? event.notice.titleTr : event.notice.title,
