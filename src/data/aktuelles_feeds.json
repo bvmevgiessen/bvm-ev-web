@@ -1,11 +1,59 @@
 {
-  "generatedAt": "2026-12-04T19:17:14.291798+00:00",
+  "generatedAt": "2026-12-05T14:16:18.408273+00:00",
   "lastUpdated": {
-    "news": "2026-12-04T19:17:14.291798+00:00",
-    "events": "2026-12-04T19:17:14.291798+00:00",
-    "blogs": "2026-12-04T19:17:14.291798+00:00"
+    "news": "2026-12-05T14:16:18.408273+00:00",
+    "events": "2026-12-05T14:16:18.408273+00:00",
+    "blogs": "2026-12-05T14:16:18.408273+00:00"
   },
   "news": [
+    {
+      "id": "news-maedelsabend-acai-bowl-2026",
+      "category": "Jugend & Begegnung",
+      "date": "2026-11-28T17:00:00",
+      "title": "Gemütlicher Mädelsabend: »Make your own Açaí Bowl« voller Genuss & neuer Freundschaften",
+      "image": "https://images.unsplash.com/photo-1627308594190-a057cd4bfac8?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "gallery": [
+        {
+          "url": "/assets/acai_bowls.jpeg",
+          "title": "Selbstgemachte Açaí Bowls mit Lieblingstoppings",
+          "caption": "Frisch zubereitete Açaí Bowls, liebevoll dekoriert mit Bananen, Kiwi, Blaubeeren, Granola, Kokosraspeln und Schokodrops."
+        },
+        {
+          "url": "/assets/acai_tisch.jpeg",
+          "title": "Festlich gedeckte Tafel im Kulturzentrum",
+          "caption": "Bei Kerzenschein, Kaminfeuer-Atmosphäre und einer großen Auswahl an Toppings kamen junge Frauen in gemütlicher Runde zusammen."
+        },
+        {
+          "url": "/assets/acai_zutaten.jpeg",
+          "title": "Frische Beeren, Bananen & Bio-Açaí-Zubereitung",
+          "caption": "Mit Bio-Açaí-Drops, frischen Erdbeeren, Brombeeren, Himbeeren und Bananen wurden die Bowls direkt gemeinsam frisch gemixt."
+        },
+        {
+          "url": "/assets/acai_einladung.jpeg",
+          "title": "Einladung zum »Make your own Açaí Bowl« Mädelsabend",
+          "caption": "Offizielle Einladung unserer Jugend-Plattform für Samstag, den 28. November ab 17:00 Uhr."
+        },
+        {
+          "url": "/assets/acai_video.mp4",
+          "type": "video",
+          "poster": "/assets/acai_tisch.jpeg",
+          "title": "Video-Einblick: Gemütliche Atmosphäre am Tisch",
+          "caption": "Kurzer Eindruck vom liebevoll eingedeckten Buffet mit Toppings, Teelichtern und gemütlicher Musik vor dem Kaminfeuer."
+        }
+      ],
+      "location": "Kulturzentrum BVM e.V., Siemensstr. 18, 35394 Gießen",
+      "shortText": "Unter dem Motto »Make your own Açaí Bowl« lud unsere Jugend-Plattform am Samstag, den 28. November ab 17:00 Uhr zu einem herzlichen Mädelsabend ins Kulturzentrum ein. In festlicher Atmosphäre mit Kerzenschein, vielfältigen Lieblingstoppings und frischen Bowls entstanden schöne Gespräche und neue Bekanntschaften.",
+      "customSectionTitle": "Gemeinschaft, Genuss & gelebtes Miteinander",
+      "customSectionContent": "An der festlich in Bordeauxrot und Gold gedeckten Tafel warteten frische Beeren, Bananen, knuspriges Granola, Nussmuse, Kokosraspel und Schokoladendrops darauf, nach eigenem Geschmack kombiniert zu werden.\n\nNeben dem gemeinsamen Zubereiten der gesunden Bowls stand vor allem das Miteinander im Mittelpunkt: In entspannter Atmosphäre vor dem warmen Kaminfeuer auf der Leinwand wurde gelacht, erzählt und der Alltag für ein paar Stunden vergessen. So stärkt unsere Jugend-Plattform Freundschaften, Zusammenhalt und neue Begegnungen in Mittelhessen.",
+      "highlights": [
+        "Organisiert von der Jugend-Plattform des BVM e.V. als gemütlicher Mädelsabend am Samstag, 28. November ab 17:00 Uhr.",
+        "DIY Açaí-Bowl-Station mit Bio-Açaí, frischen Beeren, Obst, Granola, Chia, Nussmusen und Schokodrops.",
+        "Liebevoll gedeckte Tafel mit Kerzenschein und Kaminfeuer-Stimmung im Kulturzentrum (Siemensstr. 18, 35394 Gießen).",
+        "Raum für schöne Gespräche, offene Begegnungen und neue Bekanntschaften in herzlicher Gemeinschaft."
+      ],
+      "speech": "»Gestalte deine eigene Açaí Bowl mit deinen Lieblingstoppings! Freu dich auf einen gemütlichen Mädelsabend voller leckerer Bowls, schöner Gespräche und neuer Bekanntschaften.«",
+      "persons": []
+    },
     {
       "id": "news-jugend-keramikabend-2026",
       "category": "Jugend & Begegnung",
