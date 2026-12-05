@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, MapPin, Clock, ArrowLeft, CheckCircle2, Users, Info, Sparkles, XCircle, Ticket, ExternalLink } from 'lucide-react';
+import { Calendar, MapPin, Clock, ArrowLeft, CheckCircle2, Users, Info, Sparkles, XCircle, Ticket, ExternalLink, X, ZoomIn } from 'lucide-react';
 import { useForm, ValidationError } from '@formspree/react';
 import Navbar from '../components/Navbar';
 import ShareButtons from '../components/ShareButtons';
@@ -22,6 +22,7 @@ export default function EventDetailPage() {
   const rawEvent = eventsData.find(e => e.id === eventId);
   const [state, handleSubmit] = useForm('xbdpbjkb');
   const [attendeeCount, setAttendeeCount] = useState(1);
+  const [isPosterZoomed, setIsPosterZoomed] = useState(false);
 
   // Initialize language from URL query (?lang=tr or ?lang=de) or saved preference
   const [currentLang, setCurrentLang] = useState<EventLanguage>(() => {
@@ -51,6 +52,17 @@ export default function EventDetailPage() {
     }
   }, [searchParams]);
 
+  useEffect(() => {
+    if (!isPosterZoomed) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsPosterZoomed(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isPosterZoomed]);
+
   if (!rawEvent) {
     const fallbackStrings = eventUiStrings[currentLang];
     return (
@@ -76,6 +88,7 @@ export default function EventDetailPage() {
     event.badge?.toLowerCase().includes('keine anmeldung') ||
     event.badge?.toLowerCase().includes('kayıt gerekmez');
   const hasTicketLink = Boolean((rawEvent as any)?.ticketLink);
+  const posterSrc = event.posterImage;
 
   return (
     <div className="min-h-screen bg-white">
@@ -128,7 +141,11 @@ export default function EventDetailPage() {
                     <span className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-sm inline-block ${
                       isCancelled 
                         ? 'bg-rose-600 text-white' 
-                        : 'bg-amber-500 text-white animate-pulse'
+                        : (event as any).notice || event.badge?.toLowerCase().includes('verschoben') || event.badge?.toLowerCase().includes('ertelendi')
+                          ? 'bg-amber-500 text-white animate-pulse'
+                          : isNoRegistration
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-brand-orange text-white'
                     }`}>
                       {event.badge || (currentLang === 'tr' ? 'Ertelendi' : 'Verschoben')}
                     </span>
@@ -222,6 +239,37 @@ export default function EventDetailPage() {
                   </div>
                 )}
 
+                {posterSrc && (
+                  <div className="bg-slate-50 p-6 md:p-8 rounded-[2rem] border border-slate-100">
+                    <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
+                      <h2 className="text-2xl font-bold text-brand-navy">
+                        {currentLang === 'tr' ? 'Etkinlik Afişi & Davetiye' : 'Event-Flyer & Einladung'}
+                      </h2>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                        <ZoomIn size={15} className="text-brand-teal" />
+                        {currentLang === 'tr' ? 'Büyütmek için tıklayın' : 'Zum Vergrößern klicken'}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIsPosterZoomed(true)}
+                      aria-label={currentLang === 'tr' ? 'Etkinlik afişini büyüt' : 'Event-Flyer vergrößern'}
+                      className="group relative block w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-all cursor-zoom-in text-left"
+                    >
+                      <img
+                        src={posterSrc}
+                        alt={event.title}
+                        className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                        referrerPolicy="no-referrer"
+                      />
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-navy/85 text-white text-xs font-semibold backdrop-blur-sm shadow-sm opacity-90 group-hover:opacity-100 transition-opacity">
+                        <ZoomIn size={14} />
+                        {currentLang === 'tr' ? 'Büyüt' : 'Vergrößern'}
+                      </span>
+                    </button>
+                  </div>
+                )}
+
                 <div className="grid md:grid-cols-3 gap-6 md:gap-8">
                   <div className="flex flex-col items-center text-center p-6 bg-slate-50 rounded-3xl border border-slate-100">
                     <Calendar className="text-brand-teal mb-3" size={32} />
@@ -243,22 +291,6 @@ export default function EventDetailPage() {
                     <span className="font-bold text-brand-navy">{event.location}</span>
                   </div>
                 </div>
-
-                {event.posterImage && (
-                  <div className="bg-slate-50 p-6 md:p-8 rounded-[2rem] border border-slate-100">
-                    <h2 className="text-xl font-bold text-brand-navy mb-4">
-                      {currentLang === 'tr' ? 'Etkinlik Davetiyesi' : 'Veranstaltungseinladung'}
-                    </h2>
-                    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm max-w-md">
-                      <img
-                        src={event.posterImage}
-                        alt={event.title}
-                        className="w-full h-auto object-contain"
-                        referrerPolicy="no-referrer"
-                      />
-                    </div>
-                  </div>
-                )}
               </div>
 
               {/* Registration / Info Box */}
@@ -515,6 +547,44 @@ export default function EventDetailPage() {
           </div>
         </section>
       </main>
+
+      <AnimatePresence>
+        {isPosterZoomed && posterSrc && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsPosterZoomed(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={currentLang === 'tr' ? 'Etkinlik Afişi & Davetiye' : 'Event-Flyer & Einladung'}
+            className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+          >
+            <button
+              type="button"
+              onClick={() => setIsPosterZoomed(false)}
+              aria-label={currentLang === 'tr' ? 'Kapat' : 'Schließen'}
+              className="absolute top-4 right-4 md:top-6 md:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X size={24} />
+            </button>
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl max-h-[90vh] flex items-center justify-center"
+            >
+              <img
+                src={posterSrc}
+                alt={event.title}
+                className="max-h-[90vh] w-auto object-contain rounded-2xl shadow-2xl"
+                referrerPolicy="no-referrer"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

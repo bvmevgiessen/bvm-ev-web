@@ -193,6 +193,22 @@ const KERZEN_WORKSHOP_COVER_URL =
 
 const BUILTIN_UPCOMING_EVENTS: EventItem[] = [
   {
+    id: 'adventsfruehstueck-frauen-2026',
+    title: 'Herzliche Einladung zum Adventsfrühstück!',
+    titleTr: 'Advent Kahvaltısına İçten Davet!',
+    date: '2026-12-12T10:00:00',
+    location: 'Kulturzentrum BVM e.V., Siemensstr. 18, 35394 Gießen',
+    locationTr: 'Kültür Merkezi BVM e.V., Siemensstr. 18, 35394 Gießen',
+    category: 'DIALOG',
+    categoryTr: 'DİYALOG',
+    image: 'https://images.unsplash.com/photo-1734700012869-ec175eea4a54?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description:
+      'Gemütliches Adventsfrühstück ausschließlich für Frauen in besinnlicher Atmosphäre – mit reichhaltigem Buffet, warmen Getränken und herzlichen Begegnungen (Anmeldung erforderlich).',
+    descriptionTr:
+      'Yalnızca kadınlara özel samimi Advent Kahvaltısı – zengin açık büfe, sıcak içecekler ve güzel sohbetlerle buluşuyoruz (kayıt gereklidir).',
+    link: '/events/adventsfruehstueck-frauen-2026',
+  },
+  {
     id: 'kerzen-bemalungs-workshop-2026',
     title: 'Kerzen Bemalungs-Workshop – Gestalte deine eigene Kerze!',
     titleTr: 'Mum Boyama Atölyesi – Kendi Mumunu Tasarla!',
