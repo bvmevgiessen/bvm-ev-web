@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-02T00:22:45.165449+00:00",
+  "generatedAt": "2026-12-07T17:24:38.413514+00:00",
   "lastUpdated": {
-    "news": "2026-11-23T16:19:31.954036+00:00",
+    "news": "2026-12-07T17:24:38.413514+00:00",
     "reports": "2026-12-02T00:22:45.165449+00:00",
     "infographics": "2026-12-02T00:22:45.165449+00:00",
     "multimedia": "2026-12-02T00:22:45.165449+00:00"
   },
   "news": [
     {
-      "id": "tr724-621107295",
-      "title": "Mahinur Göktaş’tan Özgür Özel’e diploma cevabı: “Derslere fiilen katıldım”",
-      "date": "2026-11-30T14:49:36+00:00",
-      "source": "TR724",
+      "id": "zamanamerika-2770887087",
+      "title": "ABD borsalarında büyük değişim başladı",
+      "date": "2026-12-07T09:54:53+00:00",
+      "source": "Zaman Amerika",
       "category": "Exil-Medien",
-      "summary": "Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, Ekrem İmamoğlu'nun Belçika diplomasına ilişkin açıklamalarında kendisinin mezun olduğu üniversiteyi de gündeme getiren YENİ Parti Genel Başkanı Özgür Özel'e yanıt verdi. …",
-      "url": "https://www.tr724.com/mahinur-goktastan-ozgur-ozele-diploma-cevabi-derslere-fiilen-katildim/"
+      "summary": "Dünyadaki pek çok yatırımcı için ABD borsalarının yer ayrıdır. Değer açısından zirvede yer alan şirketlerin pek çoğu ABD’de bulunur ve bu şirketlerin hisselerini almak için ABD borsalarında işlem yapmak gerekir. Ancak ABD’de yaşamayan ve dünyanın farklı yerlerinden brookerlar ile hizmet alan yatırımcılar için durum zordu. …",
+      "url": "https://zamanamerika.com/haberler/ekonomi/abd-borsalarinda-buyuk-degisim-basladi/"
     },
     {
-      "id": "tr724-3470819839",
-      "title": "Bakan Mahinur Göktaş’ın diploması da Brüksel’deki kardeş üniversiteden",
-      "date": "2026-11-30T13:48:46+00:00",
-      "source": "TR724",
-      "category": "Exil-Medien",
-      "summary": "Ekrem İmamoğlu'nun Belçika'dan aldığı yeni lisans diplomasına sahtecilik soruşturması başlatılmasının ardından Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş'ın eğitim geçmişi gündeme geldi. …",
-      "url": "https://www.tr724.com/bakan-mahinur-goktasin-diplomasi-da-brukseldeki-kardes-universiteden/"
+      "id": "stockholmcf-5719570897",
+      "title": "Council of Europe presses Turkey to remedy rights violations in post-coup convictions",
+      "date": "2026-12-05T16:42:49+00:00",
+      "source": "Stockholm Center for Freedom",
+      "category": "Gerichtsurteil",
+      "summary": "The Council of Europe’s Committee of Ministers on Thursday renewed its call for Turkey to address systemic flaws in terrorism convictions over alleged links to the faith-based Gülen movement, as government figures showed that only 24 of 1,499 cases reopened following European Court of Human Rights (ECtHR) rulings had resulted in acquittal …",
+      "url": "https://stockholmcf.org/council-of-europe-presses-turkey-to-remedy-rights-violations-in-post-coup-convictions/"
     },
     {
       "id": "news-ecthr-yalcinkaya",
