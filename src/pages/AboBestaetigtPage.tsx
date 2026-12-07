@@ -20,6 +20,7 @@ const API_BASE =
   'https://bvm-newsletter-api.onrender.com';
 
 const DOWNLOAD_URL = `${API_BASE}/api/newsletter/download`;
+const LATEST_STATIC_PDF = '/newsletter-latest.pdf';
 const FALLBACK_STATIC_PDF = '/assets/pdf/newsletter-latest.pdf';
 
 export default function AboBestaetigtPage() {
@@ -91,27 +92,35 @@ export default function AboBestaetigtPage() {
   }, [urlStatus, emailParam, tokenParam]);
 
   const handleDownloadClick = async () => {
-    try {
-      const response = await fetch(DOWNLOAD_URL, { method: 'GET' });
-      if (response.ok) {
-        const blob = await response.blob();
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'bvm-newsletter-aktuell.pdf';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          window.URL.revokeObjectURL(url);
-          document.body.removeChild(a);
-        }, 200);
-        return;
+    const urls = [LATEST_STATIC_PDF, DOWNLOAD_URL, FALLBACK_STATIC_PDF];
+    for (const targetUrl of urls) {
+      try {
+        const response = await fetch(targetUrl, { method: 'GET', cache: 'no-store' });
+        const contentType = (response.headers.get('content-type') || '').toLowerCase();
+        if (response.ok && !contentType.includes('text/html')) {
+          const blob = await response.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'bvm-newsletter-aktuell.pdf';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+          }, 200);
+          return;
+        }
+      } catch {
+        // try next source
       }
-    } catch {
-      // ignore, fall through to fallback
     }
-    // Fallback
-    window.open(FALLBACK_STATIC_PDF, '_blank');
+    const a = document.createElement('a');
+    a.href = LATEST_STATIC_PDF;
+    a.download = 'bvm-newsletter-aktuell.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   };
 
   return (
