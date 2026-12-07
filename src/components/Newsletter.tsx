@@ -14,6 +14,7 @@ const API_BASE =
 
 const SUBSCRIBE_URL = `${API_BASE}/api/newsletter/subscribe`;
 const DOWNLOAD_URL = `${API_BASE}/api/newsletter/download`;
+const LATEST_STATIC_PDF = '/newsletter-latest.pdf';
 const FALLBACK_STATIC_PDF = '/assets/pdf/newsletter-latest.pdf';
 
 export default function Newsletter() {
@@ -82,34 +83,58 @@ export default function Newsletter() {
     if (isDownloading) return;
 
     setIsDownloading(true);
-    setDownloadNote('PDF wird abgerufen (bei Server-Ruhezustand kurz Geduld)...');
+    setDownloadNote('Aktuelle Ausgabe wird heruntergeladen...');
+
+    const isPdfResponse = (res: Response | null): res is Response => {
+      if (!res || !res.ok) return false;
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      return !contentType.includes('text/html');
+    };
 
     try {
-      // Create an AbortController with 20s timeout for the live backend
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 20000);
-
       let response: Response | null = null;
-      let usedFallback = false;
 
       try {
-        response = await fetch(DOWNLOAD_URL, {
+        const staticRes = await fetch(LATEST_STATIC_PDF, {
           method: 'GET',
-          signal: controller.signal,
+          cache: 'no-store',
         });
-      } catch (fetchErr) {
-        console.warn('[Newsletter] Live PDF fetch failed or timed out, trying fallback static PDF...', fetchErr);
-      } finally {
-        clearTimeout(timeoutId);
+        if (isPdfResponse(staticRes)) {
+          response = staticRes;
+        }
+      } catch (staticErr) {
+        console.warn('[Newsletter] Static latest PDF fetch failed, trying API...', staticErr);
       }
 
-      if (!response || !response.ok) {
-        // Fallback to static prebuilt PDF in public folder
-        response = await fetch(FALLBACK_STATIC_PDF);
-        usedFallback = true;
+      if (!response) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
+        try {
+          const apiRes = await fetch(DOWNLOAD_URL, {
+            method: 'GET',
+            signal: controller.signal,
+          });
+          if (isPdfResponse(apiRes)) {
+            response = apiRes;
+          }
+        } catch (fetchErr) {
+          console.warn('[Newsletter] Live PDF fetch failed or timed out, trying legacy static PDF...', fetchErr);
+        } finally {
+          clearTimeout(timeoutId);
+        }
       }
 
-      if (response && response.ok) {
+      if (!response) {
+        const fallbackRes = await fetch(FALLBACK_STATIC_PDF, {
+          method: 'GET',
+          cache: 'no-store',
+        });
+        if (isPdfResponse(fallbackRes)) {
+          response = fallbackRes;
+        }
+      }
+
+      if (response) {
         const blob = await response.blob();
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -118,27 +143,31 @@ export default function Newsletter() {
         a.download = 'bvm-newsletter-aktuell.pdf';
         document.body.appendChild(a);
         a.click();
-        
+
         setTimeout(() => {
           window.URL.revokeObjectURL(url);
           document.body.removeChild(a);
         }, 200);
 
-        setDownloadNote(
-          usedFallback
-            ? 'Ausgabe erfolgreich heruntergeladen.'
-            : 'Aktuellste Quartalsausgabe erfolgreich heruntergeladen.'
-        );
+        setDownloadNote('Aktuellste Quartalsausgabe erfolgreich heruntergeladen.');
       } else {
-        // As a final resort, open the download URL in new tab directly
-        window.open(DOWNLOAD_URL, '_blank', 'noopener,noreferrer');
-        setDownloadNote('Download wurde im neuen Tab gestartet.');
+        const a = document.createElement('a');
+        a.href = LATEST_STATIC_PDF;
+        a.download = 'bvm-newsletter-aktuell.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setDownloadNote('PDF-Download gestartet.');
       }
     } catch (err) {
       console.error('[Newsletter] Download error:', err);
-      // Direct link fallback
-      window.open(FALLBACK_STATIC_PDF, '_blank');
-      setDownloadNote('PDF wird geöffnet.');
+      const a = document.createElement('a');
+      a.href = LATEST_STATIC_PDF;
+      a.download = 'bvm-newsletter-aktuell.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setDownloadNote('PDF-Download gestartet.');
     } finally {
       setIsDownloading(false);
       setTimeout(() => {
