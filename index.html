@@ -2,7 +2,7 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <!-- Content Security Policy (CSP) -->
     <!-- Security: Hardened to resolve Aikido findings. Allowed Jotform, Cloudflare Turnstile, and Newsletter API endpoints. -->
@@ -17,11 +17,15 @@
       content="BVM – Bildung und Verständigung Mittelhessen e.V. Plattform für Integration, Dialog, Community und Jugend in der Mittelhessen-Region."
     />
 
-    <!-- Favicons -->
+    <!-- Favicons & Apple Mobile App (iOS Safari) -->
     <link rel="icon" type="image/svg+xml" href="/bvm-icon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/bvm-icon.svg" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1e3a8a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="BVM e.V." />
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website" />
@@ -33,9 +37,9 @@
     />
     <meta property="og:image" content="/bvm-icon.svg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="/assets/index-D-yAn93P.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CBRFUHWj.css">
-  </head>
+    <script type="module" crossorigin src="/assets/index-BSzptv7e.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D7Flest1.css">
+  <link rel="manifest" href="/manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
   </body>
