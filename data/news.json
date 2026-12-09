@@ -48,6 +48,42 @@
     "persons": []
   },
   {
+    "id": "news-kinder-cookie-day-2026",
+    "category": "Kinder & Kultur",
+    "date": "2026-11-01T11:00:00",
+    "title": "Cookie Day im Wochenend-Kulturkurs: Kinder backen ihre Lieblingskekse",
+    "image": "https://images.unsplash.com/photo-1610558269197-70cfbad7c556?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "gallery": [
+      {
+        "url": "/assets/aistudio/WhatsApp_Image_2026-12-09_at_13.36.20_24524671.jpeg",
+        "title": "Cookie Day: Kreativ gestaltete Lieblingskekse",
+        "caption": "Bunte Backbleche und Teller voller fantasievoller Motive – von Bärchen und Pandas über Smileys bis hin zu Sternen und Herzen."
+      },
+      {
+        "url": "/assets/aistudio/WhatsApp_Image_2026-12-09_at_13.36.20__1__843a4df4.jpeg",
+        "title": "Gemeinsames Ausrollen und Formen am Kurstisch",
+        "caption": "Mit Nudelholz, Ausstechformen und hellem sowie Schoko-Teig gestalteten die Kinder Schritt für Schritt ihre eigenen Kreationen."
+      },
+      {
+        "url": "/assets/aistudio/WhatsApp_Image_2026-12-09_at_13.36.21_e812a04b.jpeg",
+        "title": "Wochenend-Kulturkurs in fröhlicher Gemeinschaft",
+        "caption": "An zwei großen Tischen wurde gemeinsam geknetet, gelacht und gebacken – ein rundum gelungenes Wochenenderlebnis für die Kinder."
+      }
+    ],
+    "location": "Kulturzentrum BVM e.V., Siemensstr. 18, 35394 Gießen",
+    "shortText": "Im Rahmen unserer Wochenend-Kulturkurse für Kinder feierten wir am Sonntag, den 1. November 2026 einen fröhlichen »Cookie Day«. Mit viel Begeisterung rollten die Kinder Teig aus, stachen kreative Formen aus und gestalteten ihre ganz persönlichen Lieblingskekse.",
+    "customSectionTitle": "Kreativität, Gemeinschaft & Freude am Wochenende",
+    "customSectionContent": "Unsere Kulturkurse am Wochenende bieten Kindern einen lebendigen Raum zum Lernen, Entdecken und Miteinander. Beim großen »Cookie Day« stand dieses Mal das gemeinsame Backen im Mittelpunkt: Aus hellem Mürbeteig und Schokoladenteig entstanden kleine Kunstwerke – von niedlichen Bärchen und Pandas über lachende Gesichter bis hin zu Herzen, Blumen und Sternen.\n\nWährend geknetet, gerollt und verziert wurde, stärkten die Kinder spielerisch ihre Feinmotorik, Teamarbeit und Kreativität. Der stolze Moment nach dem Backen, als alle ihre duftenden Lieblingskekse gemeinsam bewundern und probieren konnten, machte den Sonntag zu einem unvergesslichen Gemeinschaftserlebnis.",
+    "highlights": [
+      "Veranstaltet am Sonntag, 1. November 2026 im Rahmen unserer Wochenend-Kulturkurse für Kinder.",
+      "Cookie Day: Eigenständiges Ausrollen, Ausstechen und Verzieren von Lieblingskeksen aus hellem und dunklem Teig.",
+      "Fantasievolle Motive wie Bärchen, Pandas, Smileys, Blumen, Herzen und Sterne.",
+      "Förderung von Kreativität, Miteinander und Gemeinschaftsgefühl im Kulturzentrum BVM e.V."
+    ],
+    "speech": "»Wenn Kinder gemeinsam mit Begeisterung kneten, gestalten und ihre Lieblingskekse teilen, entstehen genau die warmen Momente von Gemeinschaft und Freude, für die unsere Wochenendkurse stehen.«",
+    "persons": []
+  },
+  {
     "id": "news-jugend-keramikabend-2026",
     "category": "Jugend & Begegnung",
     "date": "2026-10-08T17:00:00",
