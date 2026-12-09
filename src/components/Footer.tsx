@@ -8,6 +8,7 @@ import Logo from './Logo';
 import CookieFingerprintButton from './CookieFingerprintButton';
 import CookieSettingsModal from './CookieSettingsModal';
 import FormShield from './FormShield';
+import { PWAInstallButton } from './PWAInstallButton';
 import { satzungContent, donationContent, impressumContent, privacyContent } from '../data/legalContents';
 
 export default function Footer() {
@@ -86,6 +87,7 @@ export default function Footer() {
             <li><Link to="/justicesquare" className="text-brand-teal hover:text-white transition-colors font-bold flex items-center gap-1.5">⚖️ JusticeSquare</Link></li>
             <li><Link to="/#contact" className="hover:text-white transition-colors">Kontakt</Link></li>
             <li><Link to="/admin/surveys" className="text-slate-500 hover:text-brand-teal transition-colors font-semibold">🔑 Admin-Dashboard</Link></li>
+            <li><PWAInstallButton variant="footer" /></li>
           </ul>
         </div>
 
