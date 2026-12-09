@@ -3,6 +3,7 @@ import { Menu, X, ChevronDown, Mail, Scale } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router';
 import Logo from './Logo';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,7 +35,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled || !isHome ? 'bg-white/90 backdrop-blur-md shadow-sm py-2' : 'bg-transparent py-4'}`}>
+    <nav className={`fixed w-full z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 ${scrolled || !isHome ? 'bg-white/90 backdrop-blur-md shadow-sm py-2' : 'bg-transparent py-4'}`}>
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         <Link to="/" className="flex items-center" aria-label="Zur Startseite von BVM e.V.">
           <Logo className="scale-90 origin-left" />
@@ -137,18 +138,23 @@ export default function Navbar() {
           >
             Mitmachen
           </Link>
+
+          <PWAInstallButton variant="desktop" />
         </div>
 
-        {/* Mobile Toggle */}
-        <button 
-          type="button"
-          aria-expanded={isOpen}
-          aria-label={isOpen ? "Menü schließen" : "Menü öffnen"}
-          className="md:hidden text-slate-900 p-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
-        </button>
+        {/* Mobile Actions & Toggle */}
+        <div className="flex md:hidden items-center gap-2">
+          <PWAInstallButton variant="mobile-bar" />
+          <button 
+            type="button"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Menü schließen" : "Menü öffnen"}
+            className="text-slate-900 p-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -233,6 +239,10 @@ export default function Navbar() {
                 >
                   Mitmachen
                 </Link>
+                <PWAInstallButton
+                  variant="mobile-menu"
+                  onActionComplete={() => setIsOpen(false)}
+                />
               </div>
             </div>
           </motion.div>

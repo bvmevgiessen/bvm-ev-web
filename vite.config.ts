@@ -1,54 +1,115 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import fs from 'fs';
-import {defineConfig, loadEnv, type Plugin} from 'vite';
-
-function safeJsonPlugin(): Plugin {
-  return {
-    name: 'safe-json-plugin',
-    enforce: 'pre',
-    load(id: string) {
-      const cleanId = id.split('?')[0];
-      if (cleanId.endsWith('.json')) {
-        const isArrayExpected =
-          cleanId.endsWith('events.json') ||
-          cleanId.endsWith('blogs.json') ||
-          cleanId.endsWith('latest_updates.json') ||
-          cleanId.endsWith('news.json');
-        const fallback = isArrayExpected ? '[]' : '{}';
-
-        try {
-          if (fs.existsSync(cleanId)) {
-            const raw = fs.readFileSync(cleanId, 'utf-8');
-            const trimmed = raw.trim();
-            if (!trimmed) {
-              console.warn(`[safe-json-plugin] Empty JSON in ${cleanId}, using fallback.`);
-              return fallback;
-            }
-            try {
-              JSON.parse(trimmed);
-              return raw;
-            } catch {
-              console.warn(`[safe-json-plugin] Malformed JSON in ${cleanId}, using fallback.`);
-              return fallback;
-            }
-          }
-          return fallback;
-        } catch {
-          return fallback;
-        }
-      }
-      return null;
-    },
-  };
-}
+import {defineConfig, loadEnv} from 'vite';
+import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
     base: process.env.VITE_BASE_PATH || '/',
-    plugins: [safeJsonPlugin(), react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      VitePWA({
+        registerType: 'autoUpdate',
+        manifestFilename: 'manifest.webmanifest',
+        includeAssets: [
+          'bvm-icon.svg',
+          'bvm-logo.svg',
+          'apple-touch-icon.png',
+          'pwa-192x192.png',
+          'pwa-512x512.png',
+          'pwa-maskable-512x512.png',
+        ],
+        manifest: {
+          id: '/',
+          name: 'Bildung und Verständigung Mittelhessen e.V.',
+          short_name: 'BVM e.V.',
+          description: 'Plattform für Integration, Dialog, Community und Jugend in der Mittelhessen-Region.',
+          theme_color: '#1e3a8a',
+          background_color: '#ffffff',
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          start_url: '/',
+          scope: '/',
+          lang: 'de',
+          icons: [
+            {
+              src: '/pwa-192x192.png',
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any',
+            },
+            {
+              src: '/pwa-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any',
+            },
+            {
+              src: '/pwa-maskable-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'maskable',
+            },
+          ],
+        },
+        workbox: {
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          navigateFallbackDenylist: [/^\/api\//, /\.pdf$/i],
+          runtimeCaching: [
+            {
+              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'google-fonts-cache',
+                expiration: {
+                  maxEntries: 10,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'gstatic-fonts-cache',
+                expiration: {
+                  maxEntries: 10,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /\/data\/.*\.json$/i,
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'bvm-feeds-cache',
+                expiration: {
+                  maxEntries: 20,
+                  maxAgeSeconds: 60 * 60 * 24 * 7,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+          ],
+        },
+        devOptions: {
+          enabled: true,
+          type: 'module',
+        },
+      }),
+    ],
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY || process.env.GEMINI_API_KEY || ''),
       'import.meta.env.VITE_FIREBASE_API_KEY': JSON.stringify(env.VITE_FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY || ''),
@@ -65,8 +126,6 @@ export default defineConfig(({mode}) => {
       },
     },
     server: {
-      host: true,
-      allowedHosts: true,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
