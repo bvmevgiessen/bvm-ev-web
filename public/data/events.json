@@ -697,34 +697,6 @@
     "badgeTr": "Kayıt Gerekmez"
   },
   {
-    "id": "pilzwanderung-marburg-2026",
-    "title": "Pilzwanderung in Marburg",
-    "category": "SOZIALES",
-    "stream": "Community Days",
-    "date": "2026-10-04T11:00:00",
-    "location": "Marburg Botanischer Garten – Lahnberge Parkplatz (Uni Marburg)",
-    "image": "https://plus.unsplash.com/premium_photo-1675727579781-48c0cfefc835?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    "description": "Eine geführte Pilzwanderung im Waldgebiet rund um den Botanischen Garten in Marburg. Während der Tour erhalten die Teilnehmenden spannende Erklärungen zu verschiedenen Pilzarten – ob essbar oder giftig – und haben die Möglichkeit, selbst Pilze zu sammeln. Das Programm findet auf Englisch statt, bei Bedarf wird ins Deutsche übersetzt. Bitte achten Sie auf das Wetter und bringen Sie geeignete Kleidung mit, insbesondere bei Regen. Eine Anmeldung ist erforderlich.",
-    "wasErwartetSie": [
-      "Geführte Wanderung durch den Wald",
-      "Erklärungen zu Pilzarten (essbar und giftig)",
-      "Gemeinsames Sammeln von Pilzen",
-      "Programm auf Englisch mit deutscher Übersetzung"
-    ],
-    "fuerWen": "Alle Interessierten, die die Natur erkunden und mehr über Pilze lernen möchten.",
-    "titleTr": "Marburg Doğa & Mantar Keşif Yürüyüşü",
-    "categoryTr": "TOPLUMSAL",
-    "streamTr": "Topluluk Günleri",
-    "descriptionTr": "Marburg Botanik Bahçesi çevresindeki ormanlık alanda rehberli mantar yürüyüşü. Tur boyunca yenilebilir ve zehirli mantar türleri hakkında uzman anlatımları dinleyecek, birlikte mantar toplama deneyimi yaşayacaksınız. Etkinlik İngilizce yürütülecek, ihtiyaç halinde Almanca tercüme yapılacaktır. Kayıt zorunludur.",
-    "wasErwartetSieTr": [
-      "Ormanda rehber eşliğinde doğa yürüyüşü",
-      "Yenilebilir ve zehirli mantar türlerini tanıma eğitimi",
-      "Birlikte mantar arama ve toplama deneyimi",
-      "İngilizce program ve Almanca çeviri desteği"
-    ],
-    "fuerWenTr": "Doğayı keşfetmek ve mantarlar hakkında bilgi edinmek isteyen tüm doğaseverler."
-  },
-  {
     "id": "abrahamisches-cafe-namen-gottes-2026",
     "title": "Abrahamisches Café – Namen Gottes",
     "category": "DIALOG",
@@ -752,6 +724,34 @@
       "Çay ve kahve eşliğinde sıcak, samimi ve saygılı bir buluşma"
     ],
     "fuerWenTr": "Dini konulara ve dinlerarası diyaloğa ilgi duyan herkes davetlidir. Düşüncelerinizi, bakış açınızı ve samimiyetinizi getirin!"
+  },
+  {
+    "id": "pilzwanderung-marburg-2026",
+    "title": "Pilzwanderung in Marburg",
+    "category": "SOZIALES",
+    "stream": "Community Days",
+    "date": "2026-10-04T11:00:00",
+    "location": "Marburg Botanischer Garten – Lahnberge Parkplatz (Uni Marburg)",
+    "image": "https://plus.unsplash.com/premium_photo-1675727579781-48c0cfefc835?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "description": "Eine geführte Pilzwanderung im Waldgebiet rund um den Botanischen Garten in Marburg. Während der Tour erhalten die Teilnehmenden spannende Erklärungen zu verschiedenen Pilzarten – ob essbar oder giftig – und haben die Möglichkeit, selbst Pilze zu sammeln. Das Programm findet auf Englisch statt, bei Bedarf wird ins Deutsche übersetzt. Bitte achten Sie auf das Wetter und bringen Sie geeignete Kleidung mit, insbesondere bei Regen. Eine Anmeldung ist erforderlich.",
+    "wasErwartetSie": [
+      "Geführte Wanderung durch den Wald",
+      "Erklärungen zu Pilzarten (essbar und giftig)",
+      "Gemeinsames Sammeln von Pilzen",
+      "Programm auf Englisch mit deutscher Übersetzung"
+    ],
+    "fuerWen": "Alle Interessierten, die die Natur erkunden und mehr über Pilze lernen möchten.",
+    "titleTr": "Marburg Doğa & Mantar Keşif Yürüyüşü",
+    "categoryTr": "TOPLUMSAL",
+    "streamTr": "Topluluk Günleri",
+    "descriptionTr": "Marburg Botanik Bahçesi çevresindeki ormanlık alanda rehberli mantar yürüyüşü. Tur boyunca yenilebilir ve zehirli mantar türleri hakkında uzman anlatımları dinleyecek, birlikte mantar toplama deneyimi yaşayacaksınız. Etkinlik İngilizce yürütülecek, ihtiyaç halinde Almanca tercüme yapılacaktır. Kayıt zorunludur.",
+    "wasErwartetSieTr": [
+      "Ormanda rehber eşliğinde doğa yürüyüşü",
+      "Yenilebilir ve zehirli mantar türlerini tanıma eğitimi",
+      "Birlikte mantar arama ve toplama deneyimi",
+      "İngilizce program ve Almanca çeviri desteği"
+    ],
+    "fuerWenTr": "Doğayı keşfetmek ve mantarlar hakkında bilgi edinmek isteyen tüm doğaseverler."
   },
   {
     "id": "kerzen-bemalungs-workshop-2026",
@@ -826,5 +826,87 @@
       "Kadın dostlarımız ve komşularımız için sıcak bir ortam"
     ],
     "fuerWenTr": "Yalnızca kadınlar içindir – tüm kadın dostlarımız ve komşularımız davetlidir (kayıt gereklidir)."
+  },
+  {
+    "id": "suppenverteilung-heiligabend-2026",
+    "title": "Suppenverteilung – Für Bedürftige & Obdachlose",
+    "category": "SOZIALES",
+    "stream": "Community Days",
+    "date": "2026-12-24T13:00:00",
+    "location": "Lindenplatz, Gießen (Parkplatz vor dem Turhan Markt)",
+    "image": "/assets/aistudio/Suppenverteilung_e38b8697.jpeg",
+    "posterImage": "/assets/aistudio/Suppenverteilung_e38b8697.jpeg",
+    "badge": "Ohne Anmeldung",
+    "requiresRegistration": false,
+    "registrationBadge": "Ohne Anmeldung",
+    "noRegistrationTitle": "Keine Anmeldung erforderlich",
+    "noRegistrationText": "Für diese Veranstaltung ist keine Anmeldung erforderlich. Jede*r ist herzlich willkommen – kommen Sie am 24. Dezember (Heiligabend) zwischen 13:00 und 16:00 Uhr einfach direkt am Lindenplatz (Parkplatz vor dem Turhan Markt) vorbei.",
+    "noRegistrationFooter": "Kostenlos & offen für alle",
+    "description": "Herzliche Einladung an Heiligabend (24. Dezember, 13:00 – 16:00 Uhr): Eine warme Mahlzeit für Menschen in Not.\n\nGemeinsam für Gießen – als Zeichen der Mitmenschlichkeit verteilen wir am Lindenplatz (Parkplatz vor dem Turhan Markt) kostenlose warme Suppe und frisches Brot und laden zu einem warmen Beisammensein ein. Jede*r ist herzlich willkommen!\n\nWeitersagen erwünscht – gerne teilen auf WhatsApp & Instagram.",
+    "wasErwartetSie": [
+      "Kostenlose warme Suppe & frisches Brot",
+      "Warmes Beisammensein in herzlicher Atmosphäre",
+      "Offen für Bedürftige, Obdachlose und alle Menschen in Not",
+      "Wann & Wo: 24. Dezember (Heiligabend), 13:00 – 16:00 Uhr am Lindenplatz, Gießen (Parkplatz vor dem Turhan Markt)"
+    ],
+    "fuerWen": "Für Bedürftige, Obdachlose und alle Menschen in Not – jede*r ist herzlich willkommen! Keine Anmeldung nötig, Weitersagen ausdrücklich erwünscht.",
+    "titleTr": "Sıcak Çorba Dağıtımı – İhtiyaç Sahipleri ve Evsizler İçin",
+    "categoryTr": "TOPLUMSAL",
+    "streamTr": "Topluluk Günleri & Buluşmalar",
+    "locationTr": "Lindenplatz, Gießen (Turhan Markt önündeki otopark)",
+    "badgeTr": "Kayıt Gerekmez",
+    "registrationBadgeTr": "Kayıt Gerekmez",
+    "noRegistrationTitleTr": "Kayıt Gerekmemektedir",
+    "noRegistrationTextTr": "Bu etkinlik için ön kayıt gerekmemektedir. Herkes davetlidir – 24 Aralık günü saat 13:00 ile 16:00 arasında doğrudan Lindenplatz (Turhan Markt önündeki otopark) alanına gelebilirsiniz.",
+    "noRegistrationFooterTr": "Ücretsiz ve herkese açık",
+    "descriptionTr": "Heiligabend (24 Aralık, 13:00 – 16:00) için içten davet: İhtiyaç sahibi insanlar için sıcak bir öğün.\n\nGießen için el ele – insanlık ve dayanışma nişanesi olarak Lindenplatz'da (Turhan Markt önündeki otopark) ücretsiz sıcak çorba ve ekmek ikramında bulunuyor, sıcak bir buluşmaya davet ediyoruz. Herkes gönülden davetlidir!",
+    "wasErwartetSieTr": [
+      "Ücretsiz sıcak çorba ve taze ekmek ikramı",
+      "Samimi ve sıcak bir dayanışma ortamı",
+      "İhtiyaç sahipleri, evsizler ve destek arayan herkese açık",
+      "Tarih ve Yer: 24 Aralık, 13:00 – 16:00, Lindenplatz Gießen (Turhan Markt önündeki otopark)"
+    ],
+    "fuerWenTr": "İhtiyaç sahipleri, evsizler ve sıcak bir öğüne ihtiyacı olan herkes davetlidir. Kayıt gerekmez, çevrenizle paylaşabilirsiniz."
+  },
+  {
+    "id": "lebendiger-adventskalender-2026",
+    "title": "Lebendiger Adventskalender – Christlich-Muslimische Begegnung",
+    "category": "DIALOG",
+    "stream": "Interreligiöser Austausch",
+    "date": "2026-12-18T18:00:00",
+    "location": "Ev. Gemeindehaus Großen-Linden, Junkergasse 7",
+    "image": "/assets/aistudio/Adventskalendar-Event_9bb2c69d.jpeg",
+    "posterImage": "/assets/aistudio/Adventskalendar-Event_9bb2c69d.jpeg",
+    "badge": "Ohne Anmeldung",
+    "requiresRegistration": false,
+    "registrationBadge": "Ohne Anmeldung",
+    "noRegistrationTitle": "Keine Anmeldung erforderlich",
+    "noRegistrationText": "Für den Lebendigen Adventskalender ist keine Anmeldung erforderlich. Alle Nachbarinnen und Nachbarn sowie Interessierte sind herzlich eingeladen – bringen Sie gerne Ihre eigene Tasse mit!",
+    "noRegistrationFooter": "Offen für alle · Eigene Tasse mitbringen",
+    "description": "Begegnung und Kennenlernen zwischen Christ:innen und Muslim:innen: Gemeinsam adventliche Zeit erleben & ins Gespräch kommen.\n\nGemeinsam durchgeführt von der Evangelischen Kirchengemeinde Großen-Linden & Bildung und Verständigung Mittelhessen e.V. Herzliche Einladung an alle Nachbarinnen und Nachbarn zum gemeinsamen Beisammensein, Kennenlernen und adventlichen Austausch bei warmen Getränken und Gebäck. Bringen Sie gerne Ihre eigene Tasse mit!",
+    "wasErwartetSie": [
+      "Interreligiöse Begegnung zwischen Christ:innen und Muslim:innen",
+      "Gemeinsamer adventlicher Austausch & Kennenlernen",
+      "Warme Getränke und Gebäck (gerne eigene Tasse mitbringen)",
+      "Kooperation: Ev. Kirchengemeinde Großen-Linden & BVM e.V."
+    ],
+    "fuerWen": "Alle Nachbarinnen und Nachbarn – Christ:innen, Muslim:innen und alle Interessierten (keine Anmeldung nötig).",
+    "titleTr": "Yaşayan Advent Takvimi – Hristiyan ve Müslüman Buluşması",
+    "categoryTr": "DİYALOG",
+    "streamTr": "Dinlerarası Diyalog",
+    "locationTr": "Ev. Gemeindehaus Großen-Linden, Junkergasse 7",
+    "badgeTr": "Kayıt Gerekmez",
+    "registrationBadgeTr": "Kayıt Gerekmez",
+    "noRegistrationTitleTr": "Kayıt Gerekmemektedir",
+    "noRegistrationTextTr": "Yaşayan Advent Takvimi buluşması için kayıt gerekmemektedir. Tüm komşularımız ve ilgi duyan herkes davetlidir – dilerseniz kendi kupanızı getirebilirsiniz!",
+    "noRegistrationFooterTr": "Herkese açık · Kendi kupanızı getirebilirsiniz",
+    "descriptionTr": "Hristiyanlar ve Müslümanlar arasında buluşma ve tanışma: Advent dönemini birlikte yaşamak ve samimi sohbetler gerçekleştirmek için bir araya geliyoruz.\n\nEvangelische Kirchengemeinde Großen-Linden ve Bildung und Verständigung Mittelhessen e.V. işbirliğiyle düzenlenen bu buluşmada sıcak içecekler ve ikramlar eşliğinde tüm komşularımızı sıcak bir sohbete davet ediyoruz. Dilerseniz kendi kupanızı da getirebilirsiniz!",
+    "wasErwartetSieTr": [
+      "Hristiyanlar ve Müslümanlar arasında dinlerarası buluşma ve tanışma",
+      "Samimi Advent sohbetleri ve paylaşım",
+      "Sıcak içecekler ve ikramlar (kendi kupanızı getirebilirsiniz)",
+      "Ortak düzenleyen: Ev. Kirchengemeinde Großen-Linden & BVM e.V."
+    ],
+    "fuerWenTr": "Tüm komşularımız, Hristiyanlar, Müslümanlar ve diyaloğa açık herkes davetlidir (kayıt gerekmez)."
   }
 ]
