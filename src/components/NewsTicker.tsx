@@ -42,7 +42,7 @@ export default function NewsTicker() {
     })
     .slice(0, 3);
 
-  // Combine items to show in ticker
+  // Combine and sort all items descending by date (latest calendar date first)
   const tickerItems = [
     ...latestNews.map(news => ({
       id: `news-${news.id}`,
@@ -65,7 +65,7 @@ export default function NewsTicker() {
       link: (blog as any).link || `/blog/${blog.id}`,
       date: blog.date
     }))
-  ];
+  ].sort((a, b) => (parseDateSafe(b.date)?.getTime() || 0) - (parseDateSafe(a.date)?.getTime() || 0));
 
   if (tickerItems.length === 0) return null;
 
