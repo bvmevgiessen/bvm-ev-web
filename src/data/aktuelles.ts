@@ -275,7 +275,7 @@ const BUILTIN_UPCOMING_EVENTS: EventItem[] = [
     locationTr: 'Lindenplatz, Gießen (Turhan Markt önündeki otopark)',
     category: 'SOZIALES',
     categoryTr: 'TOPLUMSAL',
-    image: '/assets/aistudio/Suppenverteilung_e38b8697.jpeg',
+    image: 'https://images.unsplash.com/photo-1568886875985-ef8a500f8d17?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     description:
       '24. Dezember (Heiligabend), 13:00 – 16:00 Uhr: Kostenlose warme Suppe & Brot für Bedürftige, Obdachlose und Menschen in Not am Lindenplatz in Gießen (Parkplatz vor dem Turhan Markt). Ohne Anmeldung – jede*r ist herzlich willkommen!',
     descriptionTr:
