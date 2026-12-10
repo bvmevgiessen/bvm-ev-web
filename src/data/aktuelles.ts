@@ -266,6 +266,22 @@ const BUILTIN_UPCOMING_EVENTS: EventItem[] = [
       'Yaratıcılığını göster – kendi mumunu tasarla! Kültür merkezimizde kendi mumlarımızı boyuyoruz. Yalnızca üyelerimiz ve davet ettikleri arkadaşları içindir (kayıt alınmamaktadır).',
     link: '/events/kerzen-bemalungs-workshop-2026',
   },
+  {
+    id: 'suppenverteilung-heiligabend-2026',
+    title: 'Suppenverteilung – Für Bedürftige & Obdachlose',
+    titleTr: 'Sıcak Çorba Dağıtımı – İhtiyaç Sahipleri ve Evsizler İçin',
+    date: '2026-12-24T13:00:00',
+    location: 'Lindenplatz, Gießen (Parkplatz vor dem Turhan Markt)',
+    locationTr: 'Lindenplatz, Gießen (Turhan Markt önündeki otopark)',
+    category: 'SOZIALES',
+    categoryTr: 'TOPLUMSAL',
+    image: '/assets/aistudio/Suppenverteilung_e38b8697.jpeg',
+    description:
+      '24. Dezember (Heiligabend), 13:00 – 16:00 Uhr: Kostenlose warme Suppe & Brot für Bedürftige, Obdachlose und Menschen in Not am Lindenplatz in Gießen (Parkplatz vor dem Turhan Markt). Ohne Anmeldung – jede*r ist herzlich willkommen!',
+    descriptionTr:
+      '24 Aralık (Heiligabend), 13:00 – 16:00: Lindenplatz Gießen’de (Turhan Markt önündeki otopark) ihtiyaç sahipleri ve evsizler için ücretsiz sıcak çorba ve ekmek dağıtımı. Kayıt gerekmez – herkes davetlidir!',
+    link: '/events/suppenverteilung-heiligabend-2026',
+  },
 ];
 
 const LEGACY_ASSET_MAP: Record<string, string> = {
