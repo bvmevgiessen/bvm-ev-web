@@ -867,5 +867,46 @@
       "Tarih ve Yer: 24 Aralık, 13:00 – 16:00, Lindenplatz Gießen (Turhan Markt önündeki otopark)"
     ],
     "fuerWenTr": "İhtiyaç sahipleri, evsizler ve sıcak bir öğüne ihtiyacı olan herkes davetlidir. Kayıt gerekmez, çevrenizle paylaşabilirsiniz."
+  },
+  {
+    "id": "lebendiger-adventskalender-2026",
+    "title": "Lebendiger Adventskalender – Christlich-Muslimische Begegnung",
+    "category": "DIALOG",
+    "stream": "Interreligiöser Austausch",
+    "date": "2026-12-18T18:00:00",
+    "location": "Ev. Gemeindehaus Großen-Linden, Junkergasse 7",
+    "image": "/assets/aistudio/Adventskalendar-Event_9bb2c69d.jpeg",
+    "posterImage": "/assets/aistudio/Adventskalendar-Event_9bb2c69d.jpeg",
+    "badge": "Ohne Anmeldung",
+    "requiresRegistration": false,
+    "registrationBadge": "Ohne Anmeldung",
+    "noRegistrationTitle": "Keine Anmeldung erforderlich",
+    "noRegistrationText": "Für den Lebendigen Adventskalender ist keine Anmeldung erforderlich. Alle Nachbarinnen und Nachbarn sowie Interessierte sind herzlich eingeladen – bringen Sie gerne Ihre eigene Tasse mit!",
+    "noRegistrationFooter": "Offen für alle · Eigene Tasse mitbringen",
+    "description": "Begegnung und Kennenlernen zwischen Christ:innen und Muslim:innen: Gemeinsam adventliche Zeit erleben & ins Gespräch kommen.\n\nGemeinsam durchgeführt von der Evangelischen Kirchengemeinde Großen-Linden & Bildung und Verständigung Mittelhessen e.V. Herzliche Einladung an alle Nachbarinnen und Nachbarn zum gemeinsamen Beisammensein, Kennenlernen und adventlichen Austausch bei warmen Getränken und Gebäck. Bringen Sie gerne Ihre eigene Tasse mit!",
+    "wasErwartetSie": [
+      "Interreligiöse Begegnung zwischen Christ:innen und Muslim:innen",
+      "Gemeinsamer adventlicher Austausch & Kennenlernen",
+      "Warme Getränke und Gebäck (gerne eigene Tasse mitbringen)",
+      "Kooperation: Ev. Kirchengemeinde Großen-Linden & BVM e.V."
+    ],
+    "fuerWen": "Alle Nachbarinnen und Nachbarn – Christ:innen, Muslim:innen und alle Interessierten (keine Anmeldung nötig).",
+    "titleTr": "Yaşayan Advent Takvimi – Hristiyan ve Müslüman Buluşması",
+    "categoryTr": "DİYALOG",
+    "streamTr": "Dinlerarası Diyalog",
+    "locationTr": "Ev. Gemeindehaus Großen-Linden, Junkergasse 7",
+    "badgeTr": "Kayıt Gerekmez",
+    "registrationBadgeTr": "Kayıt Gerekmez",
+    "noRegistrationTitleTr": "Kayıt Gerekmemektedir",
+    "noRegistrationTextTr": "Yaşayan Advent Takvimi buluşması için kayıt gerekmemektedir. Tüm komşularımız ve ilgi duyan herkes davetlidir – dilerseniz kendi kupanızı getirebilirsiniz!",
+    "noRegistrationFooterTr": "Herkese açık · Kendi kupanızı getirebilirsiniz",
+    "descriptionTr": "Hristiyanlar ve Müslümanlar arasında buluşma ve tanışma: Advent dönemini birlikte yaşamak ve samimi sohbetler gerçekleştirmek için bir araya geliyoruz.\n\nEvangelische Kirchengemeinde Großen-Linden ve Bildung und Verständigung Mittelhessen e.V. işbirliğiyle düzenlenen bu buluşmada sıcak içecekler ve ikramlar eşliğinde tüm komşularımızı sıcak bir sohbete davet ediyoruz. Dilerseniz kendi kupanızı da getirebilirsiniz!",
+    "wasErwartetSieTr": [
+      "Hristiyanlar ve Müslümanlar arasında dinlerarası buluşma ve tanışma",
+      "Samimi Advent sohbetleri ve paylaşım",
+      "Sıcak içecekler ve ikramlar (kendi kupanızı getirebilirsiniz)",
+      "Ortak düzenleyen: Ev. Kirchengemeinde Großen-Linden & BVM e.V."
+    ],
+    "fuerWenTr": "Tüm komşularımız, Hristiyanlar, Müslümanlar ve diyaloğa açık herkes davetlidir (kayıt gerekmez)."
   }
 ]

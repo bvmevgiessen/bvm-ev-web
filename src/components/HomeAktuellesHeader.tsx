@@ -66,6 +66,9 @@ export default function HomeAktuellesHeader() {
       if (combined.includes('philippusgemeinde')) {
         return 'BVM e.V. & Evangelische Philippusgemeinde';
       }
+      if (combined.includes('großen-linden')) {
+        return 'BVM e.V. & Ev. Kirchengemeinde Großen-Linden';
+      }
       if (e.category === 'DIALOG' || (e.stream && e.stream.includes('Dialog')) || combined.includes('interreligiös') || combined.includes('dialog')) {
         return 'BVM e.V. Dialogplattform';
       }
@@ -117,8 +120,8 @@ export default function HomeAktuellesHeader() {
       sourceId: n.id,
     }));
 
-    // 2. Events aufbereiten (bis zu 3) - Veranstalter (nur innerhalb von 1 Monat)
-    const eventsList: UnifiedFeedItem[] = validEvents.slice(0, 3).map((e) => ({
+    // 2. Events aufbereiten (alle aktuellen/kommenden Events, bis zu 6)
+    const eventsList: UnifiedFeedItem[] = validEvents.slice(0, 6).map((e) => ({
       category: 'event',
       title: e.title,
       summary: e.description || '',

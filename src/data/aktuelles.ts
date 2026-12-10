@@ -282,6 +282,22 @@ const BUILTIN_UPCOMING_EVENTS: EventItem[] = [
       '24 Aralık (Heiligabend), 13:00 – 16:00: Lindenplatz Gießen’de (Turhan Markt önündeki otopark) ihtiyaç sahipleri ve evsizler için ücretsiz sıcak çorba ve ekmek dağıtımı. Kayıt gerekmez – herkes davetlidir!',
     link: '/events/suppenverteilung-heiligabend-2026',
   },
+  {
+    id: 'lebendiger-adventskalender-2026',
+    title: 'Lebendiger Adventskalender – Christlich-Muslimische Begegnung',
+    titleTr: 'Yaşayan Advent Takvimi – Hristiyan ve Müslüman Buluşması',
+    date: '2026-12-18T18:00:00',
+    location: 'Ev. Gemeindehaus Großen-Linden, Junkergasse 7',
+    locationTr: 'Ev. Gemeindehaus Großen-Linden, Junkergasse 7',
+    category: 'DIALOG',
+    categoryTr: 'DİYALOG',
+    image: 'https://images.unsplash.com/photo-1512155381554-31ea36a27426?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description:
+      'Begegnung und Kennenlernen zwischen Christ:innen und Muslim:innen im Ev. Gemeindehaus Großen-Linden (18:00 Uhr) bei warmen Getränken und Gebäck – gemeinsam mit der Ev. Kirchengemeinde Großen-Linden (ohne Anmeldung).',
+    descriptionTr:
+      'Ev. Gemeindehaus Großen-Linden’de (18:00) sıcak içecekler ve ikramlar eşliğinde Hristiyanlar ve Müslümanlar arasında buluşma ve tanışma – Ev. Kirchengemeinde Großen-Linden işbirliğiyle (kayıt gerekmez).',
+    link: '/events/lebendiger-adventskalender-2026',
+  },
 ];
 
 const LEGACY_ASSET_MAP: Record<string, string> = {
