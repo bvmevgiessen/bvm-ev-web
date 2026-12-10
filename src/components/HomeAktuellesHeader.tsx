@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import EventCountdownBadge from './EventCountdownBadge';
 import { useAktuelles, formatDate } from '../data/aktuelles';
+import { parseDateSafe } from '../utils/date';
 
 export interface UnifiedFeedItem {
   category: 'news' | 'event' | 'blog';
@@ -96,31 +97,39 @@ export default function HomeAktuellesHeader() {
     const nowMs = Date.now();
     const startOfTodayMs = new Date().setHours(0, 0, 0, 0);
 
-    const validEvents = rawEvents.filter((e) => {
-      if (!e.date) return false;
-      const t = new Date(e.date).getTime();
-      return !isNaN(t) && t >= startOfTodayMs;
-    });
-    const validBlogs = rawBlogs.filter((b) => {
-      if (!b.date) return true;
-      const t = new Date(b.date).getTime();
-      return !isNaN(t) && t >= nowMs - THREE_MONTHS_MS;
-    });
+    const validEvents = rawEvents
+      .filter((e) => {
+        if (!e.date) return false;
+        const t = parseDateSafe(e.date).getTime();
+        return !isNaN(t) && t >= startOfTodayMs;
+      })
+      .sort((a, b) => parseDateSafe(b.date).getTime() - parseDateSafe(a.date).getTime());
+
+    const validBlogs = rawBlogs
+      .filter((b) => {
+        if (!b.date) return true;
+        const t = parseDateSafe(b.date).getTime();
+        return !isNaN(t) && t >= nowMs - THREE_MONTHS_MS;
+      })
+      .sort((a, b) => parseDateSafe(b.date).getTime() - parseDateSafe(a.date).getTime());
 
     // 1. News aufbereiten (bis zu 3) - Alle News sind vom BVM e.V.
-    const newsList: UnifiedFeedItem[] = rawNews.slice(0, 3).map((n) => ({
-      category: 'news',
-      title: n.title,
-      summary: n.shortText || (n.highlights && n.highlights[0]) || '',
-      date: n.date,
-      image: normalizeAssetUrl(n.image),
-      link: `/aktuelles#news-${n.id}`,
-      author: 'BVM e.V.',
-      location: n.location,
-      sourceId: n.id,
-    }));
+    const newsList: UnifiedFeedItem[] = [...rawNews]
+      .sort((a, b) => parseDateSafe(b.date).getTime() - parseDateSafe(a.date).getTime())
+      .slice(0, 3)
+      .map((n) => ({
+        category: 'news',
+        title: n.title,
+        summary: n.shortText || (n.highlights && n.highlights[0]) || '',
+        date: n.date,
+        image: normalizeAssetUrl(n.image),
+        link: `/aktuelles#news-${n.id}`,
+        author: 'BVM e.V.',
+        location: n.location,
+        sourceId: n.id,
+      }));
 
-    // 2. Events aufbereiten (alle aktuellen/kommenden Events, bis zu 6)
+    // 2. Events aufbereiten (alle aktuellen/kommenden Events, bis zu 6, neuestes Datum zuerst)
     const eventsList: UnifiedFeedItem[] = validEvents.slice(0, 6).map((e) => ({
       category: 'event',
       title: e.title,
@@ -133,7 +142,7 @@ export default function HomeAktuellesHeader() {
       sourceId: e.id,
     }));
 
-    // 3. Blogs aufbereiten (bis zu 3) - Verein aus dem der Blog stammt (nur innerhalb von 1 Monat)
+    // 3. Blogs aufbereiten (bis zu 3)
     const blogsList: UnifiedFeedItem[] = validBlogs.slice(0, 3).map((b) => ({
       category: 'blog',
       title: b.title,
@@ -145,16 +154,12 @@ export default function HomeAktuellesHeader() {
       sourceId: b.id,
     }));
 
-    // Verschachtelte Reihenfolge gemäß Spezifikation: News -> Event -> Blog -> News -> Event -> Blog ...
-    const interleaved: UnifiedFeedItem[] = [];
-    const maxLen = Math.max(newsList.length, eventsList.length, blogsList.length);
-    for (let i = 0; i < maxLen; i++) {
-      if (newsList[i]) interleaved.push(newsList[i]);
-      if (eventsList[i]) interleaved.push(eventsList[i]);
-      if (blogsList[i]) interleaved.push(blogsList[i]);
-    }
+    // Alle Einträge streng chronologisch nach Datum absteigend sortieren (spätestes/neuestes Datum zuerst)
+    const combined = [...eventsList, ...newsList, ...blogsList].sort(
+      (a, b) => parseDateSafe(b.date).getTime() - parseDateSafe(a.date).getTime()
+    );
 
-    return interleaved.length > 0 ? interleaved : newsList;
+    return combined.length > 0 ? combined : newsList;
   }, [feeds]);
 
   // Automatische Weiterschaltung alle 5 Sekunden
