@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-09T14:10:00.000000+00:00",
+  "generatedAt": "2026-12-10T21:07:21.308140+00:00",
   "lastUpdated": {
-    "news": "2026-12-09T14:10:00.000000+00:00",
-    "events": "2026-12-05T22:04:00.000000+00:00",
-    "blogs": "2026-09-27T10:35:45.641643+00:00"
+    "news": "2026-12-10T21:07:21.308140+00:00",
+    "events": "2026-12-10T21:07:21.308140+00:00",
+    "blogs": "2026-12-10T21:07:21.308140+00:00"
   },
   "news": [
     {
@@ -264,7 +264,7 @@
       "location": "Kulturzentrum BVM e.V., Siemensstr. 18, 35394 Gießen",
       "category": "DIALOG",
       "image": "https://images.unsplash.com/photo-1734700012869-ec175eea4a54?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-      "description": "Gemütliches Adventsfrühstück ausschließlich für Frauen in besinnlicher Atmosphäre – mit reichhaltigem Buffet, warmen Getränken und herzlichen Begegnungen (Anmeldung erforderlich).",
+      "description": "Liebe Freundinnen, liebe Nachbarinnen,\n\nwir laden Sie ganz herzlich zu unserem gemütlichen Adventsfrühstück ein! Lassen Sie uns in besinnlicher Atmosphäre die Vorweihnachtszeit feiern, gute Gespräche führen und einander ",
       "link": "/events/adventsfruehstueck-frauen-2026"
     },
     {
@@ -278,122 +278,98 @@
       "link": "/events/kerzen-bemalungs-workshop-2026"
     },
     {
-      "id": "suppenverteilung-heiligabend-2026",
-      "title": "Suppenverteilung – Für Bedürftige & Obdachlose",
-      "date": "2026-12-24T13:00:00",
-      "location": "Lindenplatz, Gießen (Parkplatz vor dem Turhan Markt)",
-      "category": "SOZIALES",
-      "image": "https://images.unsplash.com/photo-1568886875985-ef8a500f8d17?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-      "description": "24. Dezember (Heiligabend), 13:00 – 16:00 Uhr: Kostenlose warme Suppe & Brot für Bedürftige, Obdachlose und Menschen in Not am Lindenplatz in Gießen (Parkplatz vor dem Turhan Markt). Ohne Anmeldung – jede*r ist herzlich willkommen!",
-      "link": "/events/suppenverteilung-heiligabend-2026"
-    },
-    {
       "id": "lebendiger-adventskalender-2026",
       "title": "Lebendiger Adventskalender – Christlich-Muslimische Begegnung",
       "date": "2026-12-18T18:00:00",
       "location": "Ev. Gemeindehaus Großen-Linden, Junkergasse 7",
       "category": "DIALOG",
-      "image": "https://images.unsplash.com/photo-1512155381554-31ea36a27426?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-      "description": "Begegnung und Kennenlernen zwischen Christ:innen und Muslim:innen im Ev. Gemeindehaus Großen-Linden (18:00 Uhr) bei warmen Getränken und Gebäck – gemeinsam mit der Ev. Kirchengemeinde Großen-Linden (ohne Anmeldung).",
+      "image": "/assets/aistudio/Adventskalendar-Event_9bb2c69d.jpeg",
+      "description": "Begegnung und Kennenlernen zwischen Christ:innen und Muslim:innen: Gemeinsam adventliche Zeit erleben & ins Gespräch kommen.\n\nGemeinsam durchgeführt von der Evangelischen Kirchengemeinde Großen-Linden & Bildung und Verst",
       "link": "/events/lebendiger-adventskalender-2026"
+    },
+    {
+      "id": "suppenverteilung-heiligabend-2026",
+      "title": "Suppenverteilung – Für Bedürftige & Obdachlose",
+      "date": "2026-12-24T13:00:00",
+      "location": "Lindenplatz, Gießen (Parkplatz vor dem Turhan Markt)",
+      "category": "SOZIALES",
+      "image": "/assets/aistudio/Suppenverteilung_e38b8697.jpeg",
+      "description": "Herzliche Einladung an Heiligabend (24. Dezember, 13:00 – 16:00 Uhr): Eine warme Mahlzeit für Menschen in Not.\n\nGemeinsam für Gießen – als Zeichen der Mitmenschlichkeit verteilen wir am Lindenplatz (Parkplatz vor dem Tur",
+      "link": "/events/suppenverteilung-heiligabend-2026"
     }
   ],
   "blogs": [
     {
-      "id": "fidev-78eadb80d1",
-      "title": "Erasmus+ Jugendprojekte: FIDeV als erfahrener Kooperationspartner",
-      "date": "2026-08-04T12:58:00+00:00",
+      "id": "sdub-90df3ec4a7",
+      "title": "DuB Essentials Nr. 5: Schulen bauen und Bildung ermöglichen",
+      "date": "2026-11-30T10:58:28+00:00",
+      "author": "Stiftung Dialog und Bildung",
+      "partnerName": "Stiftung Dialog und Bildung",
+      "partnerUrl": "https://sdub.de/",
+      "category": "Jugend",
+      "image": "https://sdub.de/wp-content/uploads/2026/11/essentials-5-cover.png",
+      "excerpt": "In der fünften Ausgabe der DuB Essentials widmen wir uns dem Text „Schulen bauen und Bildung ermöglichen – Bildungsziele der Hizmet-Bewegung“ der Soziologin Ursula Boos-Nünning. Er erschien erstmals 2015 in der dritten…",
+      "link": "https://sdub.de/dub-essentials-nr-5-schulen-bauen/"
+    },
+    {
+      "id": "fidev-76e6e69de3",
+      "title": "Ausbildung der N.O.A.H.S.-Dialogbotschafter:innen abgeschlossen",
+      "date": "2026-11-26T10:06:09+00:00",
       "author": "Forum für Interkulturellen Dialog",
       "partnerName": "Forum für Interkulturellen Dialog",
       "partnerUrl": "https://www.fidev.org/",
-      "category": "Jugend",
-      "image": "https://static.wixstatic.com/media/2d6f92_e02fc9671ccc46dd874ceb1e440a5ffd~mv2.png/v1/fit/w_1000,h_704,al_c,q_80/file.png",
-      "excerpt": "FIDeV bringt praktische Erfahrung mit KA153-YOU und KA155-YOU ein und ist offen für verlässliche Partnerschaften in europäischen Jugendprojekten.",
-      "link": "https://www.fidev.org/post/erasmus-plus-jugendprojekte-kooperation-fidev"
+      "category": "Dialog",
+      "image": "https://static.wixstatic.com/media/2d6f92_b6d6bb80e6854738bef4c17d719bc14a~mv2.jpeg/v1/fit/w_1000,h_720,al_c,q_80/file.png",
+      "excerpt": "Sieben neue Dialogbotschafterinnen sind startklar: Ab sofort bringen sie unser Workshopformat Im Oktober und November haben wir sieben Dialogbotschafter*innen für unser Projekt „N.O.A.H.S. – Das Leben einer Kichererbse“…",
+      "link": "https://www.fidev.org/post/ausbildung-der-n-o-a-h-s-dialogbotschafter-innen-abgeschlossen"
     },
     {
-      "id": "fidev-13314fad42",
-      "title": "Zivilgesellschaftliches Engagement von Jugendlichen: Wege zu mehr Bürgerbeteiligung",
-      "date": "2026-08-04T07:15:05+00:00",
-      "author": "Forum für Interkulturellen Dialog",
-      "partnerName": "Forum für Interkulturellen Dialog",
-      "partnerUrl": "https://www.fidev.org/",
-      "category": "Jugend",
-      "image": "https://static.wixstatic.com/media/2d6f92_2e28834f2355469c9b70d4ae26374f04~mv2.png/v1/fit/w_1000,h_704,al_c,q_80/file.png",
-      "excerpt": "Junge Menschen wollen Gesellschaft mitgestalten. Dieser Leitfaden zeigt, wie Jugendprojekte, Ehrenamt und echte Beteiligung den Einstieg erleichtern.",
-      "link": "https://www.fidev.org/post/zivilgesellschaftliches-engagement-jugendlicher"
-    },
-    {
-      "id": "fidev-936fc961b4",
-      "title": "N.O.A.H.S. – Das Leben einer Kichererbse",
-      "date": "2026-08-03T10:29:27+00:00",
+      "id": "fidev-c191cbb737",
+      "title": "Frankfurter Team gewinnt FIDeV-Frauenvolleyballturnier",
+      "date": "2026-11-26T10:05:58+00:00",
       "author": "Forum für Interkulturellen Dialog",
       "partnerName": "Forum für Interkulturellen Dialog",
       "partnerUrl": "https://www.fidev.org/",
       "category": "Community",
-      "image": "https://static.wixstatic.com/media/2d6f92_74ff984f663d4a63ba15da709f8eec56~mv2.png/v1/fit/w_1000,h_504,al_c,q_80/file.png",
-      "excerpt": "„N.O.A.H.S. (Nachhaltige Orientierung durch Anerkennung, Haltung und Solidarität) – Das Leben einer Kichererbse“ ist ein Workshopformat für Schulklassen der Unter- und Mittelstufe, das spielerisch demokratische Werte un…",
-      "link": "https://www.fidev.org/post/noahs"
+      "image": "https://static.wixstatic.com/media/2d6f92_c68eccad294b41748fbbeb62b2b5a00e~mv2.jpeg/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+      "excerpt": "Spannende Ballwechsel, viel Teamgeist und Pizza zur Stärkung: Am 7. November 2026 haben fast 40 Spielerinnen aus der gesamten Rhein-Main-Region bei unserem Frauenvolleyballturnier um den Titel gespielt. Am Samstag, den…",
+      "link": "https://www.fidev.org/post/frankfurter-team-gewinnt-fidev-frauenvolleyballturnier"
     },
     {
-      "id": "fidev-cf3ef08640",
-      "title": "Was ist interkultureller Dialog? Warum er für den gesellschaftlichen Frieden entscheidend ist",
-      "date": "2026-08-03T09:49:46+00:00",
+      "id": "fidev-b712540919",
+      "title": "Seit 2002 für Dialog, Demokratie und Zusammenhalt in Frankfurt",
+      "date": "2026-11-17T08:08:14+00:00",
       "author": "Forum für Interkulturellen Dialog",
       "partnerName": "Forum für Interkulturellen Dialog",
       "partnerUrl": "https://www.fidev.org/",
       "category": "Dialog",
-      "image": "https://static.wixstatic.com/media/2d6f92_95934f04beb44a9ea582264caba7aab6~mv2.png/v1/fit/w_1000,h_860,al_c,q_80/file.png",
-      "excerpt": "Interkultureller Dialog schafft Verständnis über kulturelle Grenzen hinweg. Erfahren Sie, wie Begegnung Vorurteile abbaut und gesellschaftlichen Zusammenhalt stärkt.",
-      "link": "https://www.fidev.org/post/was-ist-interkultureller-dialog"
+      "image": "https://static.wixstatic.com/media/a7ec0d_a7c5e519668f4fdd88a25d87335dfee5~mv2.png/v1/fit/w_1000,h_504,al_c,q_80/file.png",
+      "excerpt": "Seit 2002 engagiert sich FIDeV für interkulturellen Dialog, Demokratie und gesellschaftlichen Zusammenhalt in Frankfurt. Unsere Stellungnahme vom 17. November 2026.",
+      "link": "https://www.fidev.org/post/fidev-dialog-demokratie-zusammenhalt-frankfurt"
     },
     {
-      "id": "sdub-a2e85c74b0",
-      "title": "Stellungnahme Anschlag in Berlin",
-      "date": "2026-07-26T16:26:03+00:00",
+      "id": "sdub-04b61446da",
+      "title": "Nachruf auf Dr. Helmut Dinse: Ein Architekt der Bildung",
+      "date": "2026-11-13T13:00:00+00:00",
       "author": "Stiftung Dialog und Bildung",
       "partnerName": "Stiftung Dialog und Bildung",
       "partnerUrl": "https://sdub.de/",
-      "category": "Dialog",
-      "image": "https://sdub.de/wp-content/uploads/2026/07/stellungnahme-sdub_wide1-480x264.jpg",
-      "excerpt": "Nach dem Anschlag in Berlin: Stellungnahme der Stiftung Dialog und Bildung Berlin, 26. Juli 2026 Die Stiftung Dialog und Bildung ist erschüttert über den Anschlag auf den Christopher Street Day in Berlin. Wir trauern um…",
-      "link": "https://sdub.de/stellungnahme-anschlag-csd-berlin/"
-    },
-    {
-      "id": "fidev-8b45628938",
-      "title": "Projektwoche für Schulklassen",
-      "date": "2026-07-06T10:21:03+00:00",
-      "author": "Forum für Interkulturellen Dialog",
-      "partnerName": "Forum für Interkulturellen Dialog",
-      "partnerUrl": "https://www.fidev.org/",
-      "category": "Jugend",
-      "image": "https://static.wixstatic.com/media/2d6f92_f23d066ad9f04626954b5cb8d5efa2bc~mv2.png/v1/fit/w_412,h_232,al_c,q_80/file.png",
-      "excerpt": "Besuch der Goethe Universität mit der Ricarda- Huch- Schule Dreieich Angesichts einer sich schnell wandelnden Arbeitswelt, vielfältiger Bildungswege und gesellschaftlicher Unsicherheiten stehen viele junge Menschen heut…",
-      "link": "https://www.fidev.org/post/projektwoche-f%C3%BCr-schulklassen"
-    },
-    {
-      "id": "house-of-one-e20f2574e4",
-      "title": "#118: Was gibt uns Hoffnung?",
-      "date": "2026-07-06T00:00:00+00:00",
-      "author": "House of One",
-      "partnerName": "House of One",
-      "partnerUrl": "https://house-of-one.org/",
       "category": "Community",
-      "image": "data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20version=%271.1%27%20width=%27450%27%20height=%27250%27/%3e",
-      "excerpt": "Es gibt Tage, an denen nichts leichtfällt. Momente, in denen das Licht am Ende des Tunnels kaum zu sehen ist. Wir sprechen in dieser Folge darüber, wa... Weiterlesen",
-      "link": "https://house-of-one.org/news/118-was-gibt-uns-hoffnung"
+      "image": "https://sdub.de/wp-content/uploads/2026/11/4093d4fa-eb97-4aee-8abc-48a3b3074461-320x427.jpg",
+      "excerpt": "Dr. Helmut Dinse, Pädagoge, Schulleiter und langjähriger Wegbegleiter, ist verstorben. Wir erinnern an einen Menschen, der Bildung nicht beschrieben, sondern gebaut hat. Wir erinnern an einen Menschen, der in den besten…",
+      "link": "https://sdub.de/nachruf-auf-dr-helmut-dinse/"
     },
     {
-      "id": "sdub-c1bd1343d7",
-      "title": "1. Juli – Gedenktag gegen antimuslimischen Rassismus",
-      "date": "2026-07-01T11:04:00+00:00",
-      "author": "Stiftung Dialog und Bildung",
-      "partnerName": "Stiftung Dialog und Bildung",
-      "partnerUrl": "https://sdub.de/",
+      "id": "fidev-f4a2567531",
+      "title": "AGORA Demokratiepreis 2026: Ein Abend für das demokratische Miteinander in Frankfurt",
+      "date": "2026-11-11T18:24:45+00:00",
+      "author": "Forum für Interkulturellen Dialog",
+      "partnerName": "Forum für Interkulturellen Dialog",
+      "partnerUrl": "https://www.fidev.org/",
       "category": "Dialog",
-      "image": "https://sdub.de/wp-content/uploads/2026/07/tag-gegen-antimuslimischen-rassismus-768x614.jpg",
-      "excerpt": "Rassismus hat keinen Platz in unserer Gesellschaft – gegen niemanden. Heute erinnern wir an die Menschen, die antimuslimischen Rassismus erfahren, und setzen ein Zeichen für Respekt, Menschenwürde und Zusammenhalt. Wer…",
-      "link": "https://sdub.de/gedenktag-gegen-antimuslimischen-rassismus/"
+      "image": "https://static.wixstatic.com/media/2d6f92_769752f8db3a47a99da22bf77379207d~mv2.jpeg/v1/fit/w_1000,h_1000,al_c,q_80/file.png",
+      "excerpt": "Mit der Verleihung des AGORA Demokratiepreises 2026 haben wir am 10. November im Festsaal des Historischen Museums Frankfurt Menschen und Initiativen geehrt, die sich Tag für Tag für Zusammenhalt und respektvollen Dialo…",
+      "link": "https://www.fidev.org/post/agora-demokratiepreis-2026-ein-abend-f%C3%BCr-das-demokratische-miteinander-in-frankfurt"
     }
   ]
 }
