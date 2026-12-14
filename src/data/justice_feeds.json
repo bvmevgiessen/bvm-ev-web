@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-02T00:22:45.165449+00:00",
+  "generatedAt": "2026-12-14T23:07:52.101349+00:00",
   "lastUpdated": {
-    "news": "2026-11-23T16:19:31.954036+00:00",
+    "news": "2026-12-14T23:07:52.101349+00:00",
     "reports": "2026-12-02T00:22:45.165449+00:00",
     "infographics": "2026-12-02T00:22:45.165449+00:00",
     "multimedia": "2026-12-02T00:22:45.165449+00:00"
   },
   "news": [
     {
-      "id": "tr724-621107295",
-      "title": "Mahinur Göktaş’tan Özgür Özel’e diploma cevabı: “Derslere fiilen katıldım”",
-      "date": "2026-11-30T14:49:36+00:00",
-      "source": "TR724",
+      "id": "zamanamerika-6338030065",
+      "title": "Microsoft’un Azure bulut hizmetinde küresel kesinti",
+      "date": "2026-12-14T14:07:04+00:00",
+      "source": "Zaman Amerika",
       "category": "Exil-Medien",
-      "summary": "Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, Ekrem İmamoğlu'nun Belçika diplomasına ilişkin açıklamalarında kendisinin mezun olduğu üniversiteyi de gündeme getiren YENİ Parti Genel Başkanı Özgür Özel'e yanıt verdi. …",
-      "url": "https://www.tr724.com/mahinur-goktastan-ozgur-ozele-diploma-cevabi-derslere-fiilen-katildim/"
+      "summary": "Daha önce Copilot programı küresel ölçekte çalışmayan Microsoft, şimdi de Azure bulut platformunun veri depolama altyapısında yaşanan arıza ile gündemde. Arıza Çin dışındaki tüm bölgelerde en az 12 hizmeti etkiledi. …",
+      "url": "https://zamanamerika.com/haberler/bilim-teknoloji/microsoftun-azure-bulut-hizmetinde-kuresel-kesinti/"
     },
     {
-      "id": "tr724-3470819839",
-      "title": "Bakan Mahinur Göktaş’ın diploması da Brüksel’deki kardeş üniversiteden",
-      "date": "2026-11-30T13:48:46+00:00",
-      "source": "TR724",
+      "id": "stockholmcf-9313302014",
+      "title": "Turkey jailed 1,434 among 5,393 detained over alleged Gülen movement links in 11 months",
+      "date": "2026-12-12T12:41:00+00:00",
+      "source": "Stockholm Center for Freedom",
       "category": "Exil-Medien",
-      "summary": "Ekrem İmamoğlu'nun Belçika'dan aldığı yeni lisans diplomasına sahtecilik soruşturması başlatılmasının ardından Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş'ın eğitim geçmişi gündeme geldi. …",
-      "url": "https://www.tr724.com/bakan-mahinur-goktasin-diplomasi-da-brukseldeki-kardes-universiteden/"
+      "summary": "Turkish courts jailed 1,434 people pending trial over alleged links to the faith-based Gülen movement from January through November, part of a crackdown that resulted in 5,393 detentions nationwide, the Interior Ministry announced on Friday. …",
+      "url": "https://stockholmcf.org/turkey-jailed-1434-among-5393-detained-over-alleged-gulen-movement-links-in-11-months/"
     },
     {
       "id": "news-ecthr-yalcinkaya",
