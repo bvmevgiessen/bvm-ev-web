@@ -72,6 +72,7 @@ async function startServer() {
             "'self'",
             "https://*.jotform.com",
             "https://formspree.io",
+            "https://formsubmit.co",
             "https://bvm-newsletter-api.onrender.com",
             "https://*.onrender.com",
             "https://newsletter.bvm-ev.de",
@@ -97,6 +98,7 @@ async function startServer() {
           connectSrc: [
             "'self'",
             "https://formspree.io",
+            "https://formsubmit.co",
             "https://bvm-newsletter-api.onrender.com",
             "https://*.onrender.com",
             "https://newsletter.bvm-ev.de",
