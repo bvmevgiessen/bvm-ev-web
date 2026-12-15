@@ -184,7 +184,7 @@ export const privacyContent = (
     <section>
       <h3 className="text-lg font-extrabold text-brand-navy mb-2">6. Kontaktaufnahme (E-Mail & Kontaktformular)</h3>
       <p>
-        Bei Kontaktaufnahme per E-Mail oder über unser Kontaktformular werden Ihre Angaben (Name, E-Mail-Adresse, Anfragetyp, Betreff, Nachricht) zur Bearbeitung der Anfrage verarbeitet.
+        Bei Kontaktaufnahme per E-Mail oder über unser Kontaktformular werden Ihre Angaben (Name, E-Mail-Adresse, Standort/Büro, Anfragetyp, Betreff, Nachricht) zur Bearbeitung der Anfrage verarbeitet und an das jeweils gewählte Büro (Gießen oder Wetzlar) weitergeleitet.
       </p>
       <p className="mt-2">
         <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche/vertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an effizienter Bearbeitung). Speicherung bis zur abschließenden Bearbeitung bzw. für die Dauer gesetzlicher Aufbewahrungspflichten.
@@ -206,12 +206,12 @@ export const privacyContent = (
         </div>
 
         <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
-          <h4 className="font-bold text-brand-navy">7b. Formspree, Inc. (Kontakt- und Spendenformulare)</h4>
+          <h4 className="font-bold text-brand-navy">7b. FormSubmit &amp; Formspree (Kontakt-, Veranstaltungs- und Spendenformulare)</h4>
           <p className="text-xs text-slate-600">
-            Anbieter: Formspree, Inc., 2261 Market Street #4272, San Francisco, CA 94114, USA.<br />
-            Zweck: Weiterleitung von Formulardaten an die Vereins-E-Mail.<br />
+            Für die Weiterleitung von Kontaktanfragen an unsere Standorte (giessen@bvm-ev.de bzw. wetzlar@bvm-ev.de) nutzen wir FormSubmit; für Spenden- und Veranstaltungsformulare nutzen wir Formspree, Inc. (2261 Market Street #4272, San Francisco, CA 94114, USA).<br />
+            Zweck: Weiterleitung von Formulardaten an die zuständige Vereins-E-Mail-Adresse.<br />
             Rechtsgrundlage: Art. 6 Abs. 1 lit. b / lit. f DSGVO.<br />
-            Datenübermittlung in die USA: Standardvertragsklauseln (SCC) und EU-US Data Privacy Framework (DPF). <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-brand-teal hover:underline font-semibold">Datenschutzerklärung Formspree</a>
+            Weitere Informationen: <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer" className="text-brand-teal hover:underline font-semibold">Datenschutzerklärung FormSubmit</a> · <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-brand-teal hover:underline font-semibold">Datenschutzerklärung Formspree</a>
           </p>
         </div>
 
