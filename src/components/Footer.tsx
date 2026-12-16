@@ -324,9 +324,39 @@ export default function Footer() {
                 </a>
               </div>
             </div>
-            <div className="flex items-center gap-3 text-slate-400 text-sm">
-              <Mail size={18} className="text-brand-teal shrink-0" />
-              <a href="mailto:bvmevgiessen@gmail.com" className="hover:text-white transition-colors">bvmevgiessen@gmail.com</a>
+            <div className="pt-2 border-t border-white/5 space-y-2 text-xs">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Fachbereiche &amp; Plattformen
+              </p>
+              <div className="flex items-start gap-2.5 text-slate-400">
+                <Mail size={14} className="text-brand-teal shrink-0 mt-0.5" />
+                <div className="space-y-1.5">
+                  <div>
+                    <span className="text-slate-300 font-medium">Integration: </span>
+                    <a href="mailto:integration@bvm-ev.de" className="text-brand-teal hover:text-white transition-colors break-all">
+                      integration@bvm-ev.de
+                    </a>
+                  </div>
+                  <div>
+                    <span className="text-slate-300 font-medium">Jugend: </span>
+                    <a href="mailto:jugend@bvm-ev.de" className="text-brand-teal hover:text-white transition-colors break-all">
+                      jugend@bvm-ev.de
+                    </a>
+                  </div>
+                  <div>
+                    <span className="text-slate-300 font-medium">Dialog Gießen: </span>
+                    <a href="mailto:dialog.giessen@bvm-ev.de" className="text-brand-teal hover:text-white transition-colors break-all">
+                      dialog.giessen@bvm-ev.de
+                    </a>
+                  </div>
+                  <div>
+                    <span className="text-slate-300 font-medium">Dialog Wetzlar: </span>
+                    <a href="mailto:dialog.wetzlar@bvm-ev.de" className="text-brand-teal hover:text-white transition-colors break-all">
+                      dialog.wetzlar@bvm-ev.de
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

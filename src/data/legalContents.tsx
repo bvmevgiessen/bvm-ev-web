@@ -79,7 +79,11 @@ export const impressumContent = (
 
     <section>
       <h3 className="text-lg font-extrabold text-brand-navy mb-2">Kontakt</h3>
-      <p>E-Mail: <a href="mailto:bvmevgiessen@gmail.com" className="text-brand-teal font-semibold hover:underline">bvmevgiessen@gmail.com</a></p>
+      <p>
+        E-Mail Gießen: <a href="mailto:giessen@bvm-ev.de" className="text-brand-teal font-semibold hover:underline">giessen@bvm-ev.de</a>
+        <br />
+        E-Mail Wetzlar: <a href="mailto:wetzlar@bvm-ev.de" className="text-brand-teal font-semibold hover:underline">wetzlar@bvm-ev.de</a>
+      </p>
     </section>
 
     <section>
@@ -132,7 +136,10 @@ export const privacyContent = (
       <div className="mt-3 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs text-slate-700 space-y-1">
         <p className="font-bold text-brand-navy">Bildung und Verständigung Mittelhessen e.V. (BVM e.V.)</p>
         <p>Siemensstraße 18, 35394 Gießen, Deutschland</p>
-        <p>E-Mail: <a href="mailto:bvmevgiessen@gmail.com" className="text-brand-teal hover:underline font-semibold">bvmevgiessen@gmail.com</a></p>
+        <p>
+          E-Mail: <a href="mailto:giessen@bvm-ev.de" className="text-brand-teal hover:underline font-semibold">giessen@bvm-ev.de</a> ·{' '}
+          <a href="mailto:wetzlar@bvm-ev.de" className="text-brand-teal hover:underline font-semibold">wetzlar@bvm-ev.de</a>
+        </p>
         <p>Vertreten durch den Vorstand</p>
       </div>
     </section>

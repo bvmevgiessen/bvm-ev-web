@@ -25,7 +25,7 @@ const quickFacts = [
   { icon: Clock, label: 'Wochenarbeitszeit', value: '30 Stunden' },
   { icon: MapPin, label: 'Arbeitsort', value: 'Siemensstr. 18, 35394 Gießen' },
   { icon: FileText, label: 'Anstellungsart', value: 'Festanstellung (30 Std./Woche)' },
-  { icon: CalendarDays, label: 'Befristung', value: 'bis 21. Dezember 2028' },
+  { icon: CalendarDays, label: 'Befristung', value: 'bis 21.12.2028' },
 ];
 
 const tasks = [
@@ -79,7 +79,7 @@ const benefits = [
 
 export default function KarrierePage() {
   const mailtoLink =
-    'mailto:bvmevgiessen@gmail.com?subject=' +
+    'mailto:giessen@bvm-ev.de?subject=' +
     encodeURIComponent('Bewerbung: Sozial- und kulturpädagogische Betreuung sowie Kultur- und Sprachunterricht (m/w/d)');
 
   return (
@@ -261,7 +261,7 @@ export default function KarrierePage() {
                 Jetzt bewerben
               </a>
               <p className="text-brand-teal/90 text-sm mt-3 font-medium break-all">
-                bvmevgiessen@gmail.com
+                giessen@bvm-ev.de
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-8 border-t border-white/10">
@@ -276,7 +276,7 @@ export default function KarrierePage() {
                   <CalendarCheck size={18} className="text-brand-teal shrink-0 mt-0.5" />
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-white/50">Befristung</p>
-                    <p className="font-semibold text-white">bis 21. Dezember 2028</p>
+                    <p className="font-semibold text-white">bis 21.12.2028</p>
                   </div>
                 </div>
               </div>
