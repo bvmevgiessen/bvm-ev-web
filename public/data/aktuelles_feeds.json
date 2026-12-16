@@ -1,11 +1,79 @@
 {
-  "generatedAt": "2026-12-09T14:10:00.000000+00:00",
+  "generatedAt": "2026-12-16T13:45:00.000000+00:00",
   "lastUpdated": {
-    "news": "2026-12-09T14:10:00.000000+00:00",
+    "news": "2026-12-16T13:45:00.000000+00:00",
     "events": "2026-12-05T22:04:00.000000+00:00",
     "blogs": "2026-09-27T10:35:45.641643+00:00"
   },
   "news": [
+    {
+      "id": "news-90er-frauenparty-wetzlar-2026",
+      "category": "Frauen & Gemeinschaft",
+      "date": "2026-12-12T17:00:00",
+      "title": "Unvergessliche 90er-Jahre Frauenparty im Kulturzentrum Wetzlar: Nostalgie, Karaoke & Genuss",
+      "image": "https://images.unsplash.com/photo-1642815030081-4ac25bc72618?q=80&w=2352&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "gallery": [
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.27_fbc775f6.jpeg",
+          "title": "90er-Jahre Fotoecke mit Retro-Boombox & Ballonbogen",
+          "caption": "Empfangsbereich im Kulturzentrum Wetzlar mit stylischem Boombox-Banner, silber-weißer Ballongirlande und »90s Party«-Dekoration."
+        },
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.21_2097df65.jpeg",
+          "title": "Nostalgische Retro-Ecke mit Vintage-Radio & Discolicht",
+          "caption": "Liebevolle Details aus den 90ern: klassisches Grundig-Radio auf Häkeldeckchen, Blumenlampe und stimmungsvolle Partybeleuchtung."
+        },
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.23_67ee7355.jpeg",
+          "title": "Herzhaftes Buffet: Kräuterbrötchen, Börek & Fingerfood",
+          "caption": "Frisch gebackene Kräuter-Brötchen, goldbrauner Sesam-Börek, Grissini und kleine Salatbecher luden zum Genießen ein."
+        },
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.25_6cb90053.jpeg",
+          "title": "Vielfältige Salate, Kısır & Tomate-Mozzarella-Spieße",
+          "caption": "Mit viel Liebe vorbereitetes kaltes Buffet mit bunten Salaten, Kısır im Becher, Cacık und frischen Caprese-Spießen."
+        },
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.26_af543ebe.jpeg",
+          "title": "Bunte Obstplatte & kreative Vorspeisen",
+          "caption": "Frische Drachenfrucht, Passionsfrucht, Trauben, Orangen und Bananen neben Sesamstangen und kleinen Törtchen."
+        },
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.24_39214735.jpeg",
+          "title": "Süße Vielfalt: Pistazien-Éclairs, Profiteroles & Tartelettes",
+          "caption": "Eine große Auswahl hausgemachter Köstlichkeiten mit Schokolade, Pistazien und fruchtigen Cremes."
+        },
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.22_4a0f0d1a.jpeg",
+          "title": "Feines Gebäck: Baklava, Pralinen & Kuchenstücke",
+          "caption": "Knusprige Pistazien-Baklava, dunkle Schokopralinen, saftiger Kuchen und Mürbeteiggebäck rundeten das Buffet ab."
+        },
+        {
+          "url": "/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.24__1__02f6b046.jpeg",
+          "title": "Schicht-Desserts im Glas mit Mango, Beeren & Minze",
+          "caption": "Liebevoll garnierte Dessertbecher mit frischen Blaubeeren und Minzblättern als süßes Highlight des Abends."
+        },
+        {
+          "url": "/assets/aistudio/WhatsApp_Video_2026-12-14_at_15.33.23_a5cdedfb.mp4",
+          "type": "video",
+          "poster": "/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.27_fbc775f6.jpeg",
+          "title": "Video-Einblick: 90er-Frauenparty in Wetzlar",
+          "caption": "Eindrücke und Einladungs-Clip zur ausgelassenen 90er-Jahre Frauenparty am 12. Dezember im Kulturzentrum Wetzlar."
+        }
+      ],
+      "location": "Kulturzentrum Wetzlar (BVM e.V.), Bahnhofstr. 22, 35576 Wetzlar",
+      "shortText": "Unter dem Motto »Bu Gece Senin Gecen – Zeitreise in die 90er« feierten rund 40 Frauen am Samstag, den 12. Dezember ab 17:00 Uhr eine mitreißende 90er-Jahre Frauenparty im Kulturzentrum Wetzlar. Mit Karaoke, lustigen Quizrunden, Überraschungsgeschenken, nostalgischer Deko und einem liebevoll zubereiteten Buffet entstand ein unvergesslicher Abend voller Lebensfreude.",
+      "customSectionTitle": "Auszeit vom Alltag, Nostalgie & starke Frauengemeinschaft",
+      "customSectionContent": "Schon beim Betreten des Kulturzentrums Wetzlar empfing ein großer silber-weißer Ballonbogen mit Boombox-Kulisse sowie eine detailverliebte 90er-Ecke mit Vintage-Radio und Discolichtern die Gäste.\n\nAbseits der alltäglichen Verpflichtungen stand der Abend ganz im Zeichen der Gemeinschaft: Bei unterhaltsamen Quizfragen, ausgelassenem Karaoke und kleinen Überraschungsgeschenken wurde herzlich gelacht und gefeiert. Ein vielfältiges Buffet mit herzhaften Spezialitäten, frischen Salaten, exotischem Obst sowie feinen Desserts und Baklava machte das gemeinsame Fest zu einem besonderen Erlebnis in unserem Wetzlarer Standort.",
+      "highlights": [
+        "Stimmungsvolle 90er-Jahre Frauenparty am Samstag, 12. Dezember ab 17:00 Uhr im Kulturzentrum Wetzlar.",
+        "Abwechslungsreiches Programm mit Karaoke, lustigen Quizrunden und kleinen Überraschungsgeschenken.",
+        "Detailverliebte Retro-Dekoration mit Vintage-Radio, Kassetten-Motiven, Discolicht und Boombox-Fotowand.",
+        "Reichhaltiges hausgemachtes Buffet aus herzhaftem Gebäck, Salaten, Obstplatten, Pistazien-Éclairs, Baklava und Schicht-Desserts."
+      ],
+      "speech": "»Dieser Abend gehört ganz uns – gemeinsam lachen, Erinnerungen an die 90er aufleben lassen und als starke Frauengemeinschaft neue Energie tanken.«",
+      "persons": []
+    },
     {
       "id": "news-maedelsabend-acai-bowl-2026",
       "category": "Jugend & Begegnung",
