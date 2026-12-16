@@ -31,11 +31,43 @@ const OFFICE_CONFIG: Record<OfficeKey, { label: string; email: string; address: 
 };
 
 const INQUIRY_LABELS: Record<string, string> = {
+  dialog: 'Dialog',
+  integration: 'Integration',
+  jugend: 'Jugend',
   general: 'Allgemeine Frage',
   membership: 'Mitgliedschaft',
   support: 'Unterstützung',
   event: 'Veranstaltungsanfrage'
 };
+
+function resolveContactRecipient(
+  location: OfficeKey,
+  inquiryType: string
+): { email: string; targetLabel: string } {
+  const office = OFFICE_CONFIG[location];
+  switch (inquiryType) {
+    case 'jugend':
+      return {
+        email: 'jugend@bvm-ev.de',
+        targetLabel: `BVM Jugend (${office.label})`
+      };
+    case 'integration':
+      return {
+        email: 'integration@bvm-ev.de',
+        targetLabel: `BVM Integration (${office.label})`
+      };
+    case 'dialog':
+      return {
+        email: location === 'wetzlar' ? 'dialog.wetzlar@bvm-ev.de' : 'dialog.giessen@bvm-ev.de',
+        targetLabel: `BVM Dialog ${office.label}`
+      };
+    default:
+      return {
+        email: office.email,
+        targetLabel: `Büro ${office.label}`
+      };
+  }
+}
 
 function isStaticHostingEnv(): boolean {
   if (typeof window === 'undefined') return false;
@@ -163,6 +195,7 @@ export default function Footer() {
 
     const office = OFFICE_CONFIG[location];
     const inquiryLabel = INQUIRY_LABELS[inquiryType] || inquiryType;
+    const recipient = resolveContactRecipient(location, inquiryType);
     const formattedSubject = `[BVM Kontakt – ${office.label} | ${inquiryLabel}] ${cleanSubject}`;
     const mailtoBody =
       `Name: ${cleanName}\n` +
@@ -170,8 +203,8 @@ export default function Footer() {
       `Standort: ${office.label} (${office.address})\n` +
       `Anfragetyp: ${inquiryLabel}\n\n` +
       `${cleanMessage}`;
-    const mailtoUrl = `mailto:${office.email}?subject=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(mailtoBody)}`;
-    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(office.email)}&su=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(mailtoBody)}`;
+    const mailtoUrl = `mailto:${recipient.email}?subject=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(mailtoBody)}`;
+    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient.email)}&su=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(mailtoBody)}`;
 
     setStatus('submitting');
 
@@ -179,9 +212,11 @@ export default function Footer() {
       type: 'contact',
       location,
       officeLabel: office.label,
-      recipientEmail: office.email,
+      recipientEmail: recipient.email,
+      recipientLabel: recipient.targetLabel,
       name: cleanName,
       email: cleanEmail,
+      inquiryKey: inquiryType,
       inquiryType: inquiryLabel,
       subject: cleanSubject,
       fullSubject: formattedSubject,
@@ -190,7 +225,7 @@ export default function Footer() {
     };
 
     const markSuccess = () => {
-      setSentOffice({ label: office.label, email: office.email });
+      setSentOffice({ label: recipient.targetLabel, email: recipient.email });
       setStatus('success');
       setName('');
       setEmail('');
@@ -201,49 +236,7 @@ export default function Footer() {
     };
 
     try {
-      const configuredApiBase = ((import.meta.env.VITE_CONTACT_API_URL as string | undefined) || '').trim().replace(/\/$/, '');
-      const contactApiEndpoint = configuredApiBase
-        ? `${configuredApiBase}/api/contact`
-        : (!isStaticHostingEnv() ? '/api/contact' : '');
-
-      // 1. Try backend /api/contact (same-origin Node server OR configured VITE_CONTACT_API_URL)
-      if (contactApiEndpoint) {
-        try {
-          const apiRes = await fetch(contactApiEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name: cleanName,
-              email: cleanEmail,
-              location,
-              inquiryType: inquiryLabel,
-              subject: cleanSubject,
-              message: cleanMessage
-            })
-          });
-
-          if (apiRes.ok) {
-            markSuccess();
-            return;
-          }
-
-          const apiErr = await apiRes.json().catch(() => ({}));
-          if (apiRes.status !== 503 && apiErr?.code !== 'CONTACT_NOT_CONFIGURED') {
-            setErrorMessage(
-              apiErr?.error ||
-                `Die Nachricht konnte leider nicht direkt zugestellt werden. Sie können sie direkt an ${office.email} senden.`
-            );
-            setFallbackMailtoHref(mailtoUrl);
-            setFallbackGmailHref(gmailComposeUrl);
-            setStatus('error');
-            return;
-          }
-        } catch {
-          // Backend endpoint unavailable — continue to Google Apps Script check
-        }
-      }
-
-      // 2. Direct Google Workspace Apps Script (works on static GitHub Pages bvm-ev.de & preview)
+      // Direct Google Workspace Apps Script (works on static GitHub Pages bvm-ev.de & preview)
       const gasUrl = await resolveContactGasUrl();
       if (gasUrl) {
         await postToAppsScript(gasUrl, contactPayload);
@@ -251,10 +244,10 @@ export default function Footer() {
         return;
       }
 
-      // 3. Not configured yet — offer direct Google Workspace Gmail Web / Mail-App buttons cleanly
+      // Not configured yet — offer direct Google Workspace Gmail Web / Mail-App buttons cleanly
       setNeedsWorkspaceSetup(true);
       setErrorMessage(
-        `Der automatische Versand an ${office.email} ist noch nicht über Google Workspace Apps Script verbunden. Senden Sie Ihre Nachricht jetzt mit einem Klick direkt an ${office.email}:`
+        `Der automatische Versand an ${recipient.email} ist noch nicht über Google Workspace Apps Script verbunden. Senden Sie Ihre Nachricht jetzt mit einem Klick direkt an ${recipient.email}:`
       );
       setFallbackMailtoHref(mailtoUrl);
       setFallbackGmailHref(gmailComposeUrl);
@@ -262,7 +255,7 @@ export default function Footer() {
     } catch (err) {
       console.error('[Kontaktformular] Submit error:', err);
       setErrorMessage(
-        `Die Nachricht konnte nicht automatisch an ${office.email} gesendet werden. Nutzen Sie bitte einen der direkten E-Mail-Buttons:`
+        `Die Nachricht konnte nicht automatisch an ${recipient.email} gesendet werden. Nutzen Sie bitte einen der direkten E-Mail-Buttons:`
       );
       setFallbackMailtoHref(mailtoUrl);
       setFallbackGmailHref(gmailComposeUrl);
@@ -381,27 +374,55 @@ export default function Footer() {
                 className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-brand-teal transition-colors"
               />
 
+              <div className="relative">
+                <select
+                  name="location"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value as '' | OfficeKey)}
+                  required
+                  aria-label="Standort auswählen"
+                  className={`w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 pr-9 text-sm focus:outline-none focus:border-brand-teal transition-colors appearance-none cursor-pointer ${
+                    location ? 'text-white' : 'text-slate-400'
+                  }`}
+                >
+                  <option value="" disabled className="bg-brand-navy text-slate-400">
+                    Standort auswählen (Gießen / Wetzlar)
+                  </option>
+                  <option value="giessen" className="bg-brand-navy text-white">
+                    Gießen (Büro Siemensstr. 18)
+                  </option>
+                  <option value="wetzlar" className="bg-brand-navy text-white">
+                    Wetzlar (Büro Bahnhofstr. 22)
+                  </option>
+                </select>
+                <ChevronDown
+                  size={16}
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                />
+              </div>
+
               <div>
                 <div className="relative">
                   <select
-                    name="location"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value as '' | OfficeKey)}
+                    name="inquiryType"
+                    value={inquiryType}
+                    onChange={(e) => setInquiryType(e.target.value)}
                     required
-                    aria-label="Standort auswählen"
+                    aria-label="Anfragetyp auswählen"
                     className={`w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 pr-9 text-sm focus:outline-none focus:border-brand-teal transition-colors appearance-none cursor-pointer ${
-                      location ? 'text-white' : 'text-slate-400'
+                      inquiryType ? 'text-white' : 'text-slate-400'
                     }`}
                   >
                     <option value="" disabled className="bg-brand-navy text-slate-400">
-                      Standort auswählen (Gießen / Wetzlar)
+                      Anfragetyp auswählen
                     </option>
-                    <option value="giessen" className="bg-brand-navy text-white">
-                      Gießen (Büro Siemensstr. 18)
-                    </option>
-                    <option value="wetzlar" className="bg-brand-navy text-white">
-                      Wetzlar (Büro Bahnhofstr. 22)
-                    </option>
+                    <option value="dialog" className="bg-brand-navy text-white">Dialog</option>
+                    <option value="integration" className="bg-brand-navy text-white">Integration</option>
+                    <option value="jugend" className="bg-brand-navy text-white">Jugend</option>
+                    <option value="general" className="bg-brand-navy text-white">Allgemeine Frage</option>
+                    <option value="membership" className="bg-brand-navy text-white">Mitgliedschaft</option>
+                    <option value="support" className="bg-brand-navy text-white">Unterstützung</option>
+                    <option value="event" className="bg-brand-navy text-white">Veranstaltungsanfrage</option>
                   </select>
                   <ChevronDown
                     size={16}
@@ -411,34 +432,9 @@ export default function Footer() {
                 {location && (
                   <p className="text-[11px] text-brand-teal/90 mt-1 px-1 flex items-center gap-1">
                     <Mail size={11} className="shrink-0" />
-                    <span>Empfänger: {OFFICE_CONFIG[location].email}</span>
+                    <span>Empfänger: {resolveContactRecipient(location, inquiryType).email}</span>
                   </p>
                 )}
-              </div>
-
-              <div className="relative">
-                <select
-                  name="inquiryType"
-                  value={inquiryType}
-                  onChange={(e) => setInquiryType(e.target.value)}
-                  required
-                  aria-label="Anfragetyp auswählen"
-                  className={`w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 pr-9 text-sm focus:outline-none focus:border-brand-teal transition-colors appearance-none cursor-pointer ${
-                    inquiryType ? 'text-white' : 'text-slate-400'
-                  }`}
-                >
-                  <option value="" disabled className="bg-brand-navy text-slate-400">
-                    Anfragetyp auswählen
-                  </option>
-                  <option value="general" className="bg-brand-navy text-white">Allgemeine Frage</option>
-                  <option value="membership" className="bg-brand-navy text-white">Mitgliedschaft</option>
-                  <option value="support" className="bg-brand-navy text-white">Unterstützung</option>
-                  <option value="event" className="bg-brand-navy text-white">Veranstaltungsanfrage</option>
-                </select>
-                <ChevronDown
-                  size={16}
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
-                />
               </div>
 
               <input
@@ -476,7 +472,7 @@ export default function Footer() {
                 <div className="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-2.5 flex items-start gap-2 mt-2">
                   <CheckCircle2 size={15} className="shrink-0 mt-0.5" />
                   <span>
-                    Nachricht erfolgreich an <strong>Büro {sentOffice.label}</strong> ({sentOffice.email}) gesendet!
+                    Nachricht erfolgreich an <strong>{sentOffice.label}</strong> ({sentOffice.email}) gesendet!
                   </span>
                 </div>
               )}

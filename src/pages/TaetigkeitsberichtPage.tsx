@@ -170,7 +170,11 @@ export default function TaetigkeitsberichtPage() {
 
   const CONTACT_APPS_SCRIPT_CODE = `/**
  * Google Workspace Apps Script für BVM Kontaktformular
- * Leitet Anfragen automatisch an giessen@bvm-ev.de oder wetzlar@bvm-ev.de weiter.
+ * Leitet Anfragen je nach Standort (Gießen / Wetzlar) und Anfragetyp automatisch an das passende Postfach weiter:
+ * - Jugend -> jugend@bvm-ev.de
+ * - Integration -> integration@bvm-ev.de
+ * - Dialog (Gießen) -> dialog.giessen@bvm-ev.de | Dialog (Wetzlar) -> dialog.wetzlar@bvm-ev.de
+ * - Sonstige Anfragen -> giessen@bvm-ev.de | wetzlar@bvm-ev.de
  */
 function doPost(e) {
   try {
@@ -183,14 +187,39 @@ function doPost(e) {
     var data = typeof raw === "string" ? JSON.parse(raw) : (raw || {});
 
     var location = String(data.location || "").toLowerCase();
-    var recipient = location === "wetzlar" ? "wetzlar@bvm-ev.de" : "giessen@bvm-ev.de";
+    var inquiry = String(data.inquiryKey || data.inquiryType || "").toLowerCase();
     var officeLabel = location === "wetzlar" ? "Wetzlar" : "Gießen";
+
+    var allowedRecipients = [
+      "giessen@bvm-ev.de",
+      "wetzlar@bvm-ev.de",
+      "integration@bvm-ev.de",
+      "jugend@bvm-ev.de",
+      "dialog.giessen@bvm-ev.de",
+      "dialog.wetzlar@bvm-ev.de"
+    ];
+
+    var recipient = "";
+    var requestedRecipient = String(data.recipientEmail || "").trim().toLowerCase();
+    if (allowedRecipients.indexOf(requestedRecipient) !== -1) {
+      recipient = requestedRecipient;
+    } else if (inquiry.indexOf("jugend") !== -1) {
+      recipient = "jugend@bvm-ev.de";
+    } else if (inquiry.indexOf("integration") !== -1) {
+      recipient = "integration@bvm-ev.de";
+    } else if (inquiry.indexOf("dialog") !== -1) {
+      recipient = location === "wetzlar" ? "dialog.wetzlar@bvm-ev.de" : "dialog.giessen@bvm-ev.de";
+    } else {
+      recipient = location === "wetzlar" ? "wetzlar@bvm-ev.de" : "giessen@bvm-ev.de";
+    }
+
+    var targetLabel = data.recipientLabel || ("Büro " + officeLabel);
     var subject = data.fullSubject || ("[BVM Kontakt – " + officeLabel + "] " + (data.subject || "Neue Anfrage"));
 
     var htmlBody =
       "<div style='font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;'>" +
       "<div style='background:#0f172a;color:#fff;padding:18px 22px;'>" +
-      "<h2 style='margin:0;font-size:18px;'>Neue Kontaktanfrage – Büro " + officeLabel + "</h2>" +
+      "<h2 style='margin:0;font-size:18px;'>Neue Kontaktanfrage – " + targetLabel + "</h2>" +
       "<p style='margin:4px 0 0;font-size:12px;color:#5eead4;'>Empfänger: " + recipient + "</p></div>" +
       "<div style='padding:20px;color:#334155;font-size:14px;line-height:1.6;'>" +
       "<p><strong>Standort:</strong> " + officeLabel + "<br>" +
@@ -1217,7 +1246,9 @@ function doPost(e) {
                           </h4>
                           <p className="text-xs text-slate-400 leading-relaxed">
                             Verbinden Sie das Kontaktformular im Footer mit Ihrem Google Workspace Business Konto, sodass Anfragen automatisch direkt an{' '}
-                            <code className="text-brand-teal">giessen@bvm-ev.de</code> bzw. <code className="text-brand-teal">wetzlar@bvm-ev.de</code> zugestellt werden.
+                            <code className="text-brand-teal">giessen@bvm-ev.de</code>, <code className="text-brand-teal">wetzlar@bvm-ev.de</code>,{' '}
+                            <code className="text-brand-teal">integration@bvm-ev.de</code>, <code className="text-brand-teal">jugend@bvm-ev.de</code>,{' '}
+                            <code className="text-brand-teal">dialog.giessen@bvm-ev.de</code> bzw. <code className="text-brand-teal">dialog.wetzlar@bvm-ev.de</code> zugestellt werden.
                           </p>
                         </div>
 

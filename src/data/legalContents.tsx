@@ -184,7 +184,7 @@ export const privacyContent = (
     <section>
       <h3 className="text-lg font-extrabold text-brand-navy mb-2">6. Kontaktaufnahme (E-Mail & Kontaktformular)</h3>
       <p>
-        Bei Kontaktaufnahme per E-Mail oder über unser Kontaktformular werden Ihre Angaben (Name, E-Mail-Adresse, Standort/Büro, Anfragetyp, Betreff, Nachricht) zur Bearbeitung der Anfrage verarbeitet und an das jeweils gewählte Büro (Gießen oder Wetzlar) weitergeleitet.
+        Bei Kontaktaufnahme per E-Mail oder über unser Kontaktformular werden Ihre Angaben (Name, E-Mail-Adresse, Standort/Büro, Anfragetyp, Betreff, Nachricht) zur Bearbeitung der Anfrage verarbeitet und an das jeweils zuständige Büro bzw. den jeweiligen Fachbereich (Gießen, Wetzlar, Integration, Jugend oder Dialog) weitergeleitet.
       </p>
       <p className="mt-2">
         <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche/vertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an effizienter Bearbeitung). Speicherung bis zur abschließenden Bearbeitung bzw. für die Dauer gesetzlicher Aufbewahrungspflichten.
@@ -228,7 +228,7 @@ export const privacyContent = (
         <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
           <h4 className="font-bold text-brand-navy">7d. Google Workspace / Google Apps Script / Google Drive</h4>
           <p className="text-xs text-slate-600">
-            Kontaktanfragen (über giessen@bvm-ev.de bzw. wetzlar@bvm-ev.de) sowie Tätigkeitsberichte werden über unsere eigene Google Workspace Business Umgebung (Google Apps Script / Gmail / Google Sheets / Drive) verarbeitet und archiviert.<br />
+            Kontaktanfragen (über giessen@bvm-ev.de, wetzlar@bvm-ev.de, integration@bvm-ev.de, jugend@bvm-ev.de, dialog.giessen@bvm-ev.de bzw. dialog.wetzlar@bvm-ev.de) sowie Tätigkeitsberichte werden über unsere eigene Google Workspace Business Umgebung (Google Apps Script / Gmail / Google Sheets / Drive) verarbeitet und archiviert.<br />
             Anbieter: Google Ireland Ltd. Rechtsgrundlage: Art. 6 Abs. 1 lit. b / lit. f DSGVO. Google Workspace Data Processing Addendum (DPA).
           </p>
         </div>
