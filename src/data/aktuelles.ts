@@ -372,6 +372,22 @@ const BUILTIN_UPCOMING_EVENTS: EventItem[] = [
       'Ev. Gemeindehaus Großen-Linden’de (18:00) sıcak içecekler ve ikramlar eşliğinde Hristiyanlar ve Müslümanlar arasında buluşma ve tanışma – Ev. Kirchengemeinde Großen-Linden işbirliğiyle (kayıt gerekmez).',
     link: '/events/lebendiger-adventskalender-2026',
   },
+  {
+    id: 'weihnachtsaktion-film-pizza-2026',
+    title: 'Weihnachtsaktion: Film an. Pizza auf. Herz auf.',
+    titleTr: 'Noel Etkinliği: Film Başlasın. Pizza Açılsın. Kalpler Isınsın.',
+    date: '2026-12-19T17:00:00',
+    location: 'Kulturzentrum BVM e.V., Siemensstraße 18, 35394 Gießen',
+    locationTr: 'Kültür Merkezi BVM e.V., Siemensstraße 18, 35394 Gießen',
+    category: 'JUGEND',
+    categoryTr: 'GENÇLİK',
+    image: 'https://images.unsplash.com/photo-1593504049359-74330189a345?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description:
+      'Ein Abend voller Weihnachtszauber und Gemeinschaft: Die Jugendplattform BVM e.V. lädt Jugendliche herzlich zum gemeinsamen Pizza-Essen, Weihnachtsfilm-Schauen und liebevollen Geschenke-Verpacken für die Kinder einer lokalen Wohngruppe ein.',
+    descriptionTr:
+      'Noel büyüsü ve dayanışma dolu bir akşam: BVM e.V. Gençlik Platformu, gençleri yerel bir çocuk yuvasındaki çocuklar için hediye paketlemeye, pizza ve Noel filmi eşliğinde keyifli bir akşama davet ediyor.',
+    link: '/events/weihnachtsaktion-film-pizza-2026',
+  },
 ];
 
 const LEGACY_ASSET_MAP: Record<string, string> = {
