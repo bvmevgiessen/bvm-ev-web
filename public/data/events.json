@@ -697,34 +697,6 @@
     "badgeTr": "Kayıt Gerekmez"
   },
   {
-    "id": "pilzwanderung-marburg-2026",
-    "title": "Pilzwanderung in Marburg",
-    "category": "SOZIALES",
-    "stream": "Community Days",
-    "date": "2026-10-04T11:00:00",
-    "location": "Marburg Botanischer Garten – Lahnberge Parkplatz (Uni Marburg)",
-    "image": "https://plus.unsplash.com/premium_photo-1675727579781-48c0cfefc835?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    "description": "Eine geführte Pilzwanderung im Waldgebiet rund um den Botanischen Garten in Marburg. Während der Tour erhalten die Teilnehmenden spannende Erklärungen zu verschiedenen Pilzarten – ob essbar oder giftig – und haben die Möglichkeit, selbst Pilze zu sammeln. Das Programm findet auf Englisch statt, bei Bedarf wird ins Deutsche übersetzt. Bitte achten Sie auf das Wetter und bringen Sie geeignete Kleidung mit, insbesondere bei Regen. Eine Anmeldung ist erforderlich.",
-    "wasErwartetSie": [
-      "Geführte Wanderung durch den Wald",
-      "Erklärungen zu Pilzarten (essbar und giftig)",
-      "Gemeinsames Sammeln von Pilzen",
-      "Programm auf Englisch mit deutscher Übersetzung"
-    ],
-    "fuerWen": "Alle Interessierten, die die Natur erkunden und mehr über Pilze lernen möchten.",
-    "titleTr": "Marburg Doğa & Mantar Keşif Yürüyüşü",
-    "categoryTr": "TOPLUMSAL",
-    "streamTr": "Topluluk Günleri",
-    "descriptionTr": "Marburg Botanik Bahçesi çevresindeki ormanlık alanda rehberli mantar yürüyüşü. Tur boyunca yenilebilir ve zehirli mantar türleri hakkında uzman anlatımları dinleyecek, birlikte mantar toplama deneyimi yaşayacaksınız. Etkinlik İngilizce yürütülecek, ihtiyaç halinde Almanca tercüme yapılacaktır. Kayıt zorunludur.",
-    "wasErwartetSieTr": [
-      "Ormanda rehber eşliğinde doğa yürüyüşü",
-      "Yenilebilir ve zehirli mantar türlerini tanıma eğitimi",
-      "Birlikte mantar arama ve toplama deneyimi",
-      "İngilizce program ve Almanca çeviri desteği"
-    ],
-    "fuerWenTr": "Doğayı keşfetmek ve mantarlar hakkında bilgi edinmek isteyen tüm doğaseverler."
-  },
-  {
     "id": "abrahamisches-cafe-namen-gottes-2026",
     "title": "Abrahamisches Café – Namen Gottes",
     "category": "DIALOG",
@@ -752,6 +724,34 @@
       "Çay ve kahve eşliğinde sıcak, samimi ve saygılı bir buluşma"
     ],
     "fuerWenTr": "Dini konulara ve dinlerarası diyaloğa ilgi duyan herkes davetlidir. Düşüncelerinizi, bakış açınızı ve samimiyetinizi getirin!"
+  },
+  {
+    "id": "pilzwanderung-marburg-2026",
+    "title": "Pilzwanderung in Marburg",
+    "category": "SOZIALES",
+    "stream": "Community Days",
+    "date": "2026-10-04T11:00:00",
+    "location": "Marburg Botanischer Garten – Lahnberge Parkplatz (Uni Marburg)",
+    "image": "https://plus.unsplash.com/premium_photo-1675727579781-48c0cfefc835?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "description": "Eine geführte Pilzwanderung im Waldgebiet rund um den Botanischen Garten in Marburg. Während der Tour erhalten die Teilnehmenden spannende Erklärungen zu verschiedenen Pilzarten – ob essbar oder giftig – und haben die Möglichkeit, selbst Pilze zu sammeln. Das Programm findet auf Englisch statt, bei Bedarf wird ins Deutsche übersetzt. Bitte achten Sie auf das Wetter und bringen Sie geeignete Kleidung mit, insbesondere bei Regen. Eine Anmeldung ist erforderlich.",
+    "wasErwartetSie": [
+      "Geführte Wanderung durch den Wald",
+      "Erklärungen zu Pilzarten (essbar und giftig)",
+      "Gemeinsames Sammeln von Pilzen",
+      "Programm auf Englisch mit deutscher Übersetzung"
+    ],
+    "fuerWen": "Alle Interessierten, die die Natur erkunden und mehr über Pilze lernen möchten.",
+    "titleTr": "Marburg Doğa & Mantar Keşif Yürüyüşü",
+    "categoryTr": "TOPLUMSAL",
+    "streamTr": "Topluluk Günleri",
+    "descriptionTr": "Marburg Botanik Bahçesi çevresindeki ormanlık alanda rehberli mantar yürüyüşü. Tur boyunca yenilebilir ve zehirli mantar türleri hakkında uzman anlatımları dinleyecek, birlikte mantar toplama deneyimi yaşayacaksınız. Etkinlik İngilizce yürütülecek, ihtiyaç halinde Almanca tercüme yapılacaktır. Kayıt zorunludur.",
+    "wasErwartetSieTr": [
+      "Ormanda rehber eşliğinde doğa yürüyüşü",
+      "Yenilebilir ve zehirli mantar türlerini tanıma eğitimi",
+      "Birlikte mantar arama ve toplama deneyimi",
+      "İngilizce program ve Almanca çeviri desteği"
+    ],
+    "fuerWenTr": "Doğayı keşfetmek ve mantarlar hakkında bilgi edinmek isteyen tüm doğaseverler."
   },
   {
     "id": "kerzen-bemalungs-workshop-2026",
@@ -826,5 +826,38 @@
       "Kadın dostlarımız ve komşularımız için sıcak bir ortam"
     ],
     "fuerWenTr": "Yalnızca kadınlar içindir – tüm kadın dostlarımız ve komşularımız davetlidir (kayıt gereklidir)."
+  },
+  {
+    "id": "weihnachtsaktion-film-pizza-2026",
+    "title": "Weihnachtsaktion: Film an. Pizza auf. Herz auf.",
+    "category": "JUGEND",
+    "stream": "Youth & Education",
+    "date": "2026-12-19T17:00:00",
+    "location": "Kulturzentrum BVM e.V., Siemensstraße 18, 35394 Gießen",
+    "image": "https://images.unsplash.com/photo-1593504049359-74330189a345?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "posterImage": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_17.13.56_2f5e4ba5.jpeg",
+    "badge": "Jugendplattform",
+    "requiresRegistration": true,
+    "description": "Ein Abend voller Weihnachtszauber und Gemeinschaft.\n\nWir, die Jugendplattform BVM e.V., laden euch herzlich zu einem gemütlichen Weihnachtsabend ein! Bei Pizza, einem Weihnachtsfilm und guter Gesellschaft verpacken wir gemeinsam die bereits besorgten Weihnachtsgeschenke für die Kinder einer lokalen Wohngruppe.",
+    "wasErwartetSie": [
+      "Pizza & Weihnachtsfilm – Gemeinsam genießen und in Weihnachtsstimmung kommen",
+      "Geschenke verpacken – Mit Liebe verpacken wir die bereits besorgten Geschenke für die Kinder einer lokalen Wohngruppe",
+      "Gemütlicher Weihnachtsabend voller Wärme und Gemeinschaft mit der Jugendplattform BVM e.V.",
+      "Wann & Wo: Samstag, 19. Dezember 2026 um 17:00 Uhr im Kulturzentrum BVM e.V., Siemensstraße 18, 35394 Gießen"
+    ],
+    "fuerWen": "Jugendliche und junge Erwachsene, die gemeinsam einen gemütlichen Weihnachtsabend verbringen und Kinder einer lokalen Wohngruppe unterstützen möchten.",
+    "titleTr": "Noel Etkinliği: Film Başlasın. Pizza Açılsın. Kalpler Isınsın.",
+    "categoryTr": "GENÇLİK",
+    "streamTr": "Gençlik & Eğitim",
+    "locationTr": "Kültür Merkezi BVM e.V., Siemensstraße 18, 35394 Gießen",
+    "badgeTr": "Gençlik Platformu",
+    "descriptionTr": "Noel büyüsü ve dayanışma dolu bir akşam.\n\nBVM e.V. Gençlik Platformu olarak sizleri samimi bir Noel akşamına gönülden davet ediyoruz! Pizza, Noel filmi ve güzel bir sohbet eşliğinde, yerel bir çocuk yuvasındaki (Wohngruppe) çocuklar için önceden temin edilen hediyeleri hep birlikte özenle paketliyoruz.",
+    "wasErwartetSieTr": [
+      "Pizza ve Noel Filmi – Birlikte keyifle vakit geçirip kış ruhunu paylaşma",
+      "Hediye Paketleme – Yerel bir çocuk yuvasındaki çocuklar için alınan hediyeleri sevgiyle paketleme",
+      "BVM e.V. Gençlik Platformu ile dayanışma ve sıcaklık dolu bir akşam",
+      "Tarih ve Yer: 19 Aralık 2026 Cumartesi, Saat 17:00 – Kültür Merkezi BVM e.V., Siemensstraße 18, 35394 Gießen"
+    ],
+    "fuerWenTr": "Birlikte samimi bir akşam geçirmek ve yerel bir çocuk yuvasındaki çocukları sevindirmek isteyen tüm gençler davetlidir."
   }
 ]
