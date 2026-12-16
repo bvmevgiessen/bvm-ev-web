@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Fingerprint, ChevronDown } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Fingerprint, ChevronDown, ExternalLink } from 'lucide-react';
 import { Facebook, Instagram, Twitter } from './SocialIcons';
 import { Link } from 'react-router';
 import LegalModal from './LegalModal';
@@ -10,6 +10,10 @@ import FormShield from './FormShield';
 import { PWAInstallButton } from './PWAInstallButton';
 import { satzungContent, donationContent, impressumContent, privacyContent } from '../data/legalContents';
 import { validateEmail, sanitizeInput } from '../lib/formValidation';
+import { postToAppsScript } from '../lib/appsScriptProxy';
+import { safeStorage } from '../lib/SafeStorage';
+import { db, isFirebaseConfigured } from '../lib/firebase';
+import { doc, getDoc } from 'firebase/firestore';
 
 type OfficeKey = 'giessen' | 'wetzlar';
 
@@ -33,6 +37,70 @@ const INQUIRY_LABELS: Record<string, string> = {
   event: 'Veranstaltungsanfrage'
 };
 
+function isStaticHostingEnv(): boolean {
+  if (typeof window === 'undefined') return false;
+  const hostname = window.location.hostname.toLowerCase();
+  return hostname === 'bvm-ev.de' || hostname === 'www.bvm-ev.de' || hostname.endsWith('.github.io');
+}
+
+function isValidGasUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url.trim());
+    return (
+      parsed.protocol === 'https:' &&
+      parsed.hostname === 'script.google.com' &&
+      parsed.pathname.startsWith('/macros/s/') &&
+      parsed.pathname.endsWith('/exec')
+    );
+  } catch {
+    return false;
+  }
+}
+
+async function resolveContactGasUrl(): Promise<string> {
+  const envUrl = (import.meta.env.VITE_CONTACT_GAS_URL as string | undefined)?.trim() || '';
+  if (envUrl && isValidGasUrl(envUrl)) return envUrl;
+
+  const cachedUrl = (safeStorage.getItem('bvm_contact_gas_url') || '').trim();
+  if (cachedUrl && isValidGasUrl(cachedUrl)) return cachedUrl;
+
+  if (isFirebaseConfigured) {
+    try {
+      const snap = await Promise.race([
+        getDoc(doc(db, 'survey_settings', 'config')),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000))
+      ]);
+      if (snap.exists()) {
+        const url = String(snap.data()?.contactGasUrl || '').trim();
+        if (url && isValidGasUrl(url)) {
+          safeStorage.setItem('bvm_contact_gas_url', url);
+          return url;
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+  }
+
+  if (!isStaticHostingEnv()) {
+    try {
+      const res = await fetch('/api/survey-settings/config');
+      if (res.ok) {
+        const data = await res.json();
+        const url = String(data?.contactGasUrl || '').trim();
+        if (url && isValidGasUrl(url)) {
+          safeStorage.setItem('bvm_contact_gas_url', url);
+          return url;
+        }
+      }
+    } catch {
+      // Ignore
+    }
+  }
+
+  return '';
+}
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const [activeModal, setActiveModal] = useState<'none' | 'impressum' | 'privacy' | 'satzung' | 'donation' | 'cookies'>('none');
@@ -46,13 +114,17 @@ export default function Footer() {
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [needsWorkspaceSetup, setNeedsWorkspaceSetup] = useState(false);
   const [sentOffice, setSentOffice] = useState<{ label: string; email: string } | null>(null);
   const [fallbackMailtoHref, setFallbackMailtoHref] = useState<string>('');
+  const [fallbackGmailHref, setFallbackGmailHref] = useState<string>('');
 
   const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage('');
+    setNeedsWorkspaceSetup(false);
     setFallbackMailtoHref('');
+    setFallbackGmailHref('');
 
     const cleanName = sanitizeInput(name);
     const cleanEmail = sanitizeInput(email);
@@ -95,66 +167,105 @@ export default function Footer() {
     const mailtoBody =
       `Name: ${cleanName}\n` +
       `E-Mail: ${cleanEmail}\n` +
-      `Standort: ${office.label}\n` +
+      `Standort: ${office.label} (${office.address})\n` +
       `Anfragetyp: ${inquiryLabel}\n\n` +
       `${cleanMessage}`;
     const mailtoUrl = `mailto:${office.email}?subject=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(mailtoBody)}`;
+    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(office.email)}&su=${encodeURIComponent(formattedSubject)}&body=${encodeURIComponent(mailtoBody)}`;
 
     setStatus('submitting');
 
+    const contactPayload = {
+      type: 'contact',
+      location,
+      officeLabel: office.label,
+      recipientEmail: office.email,
+      name: cleanName,
+      email: cleanEmail,
+      inquiryType: inquiryLabel,
+      subject: cleanSubject,
+      fullSubject: formattedSubject,
+      message: cleanMessage,
+      submittedAt: new Date().toISOString()
+    };
+
+    const markSuccess = () => {
+      setSentOffice({ label: office.label, email: office.email });
+      setStatus('success');
+      setName('');
+      setEmail('');
+      setLocation('');
+      setInquiryType('');
+      setSubject('');
+      setMessage('');
+    };
+
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(office.email)}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          Name: cleanName,
-          email: cleanEmail,
-          Standort: `${office.label} (${office.address})`,
-          Anfragetyp: inquiryLabel,
-          Betreff: cleanSubject,
-          Nachricht: cleanMessage,
-          _replyto: cleanEmail,
-          _subject: formattedSubject,
-          _template: 'table',
-          _captcha: 'false'
-        })
-      });
+      const configuredApiBase = ((import.meta.env.VITE_CONTACT_API_URL as string | undefined) || '').trim().replace(/\/$/, '');
+      const contactApiEndpoint = configuredApiBase
+        ? `${configuredApiBase}/api/contact`
+        : (!isStaticHostingEnv() ? '/api/contact' : '');
 
-      const data = await response.json().catch(() => ({}));
-      const isSuccess = response.ok && (data?.success === true || data?.success === 'true');
+      // 1. Try backend /api/contact (same-origin Node server OR configured VITE_CONTACT_API_URL)
+      if (contactApiEndpoint) {
+        try {
+          const apiRes = await fetch(contactApiEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: cleanName,
+              email: cleanEmail,
+              location,
+              inquiryType: inquiryLabel,
+              subject: cleanSubject,
+              message: cleanMessage
+            })
+          });
 
-      if (isSuccess) {
-        setSentOffice({ label: office.label, email: office.email });
-        setStatus('success');
-        setName('');
-        setEmail('');
-        setLocation('');
-        setInquiryType('');
-        setSubject('');
-        setMessage('');
-      } else {
-        const rawMsg = typeof data?.message === 'string' ? data.message : '';
-        if (/activat/i.test(rawMsg)) {
-          setErrorMessage(
-            `Das Postfach ${office.email} muss noch einmalig über den Aktivierungslink von FormSubmit bestätigt werden. Bitte prüfen Sie den Posteingang von ${office.email} oder senden Sie Ihre Nachricht direkt per E-Mail.`
-          );
-        } else {
-          setErrorMessage(
-            `Die Nachricht konnte leider nicht direkt zugestellt werden. Bitte senden Sie Ihre Anfrage alternativ direkt an ${office.email}.`
-          );
+          if (apiRes.ok) {
+            markSuccess();
+            return;
+          }
+
+          const apiErr = await apiRes.json().catch(() => ({}));
+          if (apiRes.status !== 503 && apiErr?.code !== 'CONTACT_NOT_CONFIGURED') {
+            setErrorMessage(
+              apiErr?.error ||
+                `Die Nachricht konnte leider nicht direkt zugestellt werden. Sie können sie direkt an ${office.email} senden.`
+            );
+            setFallbackMailtoHref(mailtoUrl);
+            setFallbackGmailHref(gmailComposeUrl);
+            setStatus('error');
+            return;
+          }
+        } catch {
+          // Backend endpoint unavailable — continue to Google Apps Script check
         }
-        setFallbackMailtoHref(mailtoUrl);
-        setStatus('error');
       }
+
+      // 2. Direct Google Workspace Apps Script (works on static GitHub Pages bvm-ev.de & preview)
+      const gasUrl = await resolveContactGasUrl();
+      if (gasUrl) {
+        await postToAppsScript(gasUrl, contactPayload);
+        markSuccess();
+        return;
+      }
+
+      // 3. Not configured yet — offer direct Google Workspace Gmail Web / Mail-App buttons cleanly
+      setNeedsWorkspaceSetup(true);
+      setErrorMessage(
+        `Der automatische Versand an ${office.email} ist noch nicht über Google Workspace Apps Script verbunden. Senden Sie Ihre Nachricht jetzt mit einem Klick direkt an ${office.email}:`
+      );
+      setFallbackMailtoHref(mailtoUrl);
+      setFallbackGmailHref(gmailComposeUrl);
+      setStatus('error');
     } catch (err) {
       console.error('[Kontaktformular] Submit error:', err);
       setErrorMessage(
-        `Verbindungsfehler beim Senden an ${office.email}. Bitte nutzen Sie alternativ den direkten E-Mail-Link unten.`
+        `Die Nachricht konnte nicht automatisch an ${office.email} gesendet werden. Nutzen Sie bitte einen der direkten E-Mail-Buttons:`
       );
       setFallbackMailtoHref(mailtoUrl);
+      setFallbackGmailHref(gmailComposeUrl);
       setStatus('error');
     }
   };
@@ -371,18 +482,38 @@ export default function Footer() {
               )}
 
               {status === 'error' && errorMessage && (
-                <div className="text-xs text-red-300 bg-red-500/10 border border-red-500/20 rounded-lg p-2.5 space-y-1.5 mt-2">
+                <div className="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/25 rounded-lg p-3 space-y-2 mt-2">
                   <div className="flex items-start gap-2">
-                    <AlertCircle size={15} className="shrink-0 mt-0.5 text-red-400" />
+                    <AlertCircle size={15} className="shrink-0 mt-0.5 text-amber-400" />
                     <span>{errorMessage}</span>
                   </div>
-                  {fallbackMailtoHref && (
-                    <a
-                      href={fallbackMailtoHref}
-                      className="inline-flex items-center gap-1.5 text-brand-teal hover:text-white underline font-semibold pl-5"
-                    >
-                      <Mail size={12} /> Direkt im E-Mail-Programm öffnen
-                    </a>
+                  <div className="flex flex-wrap gap-2 pl-5">
+                    {fallbackGmailHref && (
+                      <a
+                        href={fallbackGmailHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 bg-brand-teal/20 hover:bg-brand-teal/30 text-brand-teal border border-brand-teal/30 rounded-md px-2.5 py-1 font-semibold transition-colors"
+                      >
+                        <ExternalLink size={12} /> In Gmail senden
+                      </a>
+                    )}
+                    {fallbackMailtoHref && (
+                      <a
+                        href={fallbackMailtoHref}
+                        className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/15 rounded-md px-2.5 py-1 font-semibold transition-colors"
+                      >
+                        <Mail size={12} /> E-Mail-App öffnen
+                      </a>
+                    )}
+                  </div>
+                  {needsWorkspaceSetup && (
+                    <p className="text-[11px] text-slate-400 pl-5">
+                      Admin-Hinweis:{' '}
+                      <Link to="/taetigkeitsbericht?admin=true" className="text-brand-teal hover:text-white underline">
+                        Google Workspace E-Mail-Skript verbinden
+                      </Link>
+                    </p>
                   )}
                 </div>
               )}
