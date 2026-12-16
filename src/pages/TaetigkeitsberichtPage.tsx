@@ -153,10 +153,108 @@ export default function TaetigkeitsberichtPage() {
     }
     return DEFAULT_TAETIGKEITSBERICHT_GAS_URL;
   });
-  const [showConfig, setShowConfig] = useState(false);
+  const [showConfig, setShowConfig] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('admin') === 'true';
+    }
+    return false;
+  });
   const [wasSubmittedToGas, setWasSubmittedToGas] = useState<boolean | null>(null);
   const [quickGasUrl, setQuickGasUrl] = useState('');
   const [quickSaveStatus, setQuickSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
+  const [contactGasUrl, setContactGasUrl] = useState<string>(() => {
+    return safeStorage.getItem('bvm_contact_gas_url') || '';
+  });
+  const [contactGasSaveStatus, setContactGasSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
+  const [copiedContactScript, setCopiedContactScript] = useState(false);
+
+  const CONTACT_APPS_SCRIPT_CODE = `/**
+ * Google Workspace Apps Script für BVM Kontaktformular
+ * Leitet Anfragen automatisch an giessen@bvm-ev.de oder wetzlar@bvm-ev.de weiter.
+ */
+function doPost(e) {
+  try {
+    var raw = "";
+    if (e && e.postData && e.postData.contents) {
+      raw = e.postData.contents;
+    } else if (e && e.parameter && (e.parameter.postData || e.parameter.payload || e.parameter.data)) {
+      raw = e.parameter.postData || e.parameter.payload || e.parameter.data;
+    }
+    var data = typeof raw === "string" ? JSON.parse(raw) : (raw || {});
+
+    var location = String(data.location || "").toLowerCase();
+    var recipient = location === "wetzlar" ? "wetzlar@bvm-ev.de" : "giessen@bvm-ev.de";
+    var officeLabel = location === "wetzlar" ? "Wetzlar" : "Gießen";
+    var subject = data.fullSubject || ("[BVM Kontakt – " + officeLabel + "] " + (data.subject || "Neue Anfrage"));
+
+    var htmlBody =
+      "<div style='font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;'>" +
+      "<div style='background:#0f172a;color:#fff;padding:18px 22px;'>" +
+      "<h2 style='margin:0;font-size:18px;'>Neue Kontaktanfrage – Büro " + officeLabel + "</h2>" +
+      "<p style='margin:4px 0 0;font-size:12px;color:#5eead4;'>Empfänger: " + recipient + "</p></div>" +
+      "<div style='padding:20px;color:#334155;font-size:14px;line-height:1.6;'>" +
+      "<p><strong>Standort:</strong> " + officeLabel + "<br>" +
+      "<strong>Anfragetyp:</strong> " + (data.inquiryType || "-") + "<br>" +
+      "<strong>Name:</strong> " + (data.name || "-") + "<br>" +
+      "<strong>E-Mail:</strong> " + (data.email || "-") + "<br>" +
+      "<strong>Betreff:</strong> " + (data.subject || "-") + "</p>" +
+      "<div style='background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;white-space:pre-wrap;'>" +
+      String(data.message || "").replace(/</g, "&lt;") + "</div></div></div>";
+
+    MailApp.sendEmail({
+      to: recipient,
+      replyTo: data.email || recipient,
+      subject: subject,
+      htmlBody: htmlBody
+    });
+
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", recipient: recipient }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+  const saveContactGasUrlConfig = async (newUrl: string) => {
+    const trimmed = newUrl.trim();
+    setContactGasSaveStatus('saving');
+    setContactGasUrl(trimmed);
+    safeStorage.setItem('bvm_contact_gas_url', trimmed);
+
+    const hostname = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+    const isStaticHost = hostname === 'bvm-ev.de' || hostname === 'www.bvm-ev.de' || hostname.endsWith('.github.io');
+    if (!isStaticHost) {
+      try {
+        await fetch('/api/survey-settings/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contactGasUrl: trimmed })
+        });
+      } catch (e) {
+        console.warn("Could not save contactGasUrl via Express API:", e);
+      }
+    }
+
+    if (isFirebaseConfigured) {
+      try {
+        const docRef = doc(db, 'survey_settings', 'config');
+        await withTimeout(
+          setDoc(docRef, {
+            contactGasUrl: trimmed,
+            updatedAt: new Date().toISOString()
+          }, { merge: true }),
+          4000,
+          'Firestore saveContactGasUrl'
+        );
+      } catch (err) {
+        console.warn("Could not save contactGasUrl to Firestore:", err);
+      }
+    }
+
+    setContactGasSaveStatus('saved');
+    setTimeout(() => setContactGasSaveStatus('idle'), 3000);
+  };
 
   const saveGasUrlConfig = async (newUrl: string) => {
     const trimmed = newUrl.trim();
@@ -442,6 +540,10 @@ export default function TaetigkeitsberichtPage() {
           const docSnap = await withTimeout(getDoc(docRef), 4000, 'Firestore getConfig');
           if (docSnap.exists()) {
             const data = docSnap.data();
+            if (data.contactGasUrl) {
+              setContactGasUrl(data.contactGasUrl);
+              safeStorage.setItem('bvm_contact_gas_url', data.contactGasUrl);
+            }
             if (data.taetigkeitsberichtGasUrl && !data.taetigkeitsberichtGasUrl.includes('AKfycb_j2093')) {
               setGasUrl(data.taetigkeitsberichtGasUrl);
               setQuickGasUrl(data.taetigkeitsberichtGasUrl);
@@ -467,6 +569,10 @@ export default function TaetigkeitsberichtPage() {
           const response = await fetch('/api/survey-settings/config');
           if (response.ok) {
             const data = await response.json();
+            if (data.contactGasUrl) {
+              setContactGasUrl(data.contactGasUrl);
+              safeStorage.setItem('bvm_contact_gas_url', data.contactGasUrl);
+            }
             if (data.taetigkeitsberichtGasUrl && !data.taetigkeitsberichtGasUrl.includes('AKfycb_j2093')) {
               setGasUrl(data.taetigkeitsberichtGasUrl);
               setQuickGasUrl(data.taetigkeitsberichtGasUrl);
@@ -1101,6 +1207,69 @@ export default function TaetigkeitsberichtPage() {
                           <li>Wählen Sie den Typ <strong className="text-white">Web-App</strong>. Ausführen als: <strong className="text-white">Sie selbst</strong>. Wer hat Zugriff: <strong className="text-white">Jeder</strong>.</li>
                           <li>Kopieren Sie die erzeugte Web-App-URL und fügen Sie diese oben ein. Fertig!</li>
                         </ol>
+                      </div>
+
+                      {/* Kontaktformular Google Workspace E-Mail-Routing */}
+                      <div className="border-t border-slate-800 pt-6 space-y-4">
+                        <div>
+                          <h4 className="text-white text-base font-bold mb-1">
+                            Kontaktformular (Gießen &amp; Wetzlar) – Google Workspace URL
+                          </h4>
+                          <p className="text-xs text-slate-400 leading-relaxed">
+                            Verbinden Sie das Kontaktformular im Footer mit Ihrem Google Workspace Business Konto, sodass Anfragen automatisch direkt an{' '}
+                            <code className="text-brand-teal">giessen@bvm-ev.de</code> bzw. <code className="text-brand-teal">wetzlar@bvm-ev.de</code> zugestellt werden.
+                          </p>
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row gap-3">
+                          <input
+                            id="contact-gas-url"
+                            name="contactGasUrl"
+                            type="url"
+                            aria-label="Kontaktformular Google Apps Script Web-App URL"
+                            placeholder="https://script.google.com/macros/s/.../exec"
+                            value={contactGasUrl}
+                            onChange={(e) => setContactGasUrl(e.target.value)}
+                            className="flex-1 bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-teal"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => saveContactGasUrlConfig(contactGasUrl)}
+                            disabled={contactGasSaveStatus === 'saving'}
+                            className="bg-brand-teal text-white hover:bg-brand-teal-dark px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 cursor-pointer"
+                          >
+                            {contactGasSaveStatus === 'saving'
+                              ? 'Wird gespeichert...'
+                              : contactGasSaveStatus === 'saved'
+                                ? 'Gespeichert ✓'
+                                : 'Kontakt-URL speichern'}
+                          </button>
+                        </div>
+
+                        <div className="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-4 space-y-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-white">
+                              Google Workspace Apps Script für Kontaktformular (script.google.com)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard?.writeText(CONTACT_APPS_SCRIPT_CODE);
+                                setCopiedContactScript(true);
+                                setTimeout(() => setCopiedContactScript(false), 2500);
+                              }}
+                              className="inline-flex items-center gap-1.5 text-xs bg-brand-teal/20 hover:bg-brand-teal/30 text-brand-teal border border-brand-teal/30 rounded-lg px-3 py-1.5 font-semibold cursor-pointer"
+                            >
+                              <Copy size={13} />
+                              {copiedContactScript ? 'Kopiert!' : 'Code kopieren'}
+                            </button>
+                          </div>
+                          <ol className="list-decimal pl-5 text-xs text-slate-400 space-y-1">
+                            <li>Öffnen Sie <strong className="text-white">script.google.com</strong> in Ihrem Google Workspace Konto und erstellen Sie ein neues Projekt.</li>
+                            <li>Fügen Sie den kopierten Code ein und klicken Sie auf <strong className="text-white">Bereitstellen &gt; Neue Bereitstellung &gt; Web-App</strong> (Zugriff: <strong className="text-white">Jeder</strong>).</li>
+                            <li>Kopieren Sie die Web-App-URL (<code className="text-brand-teal">.../exec</code>) und speichern Sie sie oben.</li>
+                          </ol>
+                        </div>
                       </div>
 
                       {/* Secure Passcode Change Card */}
@@ -2242,62 +2411,8 @@ export default function TaetigkeitsberichtPage() {
                   <span>Admin-Authentifizierung</span>
                 </div>
                 <p className="text-slate-500 text-[11px] leading-relaxed">
-                  Um die Schnittstellen-Einstellungen anzupassen, melden Sie sich bitte mit dem Google-Konto <strong>bvmevgiessen@gmail.com</strong> an.
+                  Geben Sie Ihren <strong>BVM-Zugangscode</strong> ein, um die Schnittstellen-Einstellungen anzupassen{!isIframe && isFirebaseConfigured ? ' oder melden Sie sich mit bvmevgiessen@gmail.com an' : ''}.
                 </p>
-
-                {isIframe && (
-                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-left space-y-2">
-                    <p className="text-[10px] text-amber-800 leading-relaxed font-medium">
-                      ⚠️ <strong>Drittanbieter-Cookies blockiert:</strong> Da diese Anwendung in einer Vorschau (iframe) läuft, blockiert Ihr Browser eventuell die Google-Anmeldung.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => window.open(window.location.href, '_blank')}
-                      className="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-1.5 px-3 rounded-lg text-[10px] transition-colors cursor-pointer text-center flex items-center justify-center gap-1 shadow-sm"
-                    >
-                      <ExternalLink size={11} />
-                      <span>In neuem Tab öffnen & anmelden</span>
-                    </button>
-                  </div>
-                )}
-
-                {/* Google Sign-In Option */}
-                <button
-                  type="button"
-                  onClick={handleGoogleAdminLogin}
-                  disabled={isAuthenticating}
-                  className="w-full bg-white hover:bg-slate-100 text-slate-700 font-semibold py-2.5 px-4 border border-slate-200 rounded-xl transition-all flex items-center justify-center gap-2 text-xs shadow-sm disabled:opacity-50 cursor-pointer"
-                >
-                  {isAuthenticating ? (
-                    <Loader2 size={14} className="animate-spin text-slate-400" />
-                  ) : (
-                    <svg className="w-4 h-4" viewBox="0 0 24 24">
-                      <path
-                        fill="#4285F4"
-                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                      />
-                    </svg>
-                  )}
-                  <span>Mit Google-Konto anmelden (Empfohlen)</span>
-                </button>
-
-                <div className="flex items-center gap-2">
-                  <div className="h-px bg-slate-200 flex-grow" />
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">oder</span>
-                  <div className="h-px bg-slate-200 flex-grow" />
-                </div>
 
                 <form onSubmit={handlePasscodeAdminLogin} className="space-y-3">
                   <div className="space-y-1">
@@ -2308,9 +2423,12 @@ export default function TaetigkeitsberichtPage() {
                         name="adminPasscode"
                         type="password"
                         required
-                        placeholder="Zugangscode eingeben"
+                        placeholder="Zugangscode eingeben (Standard: BVM2026)"
                         value={passcode}
-                        onChange={(e) => setPasscode(e.target.value)}
+                        onChange={(e) => {
+                          setPasscode(e.target.value);
+                          if (adminAuthError) setAdminAuthError(null);
+                        }}
                         className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-brand-teal focus:bg-white transition-all text-slate-700 font-mono tracking-wider"
                       />
                       <Lock className="absolute left-3 top-2.5 text-slate-400" size={13} />
@@ -2324,11 +2442,62 @@ export default function TaetigkeitsberichtPage() {
                   </button>
                 </form>
 
-                <div className="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-xl">
-                  <p className="text-[10px] leading-relaxed text-amber-800 font-medium">
-                    ⚠️ <strong>Wichtiger Hinweis:</strong> Falls die Google-Anmeldung hier blockiert wird (aufgrund von Drittanbieter-Cookie-Beschränkungen im AI Studio iframe), öffnen Sie bitte diese Anwendung in einem <strong>neuen Tab</strong> (über den Link oben rechts oder den Tab-Button). Dort funktioniert die Google-Authentifizierung einwandfrei und absolut sicher!
-                  </p>
-                </div>
+                {isFirebaseConfigured && !isIframe && (
+                  <>
+                    <div className="flex items-center gap-2">
+                      <div className="h-px bg-slate-200 flex-grow" />
+                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">oder</span>
+                      <div className="h-px bg-slate-200 flex-grow" />
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleGoogleAdminLogin}
+                      disabled={isAuthenticating}
+                      className="w-full bg-white hover:bg-slate-100 text-slate-700 font-semibold py-2.5 px-4 border border-slate-200 rounded-xl transition-all flex items-center justify-center gap-2 text-xs shadow-sm disabled:opacity-50 cursor-pointer"
+                    >
+                      {isAuthenticating ? (
+                        <Loader2 size={14} className="animate-spin text-slate-400" />
+                      ) : (
+                        <svg className="w-4 h-4" viewBox="0 0 24 24">
+                          <path
+                            fill="#4285F4"
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                          />
+                          <path
+                            fill="#34A853"
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                          />
+                          <path
+                            fill="#FBBC05"
+                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                          />
+                          <path
+                            fill="#EA4335"
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                          />
+                        </svg>
+                      )}
+                      <span>Mit Google-Konto anmelden</span>
+                    </button>
+                  </>
+                )}
+
+                {isIframe && (
+                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-left space-y-2">
+                    <p className="text-[10px] text-amber-800 leading-relaxed font-medium">
+                      💡 <strong>Hinweis zur Vorschau:</strong> Nutzen Sie hier einfach direkt den <strong>BVM-Zugangscode</strong> oben oder öffnen Sie die Seite bei Bedarf in einem neuen Tab.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => window.open(window.location.href, '_blank')}
+                      className="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-1.5 px-3 rounded-lg text-[10px] transition-colors cursor-pointer text-center flex items-center justify-center gap-1 shadow-sm"
+                    >
+                      <ExternalLink size={11} />
+                      <span>In neuem Tab öffnen</span>
+                    </button>
+                  </div>
+                )}
 
                 <div className="pt-2 border-t border-slate-100 flex justify-end">
                   <button

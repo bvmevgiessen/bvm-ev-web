@@ -206,12 +206,12 @@ export const privacyContent = (
         </div>
 
         <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
-          <h4 className="font-bold text-brand-navy">7b. FormSubmit &amp; Formspree (Kontakt-, Veranstaltungs- und Spendenformulare)</h4>
+          <h4 className="font-bold text-brand-navy">7b. Formspree, Inc. (Veranstaltungs- und Spendenformulare)</h4>
           <p className="text-xs text-slate-600">
-            Für die Weiterleitung von Kontaktanfragen an unsere Standorte (giessen@bvm-ev.de bzw. wetzlar@bvm-ev.de) nutzen wir FormSubmit; für Spenden- und Veranstaltungsformulare nutzen wir Formspree, Inc. (2261 Market Street #4272, San Francisco, CA 94114, USA).<br />
-            Zweck: Weiterleitung von Formulardaten an die zuständige Vereins-E-Mail-Adresse.<br />
+            Anbieter: Formspree, Inc., 2261 Market Street #4272, San Francisco, CA 94114, USA.<br />
+            Zweck: Weiterleitung von Anmelde- und Spendendaten an die Vereins-E-Mail.<br />
             Rechtsgrundlage: Art. 6 Abs. 1 lit. b / lit. f DSGVO.<br />
-            Weitere Informationen: <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer" className="text-brand-teal hover:underline font-semibold">Datenschutzerklärung FormSubmit</a> · <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-brand-teal hover:underline font-semibold">Datenschutzerklärung Formspree</a>
+            Datenübermittlung in die USA: Standardvertragsklauseln (SCC) und EU-US Data Privacy Framework (DPF). <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-brand-teal hover:underline font-semibold">Datenschutzerklärung Formspree</a>
           </p>
         </div>
 
@@ -226,10 +226,10 @@ export const privacyContent = (
         </div>
 
         <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
-          <h4 className="font-bold text-brand-navy">7d. Google Apps Script / Google Sheets / Google Drive</h4>
+          <h4 className="font-bold text-brand-navy">7d. Google Workspace / Google Apps Script / Google Drive</h4>
           <p className="text-xs text-slate-600">
-            Formulareinreichungen werden ggf. per Google Apps Script an Google Sheets / Drive zur sicheren Archivierung weitergeleitet.<br />
-            Anbieter: Google Ireland Ltd. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Google Workspace Data Processing Addendum (DPA).
+            Kontaktanfragen (über giessen@bvm-ev.de bzw. wetzlar@bvm-ev.de) sowie Tätigkeitsberichte werden über unsere eigene Google Workspace Business Umgebung (Google Apps Script / Gmail / Google Sheets / Drive) verarbeitet und archiviert.<br />
+            Anbieter: Google Ireland Ltd. Rechtsgrundlage: Art. 6 Abs. 1 lit. b / lit. f DSGVO. Google Workspace Data Processing Addendum (DPA).
           </p>
         </div>
 
