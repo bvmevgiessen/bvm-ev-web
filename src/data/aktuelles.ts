@@ -55,6 +55,7 @@ export interface EventItem {
   locationTr?: string;
   category: string;
   categoryTr?: string;
+  organizer?: string;
   image: string;
   description: string;
   descriptionTr?: string;
@@ -387,6 +388,23 @@ const BUILTIN_UPCOMING_EVENTS: EventItem[] = [
     descriptionTr:
       'Noel büyüsü ve dayanışma dolu bir akşam: BVM e.V. Gençlik Platformu, gençleri yerel bir çocuk yuvasındaki çocuklar için hediye paketlemeye, pizza ve Noel filmi eşliğinde keyifli bir akşama davet ediyor.',
     link: '/events/weihnachtsaktion-film-pizza-2026',
+  },
+  {
+    id: 'iss-mit-wetzlar-2026',
+    title: 'Iss mit! – Mahlzeit und Gemeinschaft in der Wetzlarer Tafel',
+    titleTr: "Birlikte Ye! (Iss mit!) – Wetzlarer Tafel'da Yemek ve Dayanışma",
+    date: '2026-12-31T12:00:00',
+    location: 'Wetzlarer Tafel „Mahlzeit“, Bahnhofstr. 7, 35576 Wetzlar',
+    locationTr: 'Wetzlarer Tafel „Mahlzeit“, Bahnhofstr. 7, 35576 Wetzlar',
+    category: 'SOZIALES',
+    categoryTr: 'TOPLUMSAL',
+    organizer: 'FeG Wetzlar, Tafel Wetzlar & BVM e.V.',
+    image: 'https://images.unsplash.com/photo-1675647699232-76b8f533b006?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description:
+      'Gemeinsam mit FeG Wetzlar und der Tafel Wetzlar: Warme Mahlzeit zu einem geringen Beitrag, Begegnung, gute Gespräche & Spielecke für Kinder in der Wetzlarer Tafel „Mahlzeit“ (Bahnhofstr. 7) – am 31.12.2026 (12:00–15:00 Uhr) sowie jeden letzten Samstag im Monat. Ohne Anmeldung!',
+    descriptionTr:
+      'FeG Wetzlar ve Tafel Wetzlar işbirliğiyle: Sembolik düşük bir katkı payıyla sıcak yemek, sohbet, çocuklar için oyun köşesi ve dayanışma (31.12.2026 ve her ayın son Cumartesi günü). Kayıt gerekmez!',
+    link: '/events/iss-mit-wetzlar-2026',
   },
 ];
 
