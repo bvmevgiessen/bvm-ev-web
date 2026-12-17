@@ -270,6 +270,70 @@ export default function EventDetailPage() {
                   </div>
                 )}
 
+                {((event as any).partnerLogos?.length > 0 || (event as any).externalInfoUrl) && (
+                  <div className="bg-slate-50 p-6 md:p-8 rounded-[2rem] border border-slate-100 space-y-6">
+                    <div className="flex items-center justify-between gap-4 flex-wrap">
+                      <div>
+                        <h2 className="text-2xl font-bold text-brand-navy">
+                          {currentLang === 'tr' ? 'Ortak Kuruluşlar' : 'Gemeinsam organisiert von'}
+                        </h2>
+                        {(event as any).organizer && (
+                          <p className="text-sm text-slate-500 mt-1">{(event as any).organizer}</p>
+                        )}
+                      </div>
+                      {(event as any).externalInfoUrl && (
+                        <a
+                          href={(event as any).externalInfoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-brand-teal hover:border-brand-teal hover:bg-brand-teal/5 transition-all shadow-xs"
+                        >
+                          {currentLang === 'tr' ? 'Resmi Proje Sayfası (FeG Wetzlar)' : 'Projektseite bei FeG Wetzlar'}
+                          <ExternalLink size={14} />
+                        </a>
+                      )}
+                    </div>
+
+                    {(event as any).partnerLogos?.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {(event as any).partnerLogos.map((partner: { name: string; logo: string; url?: string }, idx: number) => {
+                          const cardContent = (
+                            <div className="h-full flex flex-col items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-brand-teal/30 transition-all text-center">
+                              <div className="h-16 w-full flex items-center justify-center">
+                                <img
+                                  src={partner.logo}
+                                  alt={partner.name}
+                                  className="max-h-14 max-w-full object-contain"
+                                  referrerPolicy="no-referrer"
+                                />
+                              </div>
+                              <span className="text-xs font-semibold text-slate-600 leading-snug">
+                                {partner.name}
+                              </span>
+                            </div>
+                          );
+
+                          return partner.url ? (
+                            <a
+                              key={idx}
+                              href={partner.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block h-full"
+                            >
+                              {cardContent}
+                            </a>
+                          ) : (
+                            <div key={idx} className="h-full">
+                              {cardContent}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 <div className="grid md:grid-cols-3 gap-6 md:gap-8">
                   <div className="flex flex-col items-center text-center p-6 bg-slate-50 rounded-3xl border border-slate-100">
                     <Calendar className="text-brand-teal mb-3" size={32} />
@@ -588,4 +652,3 @@ export default function EventDetailPage() {
     </div>
   );
 }
-

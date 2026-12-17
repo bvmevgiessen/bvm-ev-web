@@ -941,5 +941,66 @@
       "Tarih ve Yer: 19 Aralık 2026 Cumartesi, Saat 17:00 – Kültür Merkezi BVM e.V., Siemensstraße 18, 35394 Gießen"
     ],
     "fuerWenTr": "Birlikte samimi bir akşam geçirmek ve yerel bir çocuk yuvasındaki çocukları sevindirmek isteyen tüm gençler davetlidir."
+  },
+  {
+    "id": "iss-mit-wetzlar-2026",
+    "title": "Iss mit! – Mahlzeit und Gemeinschaft in der Wetzlarer Tafel",
+    "category": "SOZIALES",
+    "stream": "Community Days",
+    "date": "2026-12-31T12:00:00",
+    "location": "Wetzlarer Tafel „Mahlzeit“, Bahnhofstr. 7, 35576 Wetzlar",
+    "image": "https://images.unsplash.com/photo-1675647699232-76b8f533b006?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "posterImage": "/assets/aistudio/flyer-isst_mit_78c956df.jpeg",
+    "organizer": "FeG Wetzlar, Tafel Wetzlar & BVM e.V.",
+    "externalInfoUrl": "https://www.feg-wetzlar.de/angebote/iss-mit/",
+    "partnerLogos": [
+      {
+        "name": "Freie Evangelische Gemeinde Wetzlar",
+        "logo": "/assets/aistudio/feg-wetzlar-logo_c7c096c1.png",
+        "url": "https://www.feg-wetzlar.de/angebote/iss-mit/"
+      },
+      {
+        "name": "Wetzlarer Tafel e.V.",
+        "logo": "/assets/aistudio/tafel-wetzlar-logo_34705eca.png",
+        "url": "https://tafel-wetzlar.de/"
+      },
+      {
+        "name": "Bildung und Verständigung Mittelhessen e.V.",
+        "logo": "/assets/aistudio/bvm-logo_05cfe118.jpeg"
+      }
+    ],
+    "badge": "Ohne Anmeldung",
+    "requiresRegistration": false,
+    "registrationBadge": "Ohne Anmeldung",
+    "noRegistrationTitle": "Keine Anmeldung erforderlich",
+    "noRegistrationText": "Kommen Sie gerne spontan vorbei – auch während eines Einkaufsbummels in Wetzlar! Eine vorherige Anmeldung ist nicht nötig. Die Mahlzeiten werden im Tafelladen der Wetzlarer Tafel („Mahlzeit“, Bahnhofstr. 7, Wetzlar) zu einem geringen Beitrag serviert.",
+    "noRegistrationFooter": "Offen für alle · Auch spontan vorbeischauen",
+    "description": "Gemeinsam mehr als nur eine Mahlzeit teilen: Unter dem Motto »Iss mit! – Mahlzeit und Gemeinschaft in der Wetzlarer Tafel« engagieren sich die Freie Evangelische Gemeinde (FeG Wetzlar), die Tafel Wetzlar und Bildung und Verständigung Mittelhessen e.V. (BVM e.V.) gemeinsam für Begegnung und Zusammenhalt in Wetzlar.\n\nSeit 2011 ist »Iss mit!« ein fester diakonischer Treffpunkt in Wetzlar: In den Räumen der Wetzlarer Tafel „Mahlzeit“ (Bahnhofstr. 7) wird eine warme Mahlzeit zu einem geringen Beitrag serviert. Neben dem gemeinsamen Essen stehen vor allem Begegnung, gute Gespräche und gelebte Gemeinschaft im Mittelpunkt – inklusive einer Spielecke für Kinder.\n\nTermine: Neben dem Jahresausklang am 31. Dezember 2026 (12:00 – 15:00 Uhr, »Iss mit! Silvesterparty«) findet das »Iss mit! Café« regelmäßig an jedem letzten Samstag im Monat statt (nächster regulärer Termin: Samstag, 30. Januar 2027, 14:00 – 16:00 Uhr). Ansprechpartner bei der FeG Wetzlar: Knuth Stamer (knuth.stamer@feg-wetzlar.de).",
+    "wasErwartetSie": [
+      "Warme Mahlzeit (u. a. Suppe) zu einem geringen Beitrag in gemütlicher Runde",
+      "Offene Begegnung, gute Gespräche & herzliche Gemeinschaft für Menschen aus Wetzlar und Umgebung",
+      "Eigene Spielecke für Kinder – ideal auch für einen spontanen Stopp beim Einkaufsbummel",
+      "Gemeinsam organisiert von FeG Wetzlar, Tafel Wetzlar & BVM e.V. (Ansprechpartner: Knuth Stamer, knuth.stamer@feg-wetzlar.de)",
+      "Termine: 31.12.2026 (12:00 – 15:00 Uhr) sowie jeden letzten Samstag im Monat (z. B. 30.01.2027, 14:00 – 16:00 Uhr)"
+    ],
+    "fuerWen": "Jeder ist herzlich eingeladen – Menschen aus Wetzlar und Umgebung, Familien mit Kindern, Nachbarinnen und Nachbarn sowie alle, die beim Einkaufsbummel spontan mitessen möchten (keine Anmeldung erforderlich).",
+    "titleTr": "Birlikte Ye! (Iss mit!) – Wetzlarer Tafel'da Sıcak Yemek ve Dayanışma",
+    "categoryTr": "TOPLUMSAL",
+    "streamTr": "Topluluk Günleri & Buluşmalar",
+    "locationTr": "Wetzlarer Tafel „Mahlzeit“, Bahnhofstr. 7, 35576 Wetzlar",
+    "badgeTr": "Kayıt Gerekmez",
+    "registrationBadgeTr": "Kayıt Gerekmez",
+    "noRegistrationTitleTr": "Kayıt Gerekmemektedir",
+    "noRegistrationTextTr": "Dilediğiniz zaman doğrudan katılabilirsiniz – Wetzlar şehir merkezinde alışveriş sırasında bile uğrayabilirsiniz! Ön kayıt gerekmemektedir.",
+    "noRegistrationFooterTr": "Herkese açık · Spontane katılım mümkün",
+    "descriptionTr": "Birlikte sadece bir öğün değil, dostluk ve dayanışma paylaşıyoruz: »Iss mit! – Wetzlarer Tafel'da Yemek ve Birliktelik« projesi kapsamında Freie Evangelische Gemeinde (FeG Wetzlar), Tafel Wetzlar ve Bildung und Verständigung Mittelhessen e.V. (BVM e.V.) güçlerini birleştiriyor.\n\n2011 yılından bu yana Wetzlar'da sürdürülen bu gönüllü sosyal buluşmada, Wetzlarer Tafel „Mahlzeit“ mekanında (Bahnhofstr. 7) sembolik ve düşük bir katkı payıyla sıcak yemek ikram ediliyor. Yemeğin yanı sıra tanışma, sohbet ve sıcak bir topluluk ortamı sunuluyor; ayrıca çocuklar için oyun köşesi de bulunuyor.\n\nTarihler: 31 Aralık 2026 (12:00 – 15:00 arası yıl sonu buluşması) ve ardından her ayın son Cumartesi günü düzenli olarak (bir sonraki tarih: 30 Ocak 2027 Cumartesi, 14:00 – 16:00 arası).",
+    "wasErwartetSieTr": [
+      "Sembolik düşük bir katkı payıyla sıcak yemek ve çorba ikramı",
+      "Wetzlar ve çevresinden komşularla tanışma, sohbet ve dayanışma",
+      "Çocuklar için oyun köşesi – aileler ve çocuklar için sıcak bir ortam",
+      "FeG Wetzlar, Tafel Wetzlar ve BVM e.V. ortak organizasyonu",
+      "Tarihler: 31.12.2026 (12:00 – 15:00) ve her ayın son Cumartesi günü (ör. 30.01.2027, 14:00 – 16:00)"
+    ],
+    "fuerWenTr": "Wetzlar ve çevresindeki tüm vatandaşlar, aileler, çocuklar ve alışveriş sırasında uğrayıp birlikte yemek yemek isteyen herkes davetlidir (kayıt gerekmez)."
   }
 ]
