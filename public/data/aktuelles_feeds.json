@@ -1,11 +1,65 @@
 {
-  "generatedAt": "2026-12-17T13:20:00.000000+00:00",
+  "generatedAt": "2026-12-19T22:20:00.000000+00:00",
   "lastUpdated": {
-    "news": "2026-12-16T13:45:00.000000+00:00",
+    "news": "2026-12-19T22:20:00.000000+00:00",
     "events": "2026-12-17T13:20:00.000000+00:00",
     "blogs": "2026-09-27T10:35:45.641643+00:00"
   },
   "news": [
+    {
+      "id": "news-weihnachtsaktion-film-pizza-2026",
+      "sourceEventId": "weihnachtsaktion-film-pizza-2026",
+      "category": "Jugend & Solidarität",
+      "date": "2026-12-19T17:00:00",
+      "title": "Weihnachtsaktion »Film an. Pizza auf. Herz auf.«: Gemeinsam Geschenke packen für Kinder einer Wohngruppe",
+      "image": "https://images.unsplash.com/photo-1593504049359-74330189a345?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "gallery": [
+        {
+          "url": "/assets/aistudio/2_3379a4ef.jpeg",
+          "title": "Festlich gedeckter Geschenke- und Snacktisch bei Kerzenschein",
+          "caption": "Mit viel Liebe vorbereitet: wiederverwendbare Rentier-Handwärmer, Duftkerzen, frisches Obst, Schoko-Bons, Bücher, Haarschmuck und wärmende Handschuhe warten auf das Verpacken."
+        },
+        {
+          "url": "/assets/aistudio/3_5fb20b4e.jpeg",
+          "title": "Liebevoll gefüllte Weihnachtstüten mit Plüschtieren & Buntstiften",
+          "caption": "Schneeflocken- und Schneemann-Geschenktüten werden sorgfältig mit weichen Plüschtieren, Kuschelsocken und Malstiften bestückt."
+        },
+        {
+          "url": "/assets/aistudio/4_00f87f36.jpeg",
+          "title": "Bunte Auswahl für jedes Kind zusammengestellt",
+          "caption": "Jede Tüte wird individuell zusammengestellt – von flauschigen Begleitern und kleinen Geschenkboxen bis zu süßen Leckereien neben der festlichen Tafel."
+        },
+        {
+          "url": "/assets/aistudio/6_cf671d61.jpeg",
+          "title": "Gemeinsames Verpacken in herzlicher Atmosphäre",
+          "caption": "Hand in Hand packte unsere Jugendplattform die bereits besorgten Geschenke bei Kerzenschein, Keksen, Obst und guten Gesprächen ein."
+        },
+        {
+          "url": "/assets/aistudio/5_27817a0a.jpeg",
+          "title": "Fertige Geschenktüten mit gehäkelten Glücksbringern",
+          "caption": "Ein besonderes Highlight: kleine gehäkelte Bärchen mit mutmachenden Kärtchen, Buntstifte und Notizbücher in weihnachtlich gestalteten Tüten."
+        },
+        {
+          "url": "/assets/aistudio/1_fbf0f49a.mp4",
+          "type": "video",
+          "poster": "/assets/aistudio/2_3379a4ef.jpeg",
+          "title": "Video-Einblick: Geschenke packen bei der Weihnachtsaktion",
+          "caption": "Stimmungsvoller Rundgang über den kerzenbeleuchteten Tisch voller Geschenke, Snacks und liebevoll gepackter Weihnachtstüten für die Kinder der lokalen Wohngruppe."
+        }
+      ],
+      "location": "Kulturzentrum BVM e.V., Siemensstraße 18, 35394 Gießen",
+      "shortText": "Unter dem Motto »Film an. Pizza auf. Herz auf.« verbrachte unsere Jugendplattform am Samstag, den 19. Dezember 2026 einen warmherzigen Weihnachtsabend im Kulturzentrum BVM e.V. in Gießen. Bei Pizza, Weihnachtsfilm, frischem Obst und Kerzenschein wurden zahlreiche Weihnachtsgeschenke liebevoll für die Kinder einer lokalen Wohngruppe verpackt.",
+      "customSectionTitle": "Wärme schenken, gemeinsam anpacken & Weihnachtszauber teilen",
+      "customSectionContent": "Schon beim Eintreten sorgten Kerzenschein, eine festlich in Rot und Gold geschmückte Tafel sowie frisches Obst, Kekse und Süßigkeiten für eine rundum gemütliche Atmosphäre.\n\nGemeinsam packten die Jugendlichen die bereits besorgten Geschenke in weihnachtliche Tüten – darunter kuschelige Plüschtiere, gehäkelte Glücksbringer mit aufmunternden Botschaften, wiederverwendbare Handwärmer, warme Handschuhe und Socken, Duftkerzen, Buntstifte, Bücher und kleine Aufmerksamkeiten. Ein Abend voller Gemeinschaft, bei dem es nicht nur ums Zuschauen und Genießen ging, sondern vor allem darum, den Kindern einer lokalen Wohngruppe ein Stück Weihnachtsfreude zu bereiten.",
+      "highlights": [
+        "Rückblick auf den Weihnachtsabend der BVM e.V. Jugendplattform am 19. Dezember 2026 ab 17:00 Uhr in Gießen.",
+        "Liebevolles Verpacken zahlreicher Weihnachtstüten für die Kinder einer lokalen Wohngruppe.",
+        "Vielfältige Geschenke: Plüschtiere, gehäkelte Glücksbringer mit Kärtchen, Handwärmer, Handschuhe, Socken, Bücher, Buntstifte und Duftkerzen.",
+        "Gemütliches Beisammensein mit Pizza, Weihnachtsfilm, frischem Obst, Gebäck und Kerzenschein im Kulturzentrum."
+      ],
+      "speech": "»Film an. Pizza auf. Herz auf. – Wenn junge Menschen gemeinsam Zeit schenken und jedes Päckchen mit Liebe füllen, wird Weihnachtszauber spürbar.«",
+      "persons": []
+    },
     {
       "id": "news-90er-frauenparty-wetzlar-2026",
       "category": "Frauen & Gemeinschaft",
