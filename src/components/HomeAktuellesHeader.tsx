@@ -97,9 +97,14 @@ export default function HomeAktuellesHeader() {
     const nowMs = Date.now();
     const startOfTodayMs = new Date().setHours(0, 0, 0, 0);
 
+    const coveredEventIds = new Set(
+      rawNews.map((n) => n.sourceEventId).filter((id): id is string => Boolean(id))
+    );
+
     const validEvents = rawEvents
       .filter((e) => {
         if (!e.date) return false;
+        if (coveredEventIds.has(e.id)) return false;
         const t = parseDateSafe(e.date).getTime();
         return !isNaN(t) && t >= startOfTodayMs;
       })
