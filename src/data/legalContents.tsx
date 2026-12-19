@@ -79,7 +79,11 @@ export const impressumContent = (
 
     <section>
       <h3 className="text-lg font-extrabold text-brand-navy mb-2">Kontakt</h3>
-      <p>E-Mail: <a href="mailto:bvmevgiessen@gmail.com" className="text-brand-teal font-semibold hover:underline">bvmevgiessen@gmail.com</a></p>
+      <p>
+        E-Mail Gießen: <a href="mailto:giessen@bvm-ev.de" className="text-brand-teal font-semibold hover:underline">giessen@bvm-ev.de</a>
+        <br />
+        E-Mail Wetzlar: <a href="mailto:wetzlar@bvm-ev.de" className="text-brand-teal font-semibold hover:underline">wetzlar@bvm-ev.de</a>
+      </p>
     </section>
 
     <section>
@@ -132,7 +136,10 @@ export const privacyContent = (
       <div className="mt-3 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs text-slate-700 space-y-1">
         <p className="font-bold text-brand-navy">Bildung und Verständigung Mittelhessen e.V. (BVM e.V.)</p>
         <p>Siemensstraße 18, 35394 Gießen, Deutschland</p>
-        <p>E-Mail: <a href="mailto:bvmevgiessen@gmail.com" className="text-brand-teal hover:underline font-semibold">bvmevgiessen@gmail.com</a></p>
+        <p>
+          E-Mail: <a href="mailto:giessen@bvm-ev.de" className="text-brand-teal hover:underline font-semibold">giessen@bvm-ev.de</a> ·{' '}
+          <a href="mailto:wetzlar@bvm-ev.de" className="text-brand-teal hover:underline font-semibold">wetzlar@bvm-ev.de</a>
+        </p>
         <p>Vertreten durch den Vorstand</p>
       </div>
     </section>
@@ -184,7 +191,7 @@ export const privacyContent = (
     <section>
       <h3 className="text-lg font-extrabold text-brand-navy mb-2">6. Kontaktaufnahme (E-Mail & Kontaktformular)</h3>
       <p>
-        Bei Kontaktaufnahme per E-Mail oder über unser Kontaktformular werden Ihre Angaben (Name, E-Mail-Adresse, Anfragetyp, Betreff, Nachricht) zur Bearbeitung der Anfrage verarbeitet.
+        Bei Kontaktaufnahme per E-Mail oder über unser Kontaktformular werden Ihre Angaben (Name, E-Mail-Adresse, Standort/Büro, Anfragetyp, Betreff, Nachricht) zur Bearbeitung der Anfrage verarbeitet und an das jeweils zuständige Büro bzw. den jeweiligen Fachbereich (Gießen, Wetzlar, Integration, Jugend oder Dialog) weitergeleitet.
       </p>
       <p className="mt-2">
         <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche/vertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an effizienter Bearbeitung). Speicherung bis zur abschließenden Bearbeitung bzw. für die Dauer gesetzlicher Aufbewahrungspflichten.
@@ -206,10 +213,10 @@ export const privacyContent = (
         </div>
 
         <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
-          <h4 className="font-bold text-brand-navy">7b. Formspree, Inc. (Kontakt- und Spendenformulare)</h4>
+          <h4 className="font-bold text-brand-navy">7b. Formspree, Inc. (Veranstaltungs- und Spendenformulare)</h4>
           <p className="text-xs text-slate-600">
             Anbieter: Formspree, Inc., 2261 Market Street #4272, San Francisco, CA 94114, USA.<br />
-            Zweck: Weiterleitung von Formulardaten an die Vereins-E-Mail.<br />
+            Zweck: Weiterleitung von Anmelde- und Spendendaten an die Vereins-E-Mail.<br />
             Rechtsgrundlage: Art. 6 Abs. 1 lit. b / lit. f DSGVO.<br />
             Datenübermittlung in die USA: Standardvertragsklauseln (SCC) und EU-US Data Privacy Framework (DPF). <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-brand-teal hover:underline font-semibold">Datenschutzerklärung Formspree</a>
           </p>
@@ -226,10 +233,10 @@ export const privacyContent = (
         </div>
 
         <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
-          <h4 className="font-bold text-brand-navy">7d. Google Apps Script / Google Sheets / Google Drive</h4>
+          <h4 className="font-bold text-brand-navy">7d. Google Workspace / Google Apps Script / Google Drive</h4>
           <p className="text-xs text-slate-600">
-            Formulareinreichungen werden ggf. per Google Apps Script an Google Sheets / Drive zur sicheren Archivierung weitergeleitet.<br />
-            Anbieter: Google Ireland Ltd. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Google Workspace Data Processing Addendum (DPA).
+            Kontaktanfragen (über giessen@bvm-ev.de, wetzlar@bvm-ev.de, integration@bvm-ev.de, jugend@bvm-ev.de, dialog.giessen@bvm-ev.de bzw. dialog.wetzlar@bvm-ev.de) sowie Tätigkeitsberichte werden über unsere eigene Google Workspace Business Umgebung (Google Apps Script / Gmail / Google Sheets / Drive) verarbeitet und archiviert.<br />
+            Anbieter: Google Ireland Ltd. Rechtsgrundlage: Art. 6 Abs. 1 lit. b / lit. f DSGVO. Google Workspace Data Processing Addendum (DPA).
           </p>
         </div>
 

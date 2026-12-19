@@ -697,34 +697,6 @@
     "badgeTr": "Kayıt Gerekmez"
   },
   {
-    "id": "pilzwanderung-marburg-2026",
-    "title": "Pilzwanderung in Marburg",
-    "category": "SOZIALES",
-    "stream": "Community Days",
-    "date": "2026-10-04T11:00:00",
-    "location": "Marburg Botanischer Garten – Lahnberge Parkplatz (Uni Marburg)",
-    "image": "https://plus.unsplash.com/premium_photo-1675727579781-48c0cfefc835?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    "description": "Eine geführte Pilzwanderung im Waldgebiet rund um den Botanischen Garten in Marburg. Während der Tour erhalten die Teilnehmenden spannende Erklärungen zu verschiedenen Pilzarten – ob essbar oder giftig – und haben die Möglichkeit, selbst Pilze zu sammeln. Das Programm findet auf Englisch statt, bei Bedarf wird ins Deutsche übersetzt. Bitte achten Sie auf das Wetter und bringen Sie geeignete Kleidung mit, insbesondere bei Regen. Eine Anmeldung ist erforderlich.",
-    "wasErwartetSie": [
-      "Geführte Wanderung durch den Wald",
-      "Erklärungen zu Pilzarten (essbar und giftig)",
-      "Gemeinsames Sammeln von Pilzen",
-      "Programm auf Englisch mit deutscher Übersetzung"
-    ],
-    "fuerWen": "Alle Interessierten, die die Natur erkunden und mehr über Pilze lernen möchten.",
-    "titleTr": "Marburg Doğa & Mantar Keşif Yürüyüşü",
-    "categoryTr": "TOPLUMSAL",
-    "streamTr": "Topluluk Günleri",
-    "descriptionTr": "Marburg Botanik Bahçesi çevresindeki ormanlık alanda rehberli mantar yürüyüşü. Tur boyunca yenilebilir ve zehirli mantar türleri hakkında uzman anlatımları dinleyecek, birlikte mantar toplama deneyimi yaşayacaksınız. Etkinlik İngilizce yürütülecek, ihtiyaç halinde Almanca tercüme yapılacaktır. Kayıt zorunludur.",
-    "wasErwartetSieTr": [
-      "Ormanda rehber eşliğinde doğa yürüyüşü",
-      "Yenilebilir ve zehirli mantar türlerini tanıma eğitimi",
-      "Birlikte mantar arama ve toplama deneyimi",
-      "İngilizce program ve Almanca çeviri desteği"
-    ],
-    "fuerWenTr": "Doğayı keşfetmek ve mantarlar hakkında bilgi edinmek isteyen tüm doğaseverler."
-  },
-  {
     "id": "abrahamisches-cafe-namen-gottes-2026",
     "title": "Abrahamisches Café – Namen Gottes",
     "category": "DIALOG",
@@ -752,6 +724,34 @@
       "Çay ve kahve eşliğinde sıcak, samimi ve saygılı bir buluşma"
     ],
     "fuerWenTr": "Dini konulara ve dinlerarası diyaloğa ilgi duyan herkes davetlidir. Düşüncelerinizi, bakış açınızı ve samimiyetinizi getirin!"
+  },
+  {
+    "id": "pilzwanderung-marburg-2026",
+    "title": "Pilzwanderung in Marburg",
+    "category": "SOZIALES",
+    "stream": "Community Days",
+    "date": "2026-10-04T11:00:00",
+    "location": "Marburg Botanischer Garten – Lahnberge Parkplatz (Uni Marburg)",
+    "image": "https://plus.unsplash.com/premium_photo-1675727579781-48c0cfefc835?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "description": "Eine geführte Pilzwanderung im Waldgebiet rund um den Botanischen Garten in Marburg. Während der Tour erhalten die Teilnehmenden spannende Erklärungen zu verschiedenen Pilzarten – ob essbar oder giftig – und haben die Möglichkeit, selbst Pilze zu sammeln. Das Programm findet auf Englisch statt, bei Bedarf wird ins Deutsche übersetzt. Bitte achten Sie auf das Wetter und bringen Sie geeignete Kleidung mit, insbesondere bei Regen. Eine Anmeldung ist erforderlich.",
+    "wasErwartetSie": [
+      "Geführte Wanderung durch den Wald",
+      "Erklärungen zu Pilzarten (essbar und giftig)",
+      "Gemeinsames Sammeln von Pilzen",
+      "Programm auf Englisch mit deutscher Übersetzung"
+    ],
+    "fuerWen": "Alle Interessierten, die die Natur erkunden und mehr über Pilze lernen möchten.",
+    "titleTr": "Marburg Doğa & Mantar Keşif Yürüyüşü",
+    "categoryTr": "TOPLUMSAL",
+    "streamTr": "Topluluk Günleri",
+    "descriptionTr": "Marburg Botanik Bahçesi çevresindeki ormanlık alanda rehberli mantar yürüyüşü. Tur boyunca yenilebilir ve zehirli mantar türleri hakkında uzman anlatımları dinleyecek, birlikte mantar toplama deneyimi yaşayacaksınız. Etkinlik İngilizce yürütülecek, ihtiyaç halinde Almanca tercüme yapılacaktır. Kayıt zorunludur.",
+    "wasErwartetSieTr": [
+      "Ormanda rehber eşliğinde doğa yürüyüşü",
+      "Yenilebilir ve zehirli mantar türlerini tanıma eğitimi",
+      "Birlikte mantar arama ve toplama deneyimi",
+      "İngilizce program ve Almanca çeviri desteği"
+    ],
+    "fuerWenTr": "Doğayı keşfetmek ve mantarlar hakkında bilgi edinmek isteyen tüm doğaseverler."
   },
   {
     "id": "kerzen-bemalungs-workshop-2026",
@@ -826,5 +826,181 @@
       "Kadın dostlarımız ve komşularımız için sıcak bir ortam"
     ],
     "fuerWenTr": "Yalnızca kadınlar içindir – tüm kadın dostlarımız ve komşularımız davetlidir (kayıt gereklidir)."
+  },
+  {
+    "id": "suppenverteilung-heiligabend-2026",
+    "title": "Suppenverteilung – Für Bedürftige & Obdachlose",
+    "category": "SOZIALES",
+    "stream": "Community Days",
+    "date": "2026-12-24T13:00:00",
+    "location": "Lindenplatz, Gießen (Parkplatz vor dem Turhan Markt)",
+    "image": "/assets/aistudio/Suppenverteilung_e38b8697.jpeg",
+    "posterImage": "/assets/aistudio/Suppenverteilung_e38b8697.jpeg",
+    "badge": "Ohne Anmeldung",
+    "requiresRegistration": false,
+    "registrationBadge": "Ohne Anmeldung",
+    "noRegistrationTitle": "Keine Anmeldung erforderlich",
+    "noRegistrationText": "Für diese Veranstaltung ist keine Anmeldung erforderlich. Jede*r ist herzlich willkommen – kommen Sie am 24. Dezember (Heiligabend) zwischen 13:00 und 16:00 Uhr einfach direkt am Lindenplatz (Parkplatz vor dem Turhan Markt) vorbei.",
+    "noRegistrationFooter": "Kostenlos & offen für alle",
+    "description": "Herzliche Einladung an Heiligabend (24. Dezember, 13:00 – 16:00 Uhr): Eine warme Mahlzeit für Menschen in Not.\n\nGemeinsam für Gießen – als Zeichen der Mitmenschlichkeit verteilen wir am Lindenplatz (Parkplatz vor dem Turhan Markt) kostenlose warme Suppe und frisches Brot und laden zu einem warmen Beisammensein ein. Jede*r ist herzlich willkommen!\n\nWeitersagen erwünscht – gerne teilen auf WhatsApp & Instagram.",
+    "wasErwartetSie": [
+      "Kostenlose warme Suppe & frisches Brot",
+      "Warmes Beisammensein in herzlicher Atmosphäre",
+      "Offen für Bedürftige, Obdachlose und alle Menschen in Not",
+      "Wann & Wo: 24. Dezember (Heiligabend), 13:00 – 16:00 Uhr am Lindenplatz, Gießen (Parkplatz vor dem Turhan Markt)"
+    ],
+    "fuerWen": "Für Bedürftige, Obdachlose und alle Menschen in Not – jede*r ist herzlich willkommen! Keine Anmeldung nötig, Weitersagen ausdrücklich erwünscht.",
+    "titleTr": "Sıcak Çorba Dağıtımı – İhtiyaç Sahipleri ve Evsizler İçin",
+    "categoryTr": "TOPLUMSAL",
+    "streamTr": "Topluluk Günleri & Buluşmalar",
+    "locationTr": "Lindenplatz, Gießen (Turhan Markt önündeki otopark)",
+    "badgeTr": "Kayıt Gerekmez",
+    "registrationBadgeTr": "Kayıt Gerekmez",
+    "noRegistrationTitleTr": "Kayıt Gerekmemektedir",
+    "noRegistrationTextTr": "Bu etkinlik için ön kayıt gerekmemektedir. Herkes davetlidir – 24 Aralık günü saat 13:00 ile 16:00 arasında doğrudan Lindenplatz (Turhan Markt önündeki otopark) alanına gelebilirsiniz.",
+    "noRegistrationFooterTr": "Ücretsiz ve herkese açık",
+    "descriptionTr": "Heiligabend (24 Aralık, 13:00 – 16:00) için içten davet: İhtiyaç sahibi insanlar için sıcak bir öğün.\n\nGießen için el ele – insanlık ve dayanışma nişanesi olarak Lindenplatz'da (Turhan Markt önündeki otopark) ücretsiz sıcak çorba ve ekmek ikramında bulunuyor, sıcak bir buluşmaya davet ediyoruz. Herkes gönülden davetlidir!",
+    "wasErwartetSieTr": [
+      "Ücretsiz sıcak çorba ve taze ekmek ikramı",
+      "Samimi ve sıcak bir dayanışma ortamı",
+      "İhtiyaç sahipleri, evsizler ve destek arayan herkese açık",
+      "Tarih ve Yer: 24 Aralık, 13:00 – 16:00, Lindenplatz Gießen (Turhan Markt önündeki otopark)"
+    ],
+    "fuerWenTr": "İhtiyaç sahipleri, evsizler ve sıcak bir öğüne ihtiyacı olan herkes davetlidir. Kayıt gerekmez, çevrenizle paylaşabilirsiniz."
+  },
+  {
+    "id": "lebendiger-adventskalender-2026",
+    "title": "Lebendiger Adventskalender – Christlich-Muslimische Begegnung",
+    "category": "DIALOG",
+    "stream": "Interreligiöser Austausch",
+    "date": "2026-12-18T18:00:00",
+    "location": "Ev. Gemeindehaus Großen-Linden, Junkergasse 7",
+    "image": "/assets/aistudio/Adventskalendar-Event_9bb2c69d.jpeg",
+    "posterImage": "/assets/aistudio/Adventskalendar-Event_9bb2c69d.jpeg",
+    "badge": "Ohne Anmeldung",
+    "requiresRegistration": false,
+    "registrationBadge": "Ohne Anmeldung",
+    "noRegistrationTitle": "Keine Anmeldung erforderlich",
+    "noRegistrationText": "Für den Lebendigen Adventskalender ist keine Anmeldung erforderlich. Alle Nachbarinnen und Nachbarn sowie Interessierte sind herzlich eingeladen – bringen Sie gerne Ihre eigene Tasse mit!",
+    "noRegistrationFooter": "Offen für alle · Eigene Tasse mitbringen",
+    "description": "Begegnung und Kennenlernen zwischen Christ:innen und Muslim:innen: Gemeinsam adventliche Zeit erleben & ins Gespräch kommen.\n\nGemeinsam durchgeführt von der Evangelischen Kirchengemeinde Großen-Linden & Bildung und Verständigung Mittelhessen e.V. Herzliche Einladung an alle Nachbarinnen und Nachbarn zum gemeinsamen Beisammensein, Kennenlernen und adventlichen Austausch bei warmen Getränken und Gebäck. Bringen Sie gerne Ihre eigene Tasse mit!",
+    "wasErwartetSie": [
+      "Interreligiöse Begegnung zwischen Christ:innen und Muslim:innen",
+      "Gemeinsamer adventlicher Austausch & Kennenlernen",
+      "Warme Getränke und Gebäck (gerne eigene Tasse mitbringen)",
+      "Kooperation: Ev. Kirchengemeinde Großen-Linden & BVM e.V."
+    ],
+    "fuerWen": "Alle Nachbarinnen und Nachbarn – Christ:innen, Muslim:innen und alle Interessierten (keine Anmeldung nötig).",
+    "titleTr": "Yaşayan Advent Takvimi – Hristiyan ve Müslüman Buluşması",
+    "categoryTr": "DİYALOG",
+    "streamTr": "Dinlerarası Diyalog",
+    "locationTr": "Ev. Gemeindehaus Großen-Linden, Junkergasse 7",
+    "badgeTr": "Kayıt Gerekmez",
+    "registrationBadgeTr": "Kayıt Gerekmez",
+    "noRegistrationTitleTr": "Kayıt Gerekmemektedir",
+    "noRegistrationTextTr": "Yaşayan Advent Takvimi buluşması için kayıt gerekmemektedir. Tüm komşularımız ve ilgi duyan herkes davetlidir – dilerseniz kendi kupanızı getirebilirsiniz!",
+    "noRegistrationFooterTr": "Herkese açık · Kendi kupanızı getirebilirsiniz",
+    "descriptionTr": "Hristiyanlar ve Müslümanlar arasında buluşma ve tanışma: Advent dönemini birlikte yaşamak ve samimi sohbetler gerçekleştirmek için bir araya geliyoruz.\n\nEvangelische Kirchengemeinde Großen-Linden ve Bildung und Verständigung Mittelhessen e.V. işbirliğiyle düzenlenen bu buluşmada sıcak içecekler ve ikramlar eşliğinde tüm komşularımızı sıcak bir sohbete davet ediyoruz. Dilerseniz kendi kupanızı da getirebilirsiniz!",
+    "wasErwartetSieTr": [
+      "Hristiyanlar ve Müslümanlar arasında dinlerarası buluşma ve tanışma",
+      "Samimi Advent sohbetleri ve paylaşım",
+      "Sıcak içecekler ve ikramlar (kendi kupanızı getirebilirsiniz)",
+      "Ortak düzenleyen: Ev. Kirchengemeinde Großen-Linden & BVM e.V."
+    ],
+    "fuerWenTr": "Tüm komşularımız, Hristiyanlar, Müslümanlar ve diyaloğa açık herkes davetlidir (kayıt gerekmez)."
+  },
+  {
+    "id": "weihnachtsaktion-film-pizza-2026",
+    "title": "Weihnachtsaktion: Film an. Pizza auf. Herz auf.",
+    "category": "JUGEND",
+    "stream": "Youth & Education",
+    "date": "2026-12-19T17:00:00",
+    "location": "Kulturzentrum BVM e.V., Siemensstraße 18, 35394 Gießen",
+    "image": "https://images.unsplash.com/photo-1593504049359-74330189a345?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "posterImage": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_17.13.56_2f5e4ba5.jpeg",
+    "badge": "Jugendplattform",
+    "requiresRegistration": true,
+    "description": "Ein Abend voller Weihnachtszauber und Gemeinschaft.\n\nWir, die Jugendplattform BVM e.V., laden euch herzlich zu einem gemütlichen Weihnachtsabend ein! Bei Pizza, einem Weihnachtsfilm und guter Gesellschaft verpacken wir gemeinsam die bereits besorgten Weihnachtsgeschenke für die Kinder einer lokalen Wohngruppe.",
+    "wasErwartetSie": [
+      "Pizza & Weihnachtsfilm – Gemeinsam genießen und in Weihnachtsstimmung kommen",
+      "Geschenke verpacken – Mit Liebe verpacken wir die bereits besorgten Geschenke für die Kinder einer lokalen Wohngruppe",
+      "Gemütlicher Weihnachtsabend voller Wärme und Gemeinschaft mit der Jugendplattform BVM e.V.",
+      "Wann & Wo: Samstag, 19. Dezember 2026 um 17:00 Uhr im Kulturzentrum BVM e.V., Siemensstraße 18, 35394 Gießen"
+    ],
+    "fuerWen": "Jugendliche und junge Erwachsene, die gemeinsam einen gemütlichen Weihnachtsabend verbringen und Kinder einer lokalen Wohngruppe unterstützen möchten.",
+    "titleTr": "Noel Etkinliği: Film Başlasın. Pizza Açılsın. Kalpler Isınsın.",
+    "categoryTr": "GENÇLİK",
+    "streamTr": "Gençlik & Eğitim",
+    "locationTr": "Kültür Merkezi BVM e.V., Siemensstraße 18, 35394 Gießen",
+    "badgeTr": "Gençlik Platformu",
+    "descriptionTr": "Noel büyüsü ve dayanışma dolu bir akşam.\n\nBVM e.V. Gençlik Platformu olarak sizleri samimi bir Noel akşamına gönülden davet ediyoruz! Pizza, Noel filmi ve güzel bir sohbet eşliğinde, yerel bir çocuk yuvasındaki (Wohngruppe) çocuklar için önceden temin edilen hediyeleri hep birlikte özenle paketliyoruz.",
+    "wasErwartetSieTr": [
+      "Pizza ve Noel Filmi – Birlikte keyifle vakit geçirip kış ruhunu paylaşma",
+      "Hediye Paketleme – Yerel bir çocuk yuvasındaki çocuklar için alınan hediyeleri sevgiyle paketleme",
+      "BVM e.V. Gençlik Platformu ile dayanışma ve sıcaklık dolu bir akşam",
+      "Tarih ve Yer: 19 Aralık 2026 Cumartesi, Saat 17:00 – Kültür Merkezi BVM e.V., Siemensstraße 18, 35394 Gießen"
+    ],
+    "fuerWenTr": "Birlikte samimi bir akşam geçirmek ve yerel bir çocuk yuvasındaki çocukları sevindirmek isteyen tüm gençler davetlidir."
+  },
+  {
+    "id": "iss-mit-wetzlar-2026",
+    "title": "Iss mit! – Mahlzeit und Gemeinschaft in der Wetzlarer Tafel",
+    "category": "SOZIALES",
+    "stream": "Community Days",
+    "date": "2026-12-31T12:00:00",
+    "location": "Wetzlarer Tafel „Mahlzeit“, Bahnhofstr. 7, 35576 Wetzlar",
+    "image": "https://images.unsplash.com/photo-1675647699232-76b8f533b006?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "posterImage": "/assets/aistudio/flyer-isst_mit_78c956df.jpeg",
+    "organizer": "FeG Wetzlar, Tafel Wetzlar & BVM e.V.",
+    "externalInfoUrl": "https://www.feg-wetzlar.de/angebote/iss-mit/",
+    "partnerLogos": [
+      {
+        "name": "Freie Evangelische Gemeinde Wetzlar",
+        "logo": "/assets/aistudio/feg-wetzlar-logo_c7c096c1.png",
+        "url": "https://www.feg-wetzlar.de/angebote/iss-mit/"
+      },
+      {
+        "name": "Wetzlarer Tafel e.V.",
+        "logo": "/assets/aistudio/tafel-wetzlar-logo_34705eca.png",
+        "url": "https://tafel-wetzlar.de/"
+      },
+      {
+        "name": "Bildung und Verständigung Mittelhessen e.V.",
+        "logo": "/assets/aistudio/bvm-logo_05cfe118.jpeg"
+      }
+    ],
+    "badge": "Ohne Anmeldung",
+    "requiresRegistration": false,
+    "registrationBadge": "Ohne Anmeldung",
+    "noRegistrationTitle": "Keine Anmeldung erforderlich",
+    "noRegistrationText": "Kommen Sie gerne spontan vorbei – auch während eines Einkaufsbummels in Wetzlar! Eine vorherige Anmeldung ist nicht nötig. Die Mahlzeiten werden im Tafelladen der Wetzlarer Tafel („Mahlzeit“, Bahnhofstr. 7, Wetzlar) zu einem geringen Beitrag serviert.",
+    "noRegistrationFooter": "Offen für alle · Auch spontan vorbeischauen",
+    "description": "Gemeinsam mehr als nur eine Mahlzeit teilen: Unter dem Motto »Iss mit! – Mahlzeit und Gemeinschaft in der Wetzlarer Tafel« engagieren sich die Freie Evangelische Gemeinde (FeG Wetzlar), die Tafel Wetzlar und Bildung und Verständigung Mittelhessen e.V. (BVM e.V.) gemeinsam für Begegnung und Zusammenhalt in Wetzlar.\n\nSeit 2011 ist »Iss mit!« ein fester diakonischer Treffpunkt in Wetzlar: In den Räumen der Wetzlarer Tafel „Mahlzeit“ (Bahnhofstr. 7) wird eine warme Mahlzeit zu einem geringen Beitrag serviert. Neben dem gemeinsamen Essen stehen vor allem Begegnung, gute Gespräche und gelebte Gemeinschaft im Mittelpunkt – inklusive einer Spielecke für Kinder.\n\nTermine: Neben dem Jahresausklang am 31. Dezember 2026 (12:00 – 15:00 Uhr, »Iss mit! Silvesterparty«) findet das »Iss mit! Café« regelmäßig an jedem letzten Samstag im Monat statt (nächster regulärer Termin: Samstag, 30. Januar 2027, 14:00 – 16:00 Uhr). Ansprechpartner bei der FeG Wetzlar: Knuth Stamer (knuth.stamer@feg-wetzlar.de).",
+    "wasErwartetSie": [
+      "Warme Mahlzeit (u. a. Suppe) zu einem geringen Beitrag in gemütlicher Runde",
+      "Offene Begegnung, gute Gespräche & herzliche Gemeinschaft für Menschen aus Wetzlar und Umgebung",
+      "Eigene Spielecke für Kinder – ideal auch für einen spontanen Stopp beim Einkaufsbummel",
+      "Gemeinsam organisiert von FeG Wetzlar, Tafel Wetzlar & BVM e.V. (Ansprechpartner: Knuth Stamer, knuth.stamer@feg-wetzlar.de)",
+      "Termine: 31.12.2026 (12:00 – 15:00 Uhr) sowie jeden letzten Samstag im Monat (z. B. 30.01.2027, 14:00 – 16:00 Uhr)"
+    ],
+    "fuerWen": "Jeder ist herzlich eingeladen – Menschen aus Wetzlar und Umgebung, Familien mit Kindern, Nachbarinnen und Nachbarn sowie alle, die beim Einkaufsbummel spontan mitessen möchten (keine Anmeldung erforderlich).",
+    "titleTr": "Birlikte Ye! (Iss mit!) – Wetzlarer Tafel'da Sıcak Yemek ve Dayanışma",
+    "categoryTr": "TOPLUMSAL",
+    "streamTr": "Topluluk Günleri & Buluşmalar",
+    "locationTr": "Wetzlarer Tafel „Mahlzeit“, Bahnhofstr. 7, 35576 Wetzlar",
+    "badgeTr": "Kayıt Gerekmez",
+    "registrationBadgeTr": "Kayıt Gerekmez",
+    "noRegistrationTitleTr": "Kayıt Gerekmemektedir",
+    "noRegistrationTextTr": "Dilediğiniz zaman doğrudan katılabilirsiniz – Wetzlar şehir merkezinde alışveriş sırasında bile uğrayabilirsiniz! Ön kayıt gerekmemektedir.",
+    "noRegistrationFooterTr": "Herkese açık · Spontane katılım mümkün",
+    "descriptionTr": "Birlikte sadece bir öğün değil, dostluk ve dayanışma paylaşıyoruz: »Iss mit! – Wetzlarer Tafel'da Yemek ve Birliktelik« projesi kapsamında Freie Evangelische Gemeinde (FeG Wetzlar), Tafel Wetzlar ve Bildung und Verständigung Mittelhessen e.V. (BVM e.V.) güçlerini birleştiriyor.\n\n2011 yılından bu yana Wetzlar'da sürdürülen bu gönüllü sosyal buluşmada, Wetzlarer Tafel „Mahlzeit“ mekanında (Bahnhofstr. 7) sembolik ve düşük bir katkı payıyla sıcak yemek ikram ediliyor. Yemeğin yanı sıra tanışma, sohbet ve sıcak bir topluluk ortamı sunuluyor; ayrıca çocuklar için oyun köşesi de bulunuyor.\n\nTarihler: 31 Aralık 2026 (12:00 – 15:00 arası yıl sonu buluşması) ve ardından her ayın son Cumartesi günü düzenli olarak (bir sonraki tarih: 30 Ocak 2027 Cumartesi, 14:00 – 16:00 arası).",
+    "wasErwartetSieTr": [
+      "Sembolik düşük bir katkı payıyla sıcak yemek ve çorba ikramı",
+      "Wetzlar ve çevresinden komşularla tanışma, sohbet ve dayanışma",
+      "Çocuklar için oyun köşesi – aileler ve çocuklar için sıcak bir ortam",
+      "FeG Wetzlar, Tafel Wetzlar ve BVM e.V. ortak organizasyonu",
+      "Tarihler: 31.12.2026 (12:00 – 15:00) ve her ayın son Cumartesi günü (ör. 30.01.2027, 14:00 – 16:00)"
+    ],
+    "fuerWenTr": "Wetzlar ve çevresindeki tüm vatandaşlar, aileler, çocuklar ve alışveriş sırasında uğrayıp birlikte yemek yemek isteyen herkes davetlidir (kayıt gerekmez)."
   }
 ]
