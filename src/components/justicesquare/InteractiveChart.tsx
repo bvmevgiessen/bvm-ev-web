@@ -42,7 +42,7 @@ export default function InteractiveChart({ dataset }: { dataset: InfographicData
           return (
             <g key={i}>
               <line x1={padL} y1={gy} x2={W - padR} y2={gy} stroke="#E2E8F0" strokeWidth={1} />
-              <text x={padL - 10} y={gy + 4} textAnchor="end" className="fill-slate-400" fontSize={11} fontFamily="monospace">
+              <text x={padL - 10} y={gy + 4} textAnchor="end" className="fill-slate-600 tabular-nums" fontSize={11}>
                 {val}
               </text>
             </g>
@@ -148,7 +148,7 @@ export default function InteractiveChart({ dataset }: { dataset: InfographicData
           className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-white shadow-xl"
           data-testid="chart-tooltip"
         >
-          <p className="font-mono text-[10px] uppercase tracking-wider text-slate-300">
+          <p className="font-sans tabular-nums text-[10px] uppercase tracking-wider text-slate-300">
             {dataset.data[hover].label}
           </p>
           <p className="text-lg font-bold leading-tight">

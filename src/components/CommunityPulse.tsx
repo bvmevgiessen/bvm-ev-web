@@ -60,12 +60,12 @@ export default function CommunityPulse() {
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-teal/10 text-brand-teal font-bold text-sm mb-6"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-teal/10 text-brand-teal-text font-bold text-sm mb-6"
           >
             <Heart size={16} fill="currentColor" /> Community Pulse
           </motion.div>
           <h2 className="text-3xl md:text-5xl font-extrabold text-brand-navy mb-6">
-            Unser <span className="text-brand-teal">Netzwerk</span> der Stärke
+            Unser <span className="text-brand-teal-text">Netzwerk</span> der Stärke
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto text-lg">
             Gemeinsam mit über 100 Familien und unseren Partnern bauen wir Brücken für eine bessere Zukunft.
@@ -75,24 +75,24 @@ export default function CommunityPulse() {
         <div className="grid md:grid-cols-3 gap-8 mb-20">
           <div className="p-8 rounded-3xl bg-slate-50 border border-slate-100 text-center">
             <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6">
-              <Users className="text-brand-teal" size={32} />
+              <Users className="text-brand-teal-text" size={32} />
             </div>
-            <div className="text-4xl font-black text-brand-navy mb-2">100+</div>
-            <div className="text-slate-500 font-medium">Engagierte Familien</div>
+            <div className="text-4xl font-black text-brand-navy mb-2 tabular-nums">100+</div>
+            <div className="text-slate-600 font-medium">Engagierte Familien</div>
           </div>
           <div className="p-8 rounded-3xl bg-slate-50 border border-slate-100 text-center">
             <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6">
-              <Handshake className="text-brand-orange" size={32} />
+              <Handshake className="text-brand-orange-text" size={32} />
             </div>
-            <div className="text-4xl font-black text-brand-navy mb-2">15+</div>
-            <div className="text-slate-500 font-medium">Partner-Organisationen</div>
+            <div className="text-4xl font-black text-brand-navy mb-2 tabular-nums">15+</div>
+            <div className="text-slate-600 font-medium">Partner-Organisationen</div>
           </div>
           <div className="p-8 rounded-3xl bg-slate-50 border border-slate-100 text-center">
             <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6">
-              <Heart className="text-brand-teal" size={32} />
+              <Heart className="text-brand-teal-text" size={32} />
             </div>
-            <div className="text-4xl font-black text-brand-navy mb-2">500+</div>
-            <div className="text-slate-500 font-medium">Unterstützte Personen</div>
+            <div className="text-4xl font-black text-brand-navy mb-2 tabular-nums">500+</div>
+            <div className="text-slate-600 font-medium">Unterstützte Personen</div>
           </div>
         </div>
 

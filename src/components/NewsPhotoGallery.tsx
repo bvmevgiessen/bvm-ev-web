@@ -48,7 +48,7 @@ export default function NewsPhotoGallery({
       {/* Gallery Header Info if multiple media items */}
       {items.length > 1 && (
         <div className="mb-2 flex items-center justify-between px-1">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal-text">
             <Camera size={14} />
             <span>
               {hasAnyVideo
@@ -56,7 +56,7 @@ export default function NewsPhotoGallery({
                 : `Foto-Galerie (${items.length} Originalfotos)`}
             </span>
           </div>
-          <span className="font-mono text-xs text-slate-400">
+          <span className="font-sans tabular-nums text-xs text-slate-600">
             {activeIndex + 1} / {items.length}
           </span>
         </div>
@@ -221,7 +221,7 @@ export default function NewsPhotoGallery({
           >
             {/* Top bar with close and counter */}
             <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-white z-10">
-              <span className="font-mono text-sm text-slate-300">
+              <span className="font-sans tabular-nums text-sm text-slate-200">
                 {activeIndex + 1} / {items.length} {activePhoto.title ? `– ${activePhoto.title}` : ''}
               </span>
               <button

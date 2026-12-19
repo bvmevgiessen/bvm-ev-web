@@ -89,7 +89,7 @@ export default function Events() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-brand-teal/10 rounded-full text-brand-teal text-xs font-black uppercase tracking-[0.2em]"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-brand-teal/10 rounded-full text-brand-teal-text text-xs font-black uppercase tracking-[0.2em]"
               >
                 <Calendar size={14} /> {lang === 'tr' ? 'Gelecek Programlar' : 'Aktuelle Termine'}
               </motion.div>
@@ -107,11 +107,11 @@ export default function Events() {
 
             <h2 className="text-4xl md:text-6xl font-extrabold text-brand-navy mb-6 leading-tight">
               {lang === 'tr' ? 'Öne Çıkan ' : 'Aktuelle '} 
-              <span className="text-brand-teal">
+              <span className="text-brand-teal-text">
                 {lang === 'tr' ? 'Etkinlikler' : 'Veranstaltungen'}
               </span>
             </h2>
-            <p className="text-slate-500 text-lg md:text-xl leading-relaxed">
+            <p className="text-slate-600 text-lg md:text-xl leading-relaxed">
               {lang === 'tr' 
                 ? 'Gießen ve Wetzlar bölgesindeki yaklaşan etkinliklerimizi kaçırmayın. Kültürel buluşmalar ve eğitim programları sizleri bekliyor.'
                 : 'Verpassen Sie keine unserer kommenden Veranstaltungen in Gießen und Wetzlar. Hier finden Sie die nächsten Highlights aus unserem Programm.'}
@@ -119,7 +119,7 @@ export default function Events() {
           </div>
           <Link 
             to="/events"
-            className="group flex items-center gap-3 font-black text-brand-navy hover:text-brand-teal transition-all text-lg"
+            className="group flex items-center gap-3 font-black text-brand-navy hover:text-brand-teal-text transition-all text-lg"
           >
             {strings.viewAllEvents}
             <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-brand-teal group-hover:text-white transition-all">
@@ -207,11 +207,11 @@ export default function Events() {
 
                     <div className="flex flex-wrap gap-6 text-white/80 text-sm font-medium">
                       <div className="flex items-center gap-2">
-                        <Calendar size={16} className="text-brand-teal" />
+                        <Calendar size={16} className="text-teal-300" />
                         <span>{parseDateSafe(event.date).toLocaleDateString(dateLocale, { day: '2-digit', month: 'long' })}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <MapPin size={16} className="text-brand-teal" />
+                        <MapPin size={16} className="text-teal-300" />
                         <span>{event.location}</span>
                       </div>
                     </div>

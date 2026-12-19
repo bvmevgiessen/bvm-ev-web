@@ -183,7 +183,7 @@ export default function Newsletter() {
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <span className="inline-block py-2 px-4 bg-brand-teal/10 text-brand-teal font-bold rounded-full mb-6 tracking-wide uppercase text-sm">
+          <span className="inline-block py-2 px-4 bg-brand-teal/10 text-brand-teal-text font-bold rounded-full mb-6 tracking-wide uppercase text-sm">
             Bleiben Sie informiert
           </span>
           <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-6">
@@ -204,7 +204,7 @@ export default function Newsletter() {
             viewport={{ once: true }}
             className="bg-white p-8 md:p-10 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col h-full"
           >
-            <div className="w-14 h-14 bg-brand-orange/10 rounded-2xl flex items-center justify-center text-brand-orange mb-6">
+            <div className="w-14 h-14 bg-brand-orange/10 rounded-2xl flex items-center justify-center text-brand-orange-text mb-6">
               <Mail size={28} />
             </div>
             <h3 className="text-2xl font-bold text-brand-navy mb-4">Per E-Mail abonnieren</h3>
@@ -236,7 +236,7 @@ export default function Newsletter() {
                     required
                     autoComplete="email"
                     disabled={status === 'submitting'}
-                    className="flex-grow bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 placeholder:text-slate-400 focus:ring-2 focus:ring-brand-teal focus:border-transparent transition-all outline-none"
+                    className="flex-grow bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-brand-teal-text focus-visible:border-brand-teal-text transition-all"
                   />
                   <button
                     type="submit"
@@ -273,7 +273,7 @@ export default function Newsletter() {
                   </p>
                 )}
 
-                <p className="mt-4 text-[10px] uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <p className="mt-4 text-[11px] uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
                   <ShieldCheck size={13} /> Double-Opt-In · DSGVO-konform · kein Spam
                 </p>
               </form>
@@ -287,10 +287,11 @@ export default function Newsletter() {
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="bg-brand-navy p-8 md:p-10 rounded-3xl shadow-xl shadow-brand-navy/20 border border-brand-navy flex flex-col h-full relative overflow-hidden"
+            data-surface="dark"
           >
             <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full blur-2xl -mr-20 -mt-20 pointer-events-none" />
 
-            <div className="w-14 h-14 bg-brand-teal/20 rounded-2xl flex items-center justify-center text-brand-teal mb-6">
+            <div className="w-14 h-14 bg-brand-teal/20 rounded-2xl flex items-center justify-center text-teal-300 mb-6">
               <FileDown size={28} />
             </div>
             <h3 className="text-2xl font-bold text-white mb-4">Quartalsbericht herunterladen</h3>
@@ -319,12 +320,12 @@ export default function Newsletter() {
               </button>
 
               {downloadNote && (
-                <p className="text-brand-teal/90 text-xs mt-3 animate-fade-in font-medium">
+                <p className="text-teal-300 text-xs mt-3 animate-fade-in font-medium">
                   {downloadNote}
                 </p>
               )}
 
-              <p className="text-slate-400 text-xs mt-4">
+              <p className="text-slate-300 text-xs mt-4">
                 A4 in Vollfarbe · automatisch aus Events und Blogs erzeugt
               </p>
             </div>

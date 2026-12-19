@@ -115,7 +115,7 @@ export default function Partners() {
       <div className="section-padding">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-extrabold text-brand-navy mb-4">Gemeinsam Stark</h2>
-          <p className="text-slate-500 max-w-xl mx-auto">Unser Netzwerk aus starken Partnern unterstützt uns bei unserer Mission in Mittelhessen.</p>
+          <p className="text-slate-600 max-w-xl mx-auto">Unser Netzwerk aus starken Partnern unterstützt uns bei unserer Mission in Mittelhessen.</p>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10">
@@ -135,11 +135,11 @@ export default function Partners() {
                 <PartnerLogo name={partner.name} fallback={partner.fallback} logoUrl={partner.logo} className="scale-95 group-hover:scale-100 transition-transform duration-300" />
               </div>
               <h3 className="font-bold text-brand-navy mb-1 leading-tight text-sm md:text-base">{partner.name}</h3>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">{partner.location}</p>
+              <p className="text-[11px] font-bold text-slate-600 uppercase tracking-[0.2em]">{partner.location}</p>
               
               {/* External Link Icon */}
               <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="text-brand-teal">
+                <div className="text-brand-teal-text">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 </div>
               </div>

@@ -21,14 +21,14 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-brand-teal/10 text-brand-teal rounded-full text-sm font-bold mb-8 border border-brand-teal/20">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-brand-teal/10 text-brand-teal-text rounded-full text-sm font-bold mb-8 border border-brand-teal/20">
             <MapPin size={16} />
             <span>Aktiv in Mittelhessen</span>
           </div>
           
           <h1 className="text-5xl md:text-7xl font-extrabold text-brand-navy leading-[1.05] mb-8">
             Vielfalt als <br />
-            <span className="text-brand-teal relative inline-block">
+            <span className="text-brand-teal-text relative inline-block">
               Stärke
               <svg className="absolute -bottom-2 left-0 w-full h-3 text-brand-orange/40" viewBox="0 0 100 10" preserveAspectRatio="none">
                 <path d="M0,5 Q50,10 100,5" stroke="currentColor" strokeWidth="8" fill="none" />

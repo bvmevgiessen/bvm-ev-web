@@ -417,7 +417,7 @@ export default function EventDetailPage() {
                                 ? 'Bu özel film gösterimi için biletler ASTOR Film Lounge ve Gazelle Film resmi platformu üzerinden satışa sunulmuştur.'
                                 : 'Für dieses besondere Kinofilmevent mit Live-Q&A sind Tickets exklusiv über die offizielle Buchungsplattform von Gazelle Film erhältlich.'}
                             </p>
-                            <p className="text-[11px] text-amber-800/70 font-mono">
+                            <p className="text-[11px] text-amber-900 font-sans">
                               {currentLang === 'tr' ? 'Sınırlı kontenjan • Koltuk seçimi rezervasyon sırasına göredir.' : 'Begrenztes Kontingent • First-Come, First-Served.'}
                             </p>
                           </div>
@@ -488,7 +488,7 @@ export default function EventDetailPage() {
                       <input type="hidden" name="_subject" value={`Anmeldung (${currentLang.toUpperCase()}): ${event.title}`} />
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">
+                        <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-2 ml-1">
                           {strings.contactPersonName}
                         </label>
                         <input 
@@ -496,12 +496,12 @@ export default function EventDetailPage() {
                           name="name"
                           type="text" 
                           placeholder={strings.namePlaceholder}
-                          className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none transition-all"
+                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus-visible:ring-2 focus-visible:ring-brand-teal-text focus-visible:border-brand-teal-text transition-all"
                         />
                         <ValidationError prefix="Name" field="name" errors={state.errors} className="text-[10px] text-red-500 mt-1 ml-1" />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">
+                        <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-2 ml-1">
                           {strings.emailLabel}
                         </label>
                         <input 
@@ -509,21 +509,21 @@ export default function EventDetailPage() {
                           name="email"
                           type="email" 
                           placeholder={strings.emailPlaceholder}
-                          className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none transition-all"
+                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus-visible:ring-2 focus-visible:ring-brand-teal-text focus-visible:border-brand-teal-text transition-all"
                         />
                         <ValidationError prefix="Email" field="email" errors={state.errors} className="text-[10px] text-red-500 mt-1 ml-1" />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">
+                        <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-2 ml-1">
                           {strings.attendeeCountLabel}
                         </label>
                         <div className="relative">
-                          <Users className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                          <Users className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
                           <select 
                             name="attendees"
                             value={attendeeCount}
                             onChange={(e) => setAttendeeCount(parseInt(e.target.value))}
-                            className="w-full pl-14 pr-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none transition-all appearance-none cursor-pointer"
+                            className="w-full pl-14 pr-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus-visible:ring-2 focus-visible:ring-brand-teal-text focus-visible:border-brand-teal-text transition-all appearance-none cursor-pointer"
                           >
                             {[1, 2, 3, 4, 5].map(num => (
                               <option key={num} value={num}>
@@ -545,7 +545,7 @@ export default function EventDetailPage() {
                           >
                             {Array.from({ length: attendeeCount - 1 }).map((_, i) => (
                               <div key={i}>
-                                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">
+                                <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-widest mb-2 ml-1">
                                   {strings.attendeeNameLabel} {i + 2}
                                 </label>
                                 <input 
@@ -553,7 +553,7 @@ export default function EventDetailPage() {
                                   name={`attendee_name_${i + 2}`}
                                   type="text" 
                                   placeholder={`${strings.attendeeNameLabel} ${i + 2}`}
-                                  className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none transition-all"
+                                  className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus-visible:ring-2 focus-visible:ring-brand-teal-text focus-visible:border-brand-teal-text transition-all"
                                 />
                                 <ValidationError prefix={`Teilnehmer ${i + 2}`} field={`attendee_name_${i + 2}`} errors={state.errors} className="text-[10px] text-red-500 mt-1 ml-1" />
                               </div>
@@ -563,14 +563,14 @@ export default function EventDetailPage() {
                       </AnimatePresence>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">
+                        <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-2 ml-1">
                           {strings.specialNotesLabel}
                         </label>
                         <textarea 
                           name="notes"
                           placeholder={strings.specialNotesPlaceholder}
                           rows={3}
-                          className="w-full px-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:ring-2 focus:ring-brand-teal/20 focus:border-brand-teal outline-none transition-all resize-none"
+                          className="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus-visible:ring-2 focus-visible:ring-brand-teal-text focus-visible:border-brand-teal-text transition-all resize-none"
                         />
                         <ValidationError prefix="Notes" field="notes" errors={state.errors} className="text-[10px] text-red-500 mt-1 ml-1" />
                       </div>
