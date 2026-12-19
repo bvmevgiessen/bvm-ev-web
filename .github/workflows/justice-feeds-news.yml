@@ -1,13 +1,10 @@
-name: JusticeSquare News (wöchentlich)
+name: JusticeSquare News (manuell)
 
-# Holt wöchentlich aktuelle News für JusticeSquare aus RSS-Feeds und
-# committet die aktualisierte data/justice_feeds.json. Der Deploy-Workflow
-# (deploy.yml) baut und veröffentlicht die Seite beim Push auf main.
+# Holt auf Abruf aktuelle News für JusticeSquare aus RSS-Feeds und
+# committet die aktualisierte data/justice_feeds.json. Der automatische
+# Wochen-Zeitplan wurde deaktiviert, um blockierte Bot-PRs auf main zu vermeiden.
 
 on:
-  schedule:
-    # Jeden Montag 05:30 UTC
-    - cron: '30 5 * * 1'
   workflow_dispatch:
 
 permissions: {}
@@ -24,13 +21,13 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           # Volle Historie, damit git pull --rebase zuverlässig funktioniert
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 

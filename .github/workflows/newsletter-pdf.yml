@@ -1,29 +1,23 @@
-name: Newsletter PDF aktualisieren
+name: Newsletter PDF aktualisieren (manuell)
 
-# Regenerates the three-month newsletter PDF and commits it into the repo, so
-# GitHub Pages always serves a fresh /newsletter-latest.pdf even if the backend
-# is asleep. Optionally mails the new issue to all confirmed subscribers.
+# Regenerates the quarterly newsletter PDF from the Render backend
+# (https://bvm-newsletter-api.onrender.com) and updates both static fallback
+# copies (/newsletter-latest.pdf and /assets/pdf/newsletter-latest.pdf), so
+# GitHub Pages serves a fresh PDF even while Render's free tier is asleep.
+#
+# Kept manual-only (workflow_dispatch) so you stay in control of when builds,
+# PRs, or subscriber mail-outs happen. Uncomment the `schedule:` block below if
+# you want automatic monthly updates again.
 #
 # SETUP
 #   1. Settings -> Secrets and variables -> Actions -> New repository secret
-#        NEWSLETTER_API   = https://newsletter.bvm-ev.de   (your deployed backend origin)
-#      Optional, only if you want the automatic mail-out:
-#        NEWSLETTER_SEND  = true
+#        NEWSLETTER_API = https://bvm-newsletter-api.onrender.com
 #   2. Settings -> Actions -> General -> Workflow permissions -> "Read and write permissions"
-#      AND enable "Allow GitHub Actions to create and approve pull requests"
-#      (needed as fallback when main is a protected branch).
-#   3. If main has branch protection ("Changes must be made through a pull request"):
-#      the workflow automatically opens a pull request instead of pushing directly.
-#      For fully automatic merging either
-#        a) add "github-actions" as bypass actor in the branch protection rule, or
-#        b) enable "Allow auto-merge" in Settings -> General (merge happens once
-#           required checks pass; required reviews still need a human).
-#
-# The schedule below runs on the 1st of every month at 06:00 UTC.
+#      and "Allow GitHub Actions to create and approve pull requests" (for protected main).
 
 on:
-  schedule:
-    - cron: "0 6 1 * *"
+  # schedule:
+  #   - cron: "0 6 1 * *"
   workflow_dispatch:
     inputs:
       months:
@@ -47,7 +41,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          # Volle Historie, damit git pull --rebase zuverlässig funktioniert
           fetch-depth: 0
 
       - name: Ausgabe neu erzeugen (Daten + Editorial + PDF)
@@ -57,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${API:-}" ]; then
-            echo "::error::Secret NEWSLETTER_API ist nicht gesetzt."
+            echo "::error::Secret NEWSLETTER_API ist nicht gesetzt (z. B. https://bvm-newsletter-api.onrender.com)."
             exit 1
           fi
           echo "Baue Newsletter für ${MONTHS} Monate …"
@@ -72,8 +65,9 @@ jobs:
           API: ${{ secrets.NEWSLETTER_API }}
         run: |
           set -euo pipefail
-          mkdir -p public
+          mkdir -p public/assets/pdf public
           curl -sS --fail-with-body "${API}/api/newsletter/download" -o public/newsletter-latest.pdf
+          cp public/newsletter-latest.pdf public/assets/pdf/newsletter-latest.pdf
           file public/newsletter-latest.pdf
           test -s public/newsletter-latest.pdf
 
@@ -84,18 +78,16 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/newsletter-latest.pdf
+          git add public/newsletter-latest.pdf public/assets/pdf/newsletter-latest.pdf
           if git diff --staged --quiet; then
             echo "Keine Änderung am PDF."
             exit 0
           fi
-          git commit -m "chore(newsletter): PDF automatisch aktualisiert"
+          git commit -m "chore(newsletter): PDF aktualisiert"
 
           BRANCH="${GITHUB_REF_NAME:-main}"
           PROTECTED=false
 
-          # 1) Direkter Push – funktioniert, wenn main nicht geschützt ist
-          #    (oder der Bot die Schutzregel umgehen darf).
           for attempt in 1 2 3; do
             if git push origin "HEAD:${BRANCH}" >push.log 2>&1; then
               cat push.log
@@ -118,19 +110,16 @@ jobs:
             exit 1
           fi
 
-          # 2) Pull-Request-Verfahren für geschützte Branches
           PR_BRANCH="newsletter/pdf-update-${GITHUB_RUN_ID}"
           git branch -m "${PR_BRANCH}"
           git push origin "HEAD:${PR_BRANCH}"
           PR_URL=$(gh pr create \
             --base "${BRANCH}" \
             --head "${PR_BRANCH}" \
-            --title "chore(newsletter): PDF automatisch aktualisiert" \
-            --body "Automatisch erzeugte Newsletter-Ausgabe (public/newsletter-latest.pdf), erstellt vom Workflow newsletter-pdf.yml.")
+            --title "chore(newsletter): PDF aktualisiert" \
+            --body "Aus dem Render-Backend aktualisierte Newsletter-PDF-Dateien (public/newsletter-latest.pdf und public/assets/pdf/newsletter-latest.pdf).")
           echo "Pull Request erstellt: ${PR_URL}"
 
-          # Versuche sofort zu mergen; falls Checks/Reviews nötig sind,
-          # aktiviere Auto-Merge (Repo-Einstellung "Allow auto-merge" nötig).
           if gh pr merge "${PR_URL}" --squash --delete-branch >/dev/null 2>&1; then
             echo "PR automatisch gemergt."
           elif gh pr merge "${PR_URL}" --squash --auto --delete-branch >/dev/null 2>&1; then
