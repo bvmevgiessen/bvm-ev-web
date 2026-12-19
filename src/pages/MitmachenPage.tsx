@@ -102,21 +102,23 @@ function JotformInstance({ formId }: { formId: string; key?: string }) {
   useEffect(() => {
     // Jotform embed script needs to be injected into the DOM properly
     // to render the iframe and handle resizing
+    const container = document.getElementById(`jotform-container-${formId}`);
+    if (!container) return;
+
+    // Reset before injecting to avoid duplicate embeds under React StrictMode
+    container.innerHTML = '';
+
     const script = document.createElement('script');
     script.type = 'text/javascript';
     script.src = `https://form.jotform.com/jsform/${formId}`;
     script.async = true;
-    
-    // Using getElementById ensures we target the correct DOM node that just mounted
-    const container = document.getElementById(`jotform-container-${formId}`);
-    if (container) {
-      container.appendChild(script);
-    }
+    script.onerror = () => {
+      console.warn(`[Mitmachen] Jotform embed ${formId} failed to load.`);
+    };
+    container.appendChild(script);
     
     return () => {
-      if (container) {
-        container.innerHTML = ''; // Clean up on unmount
-      }
+      container.innerHTML = ''; // Clean up on unmount
     };
   }, [formId]);
 

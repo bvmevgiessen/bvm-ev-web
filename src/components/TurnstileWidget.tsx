@@ -65,8 +65,13 @@ function loadTurnstileScript(): Promise<void> {
       if (window.turnstile) {
         resolve();
       } else {
-        existingScript.addEventListener('load', () => setTimeout(resolve, 50));
+        const timeoutId = setTimeout(resolve, 4000);
+        existingScript.addEventListener('load', () => {
+          clearTimeout(timeoutId);
+          setTimeout(resolve, 50);
+        });
         existingScript.addEventListener('error', () => {
+          clearTimeout(timeoutId);
           console.warn('[TurnstileWidget] Existing script failed to load.');
           resolve();
         });
@@ -80,10 +85,13 @@ function loadTurnstileScript(): Promise<void> {
       script.async = true;
       script.defer = true;
       script.crossOrigin = 'anonymous';
+      const timeoutId = setTimeout(resolve, 5000);
       script.onload = () => {
+        clearTimeout(timeoutId);
         setTimeout(resolve, 50);
       };
       script.onerror = (e) => {
+        clearTimeout(timeoutId);
         console.warn('[TurnstileWidget] Script failed to load from CDN:', e);
         resolve();
       };
@@ -109,6 +117,15 @@ export default function TurnstileWidget({
 }: TurnstileWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
+  const onSuccessRef = useRef(onSuccess);
+  const onExpireRef = useRef(onExpire);
+  const onErrorRef = useRef(onError);
+
+  useEffect(() => {
+    onSuccessRef.current = onSuccess;
+    onExpireRef.current = onExpire;
+    onErrorRef.current = onError;
+  }, [onSuccess, onExpire, onError]);
 
   useEffect(() => {
     let isMounted = true;
@@ -137,26 +154,26 @@ export default function TurnstileWidget({
               size,
               theme,
               callback: (token: string) => {
-                if (isMounted && onSuccess) {
-                  onSuccess(token);
+                if (isMounted) {
+                  onSuccessRef.current?.(token);
                 }
               },
               'expired-callback': () => {
-                if (isMounted && onExpire) {
-                  onExpire();
+                if (isMounted) {
+                  onExpireRef.current?.();
                 }
               },
               'error-callback': (errorCode?: string) => {
                 if (isMounted) {
                   console.info(`[Turnstile] Challenge notice (${errorCode || 'unknown'}).`);
-                  onError?.(errorCode);
+                  onErrorRef.current?.(errorCode);
                 }
               }
             });
             widgetIdRef.current = widgetId;
           } catch (renderError) {
             console.warn('[TurnstileWidget] Render exception caught:', renderError);
-            onError?.(String(renderError));
+            onErrorRef.current?.(String(renderError));
           }
         };
 
@@ -166,12 +183,12 @@ export default function TurnstileWidget({
           renderWidget();
         } else {
           // If turnstile object is still not available, notify onError gracefully
-          onError?.('turnstile_unavailable');
+          onErrorRef.current?.('turnstile_unavailable');
         }
       })
       .catch((err) => {
         console.warn('[TurnstileWidget] Script load error:', err);
-        onError?.(String(err));
+        onErrorRef.current?.(String(err));
       });
 
     return () => {
@@ -185,7 +202,7 @@ export default function TurnstileWidget({
         widgetIdRef.current = null;
       }
     };
-  }, [siteKey, action, size, theme, onSuccess, onExpire, onError]);
+  }, [siteKey, action, size, theme]);
 
   return <div id={id} ref={containerRef} className="turnstile-container" />;
 }
