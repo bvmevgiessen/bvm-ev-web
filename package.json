@@ -58,6 +58,7 @@
     "nanoid": "5.1.16",
     "raw-body": "4.0.0",
     "yargs": "18.1.0",
+    "**/workbox-build/glob": "15.0.5",
     "**/glob/minimatch": "11.0.14"
   }
 }
