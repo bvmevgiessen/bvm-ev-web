@@ -4,7 +4,7 @@ import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
-if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+if (import.meta.env.PROD && typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   registerSW({
     immediate: true,
     onRegisterError(error) {
@@ -13,15 +13,20 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   });
 }
 
-// Guard against third-party cross-origin "Script error." and benign widget challenges
+// Guard against opaque third-party cross-origin "Script error." and benign widget challenges
 if (typeof window !== 'undefined') {
-  window.addEventListener('error', (event) => {
-    // If message is opaque cross-origin Script error from external script/iframe
-    if (event.message === 'Script error.' || !event.filename) {
-      console.warn('[BVM App] Handled cross-origin script error.');
-      event.preventDefault?.();
-    }
-  });
+  window.addEventListener(
+    'error',
+    (event) => {
+      // Only suppress strictly opaque cross-origin script errors (no filename/stack details exposed)
+      if (event.message === 'Script error.' && !event.filename) {
+        console.warn('[BVM App] Handled opaque cross-origin script error.');
+        event.preventDefault?.();
+        event.stopImmediatePropagation?.();
+      }
+    },
+    true
+  );
 
   window.addEventListener('unhandledrejection', (event) => {
     if (event.reason && typeof event.reason === 'string' && event.reason.includes('Turnstile')) {

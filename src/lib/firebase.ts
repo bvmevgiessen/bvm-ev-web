@@ -59,8 +59,7 @@ console.info("[Firebase] Configuration initialized:", {
   projectId: currentProjectId,
   databaseId: databaseId || "(default)",
   isAIStudioProject: currentProjectId === "composite-advice-ljcsn" || (currentProjectId && currentProjectId.startsWith("gen-lang-client-")),
-  hasApiKey: !!firebaseConfig.apiKey,
-  apiKeySnippet: firebaseConfig.apiKey ? `${firebaseConfig.apiKey.slice(0, 8)}...` : "none"
+  hasApiKey: !!firebaseConfig.apiKey
 });
 
 export const db = databaseId 
@@ -113,4 +112,3 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
   console.error('Firestore Error: ', JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
 }
-
