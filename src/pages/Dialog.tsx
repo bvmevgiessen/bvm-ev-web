@@ -19,7 +19,8 @@ import {
   UserCheck, 
   ArrowRight,
   Smile,
-  HeartHandshake
+  HeartHandshake,
+  Mail
 } from 'lucide-react';
 import { Link } from 'react-router';
 import Navbar from '../components/Navbar';
@@ -496,6 +497,29 @@ export default function Dialog() {
                       </div>
                       <ArrowRight size={16} className="text-slate-400 group-hover:translate-x-1 transition-transform" />
                     </a>
+
+                    <div className="rounded-xl border border-slate-100 bg-white p-4 space-y-2.5">
+                      <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand-navy">
+                        <Mail size={14} className="text-brand-orange" />
+                        <span>Direkter Kontakt Dialog</span>
+                      </div>
+                      <div className="flex flex-col gap-1.5 text-xs">
+                        <a
+                          href="mailto:dialog.giessen@bvm-ev.de?subject=Anfrage%20Dialog%20Gie%C3%9Fen"
+                          className="flex items-center justify-between text-slate-600 hover:text-brand-orange transition-colors font-semibold"
+                        >
+                          <span>Standort Gießen:</span>
+                          <span className="text-brand-orange">dialog.giessen@bvm-ev.de</span>
+                        </a>
+                        <a
+                          href="mailto:dialog.wetzlar@bvm-ev.de?subject=Anfrage%20Dialog%20Wetzlar"
+                          className="flex items-center justify-between text-slate-600 hover:text-brand-orange transition-colors font-semibold"
+                        >
+                          <span>Standort Wetzlar:</span>
+                          <span className="text-brand-orange">dialog.wetzlar@bvm-ev.de</span>
+                        </a>
+                      </div>
+                    </div>
 
                     <a 
                       href="/mitmachen" 

@@ -55,6 +55,7 @@ export interface EventItem {
   locationTr?: string;
   category: string;
   categoryTr?: string;
+  organizer?: string;
   image: string;
   description: string;
   descriptionTr?: string;
@@ -134,7 +135,84 @@ const KERAMIKABEND_COVER_URL =
 const ACAI_BOWL_COVER_URL =
   'https://images.unsplash.com/photo-1627308594190-a057cd4bfac8?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
 
+const COOKIE_DAY_COVER_URL =
+  'https://images.unsplash.com/photo-1610558269197-70cfbad7c556?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
+
+const NEUNZIGER_PARTY_COVER_URL =
+  'https://images.unsplash.com/photo-1642815030081-4ac25bc72618?q=80&w=2352&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
+
 const BUILTIN_VEREINS_NEWS: NewsItem[] = [
+  {
+    id: 'news-90er-frauenparty-wetzlar-2026',
+    category: 'Frauen & Gemeinschaft',
+    date: '2026-12-12T17:00:00',
+    title: 'Unvergessliche 90er-Jahre Frauenparty im Kulturzentrum Wetzlar: Nostalgie, Karaoke & Genuss',
+    image: NEUNZIGER_PARTY_COVER_URL,
+    gallery: [
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.27_fbc775f6.jpeg',
+        title: '90er-Jahre Fotoecke mit Retro-Boombox & Ballonbogen',
+        caption: 'Empfangsbereich im Kulturzentrum Wetzlar mit stylischem Boombox-Banner, silber-weißer Ballongirlande und »90s Party«-Dekoration.',
+      },
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.21_2097df65.jpeg',
+        title: 'Nostalgische Retro-Ecke mit Vintage-Radio & Discolicht',
+        caption: 'Liebevolle Details aus den 90ern: klassisches Grundig-Radio auf Häkeldeckchen, Blumenlampe und stimmungsvolle Partybeleuchtung.',
+      },
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.23_67ee7355.jpeg',
+        title: 'Herzhaftes Buffet: Kräuterbrötchen, Börek & Fingerfood',
+        caption: 'Frisch gebackene Kräuter-Brötchen, goldbrauner Sesam-Börek, Grissini und kleine Salatbecher luden zum Genießen ein.',
+      },
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.25_6cb90053.jpeg',
+        title: 'Vielfältige Salate, Kısır & Tomate-Mozzarella-Spieße',
+        caption: 'Mit viel Liebe vorbereitetes kaltes Buffet mit bunten Salaten, Kısır im Becher, Cacık und frischen Caprese-Spießen.',
+      },
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.26_af543ebe.jpeg',
+        title: 'Bunte Obstplatte & kreative Vorspeisen',
+        caption: 'Frische Drachenfrucht, Passionsfrucht, Trauben, Orangen und Bananen neben Sesamstangen und kleinen Törtchen.',
+      },
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.24_39214735.jpeg',
+        title: 'Süße Vielfalt: Pistazien-Éclairs, Profiteroles & Tartelettes',
+        caption: 'Eine große Auswahl hausgemachter Köstlichkeiten mit Schokolade, Pistazien und fruchtigen Cremes.',
+      },
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.22_4a0f0d1a.jpeg',
+        title: 'Feines Gebäck: Baklava, Pralinen & Kuchenstücke',
+        caption: 'Knusprige Pistazien-Baklava, dunkle Schokopralinen, saftiger Kuchen und Mürbeteiggebäck rundeten das Buffet ab.',
+      },
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.24__1__02f6b046.jpeg',
+        title: 'Schicht-Desserts im Glas mit Mango, Beeren & Minze',
+        caption: 'Liebevoll garnierte Dessertbecher mit frischen Blaubeeren und Minzblättern als süßes Highlight des Abends.',
+      },
+      {
+        url: '/assets/aistudio/WhatsApp_Video_2026-12-14_at_15.33.23_a5cdedfb.mp4',
+        type: 'video',
+        poster: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_15.31.27_fbc775f6.jpeg',
+        title: 'Video-Einblick: 90er-Frauenparty in Wetzlar',
+        caption: 'Eindrücke und Einladungs-Clip zur ausgelassenen 90er-Jahre Frauenparty am 12. Dezember im Kulturzentrum Wetzlar.',
+      },
+    ],
+    location: 'Kulturzentrum Wetzlar (BVM e.V.), Bahnhofstr. 22, 35576 Wetzlar',
+    shortText:
+      'Unter dem Motto »Bu Gece Senin Gecen – Zeitreise in die 90er« feierten rund 40 Frauen am Samstag, den 12. Dezember ab 17:00 Uhr eine mitreißende 90er-Jahre Frauenparty im Kulturzentrum Wetzlar. Mit Karaoke, lustigen Quizrunden, Überraschungsgeschenken, nostalgischer Deko und einem liebevoll zubereiteten Buffet entstand ein unvergesslicher Abend voller Lebensfreude.',
+    customSectionTitle: 'Auszeit vom Alltag, Nostalgie & starke Frauengemeinschaft',
+    customSectionContent:
+      'Schon beim Betreten des Kulturzentrums Wetzlar empfing ein großer silber-weißer Ballonbogen mit Boombox-Kulisse sowie eine detailverliebte 90er-Ecke mit Vintage-Radio und Discolichtern die Gäste.\n\nAbseits der alltäglichen Verpflichtungen stand der Abend ganz im Zeichen der Gemeinschaft: Bei unterhaltsamen Quizfragen, ausgelassenem Karaoke und kleinen Überraschungsgeschenken wurde herzlich gelacht und gefeiert. Ein vielfältiges Buffet mit herzhaften Spezialitäten, frischen Salaten, exotischem Obst sowie feinen Desserts und Baklava machte das gemeinsame Fest zu einem besonderen Erlebnis in unserem Wetzlarer Standort.',
+    highlights: [
+      'Stimmungsvolle 90er-Jahre Frauenparty am Samstag, 12. Dezember ab 17:00 Uhr im Kulturzentrum Wetzlar.',
+      'Abwechslungsreiches Programm mit Karaoke, lustigen Quizrunden und kleinen Überraschungsgeschenken.',
+      'Detailverliebte Retro-Dekoration mit Vintage-Radio, Kassetten-Motiven, Discolicht und Boombox-Fotowand.',
+      'Reichhaltiges hausgemachtes Buffet aus herzhaftem Gebäck, Salaten, Obstplatten, Pistazien-Éclairs, Baklava und Schicht-Desserts.',
+    ],
+    speech:
+      '»Dieser Abend gehört ganz uns – gemeinsam lachen, Erinnerungen an die 90er aufleben lassen und als starke Frauengemeinschaft neue Energie tanken.«',
+    persons: [],
+  },
   {
     id: 'news-maedelsabend-acai-bowl-2026',
     category: 'Jugend & Begegnung',
@@ -186,6 +264,45 @@ const BUILTIN_VEREINS_NEWS: NewsItem[] = [
       '»Gestalte deine eigene Açaí Bowl mit deinen Lieblingstoppings! Freu dich auf einen gemütlichen Mädelsabend voller leckerer Bowls, schöner Gespräche und neuer Bekanntschaften.«',
     persons: [],
   },
+  {
+    id: 'news-kinder-cookie-day-2026',
+    category: 'Kinder & Kultur',
+    date: '2026-11-01T11:00:00',
+    title: 'Cookie Day im Wochenend-Kulturkurs: Kinder backen ihre Lieblingskekse',
+    image: COOKIE_DAY_COVER_URL,
+    gallery: [
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-09_at_13.36.20_24524671.jpeg',
+        title: 'Cookie Day: Kreativ gestaltete Lieblingskekse',
+        caption: 'Bunte Backbleche und Teller voller fantasievoller Motive – von Bärchen und Pandas über Smileys bis hin zu Sternen und Herzen.',
+      },
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-09_at_13.36.20__1__843a4df4.jpeg',
+        title: 'Gemeinsames Ausrollen und Formen am Kurstisch',
+        caption: 'Mit Nudelholz, Ausstechformen und hellem sowie Schoko-Teig gestalteten die Kinder Schritt für Schritt ihre eigenen Kreationen.',
+      },
+      {
+        url: '/assets/aistudio/WhatsApp_Image_2026-12-09_at_13.36.21_e812a04b.jpeg',
+        title: 'Wochenend-Kulturkurs in fröhlicher Gemeinschaft',
+        caption: 'An zwei großen Tischen wurde gemeinsam geknetet, gelacht und gebacken – ein rundum gelungenes Wochenenderlebnis für die Kinder.',
+      },
+    ],
+    location: 'Kulturzentrum BVM e.V., Siemensstr. 18, 35394 Gießen',
+    shortText:
+      'Im Rahmen unserer Wochenend-Kulturkurse für Kinder feierten wir am Sonntag, den 1. November 2026 einen fröhlichen »Cookie Day«. Mit viel Begeisterung rollten die Kinder Teig aus, stachen kreative Formen aus und gestalteten ihre ganz persönlichen Lieblingskekse.',
+    customSectionTitle: 'Kreativität, Gemeinschaft & Freude am Wochenende',
+    customSectionContent:
+      'Unsere Kulturkurse am Wochenende bieten Kindern einen lebendigen Raum zum Lernen, Entdecken und Miteinander. Beim großen »Cookie Day« stand dieses Mal das gemeinsame Backen im Mittelpunkt: Aus hellem Mürbeteig und Schokoladenteig entstanden kleine Kunstwerke – von niedlichen Bärchen und Pandas über lachende Gesichter bis hin zu Herzen, Blumen und Sternen.\n\nWährend geknetet, gerollt und verziert wurde, stärkten die Kinder spielerisch ihre Feinmotorik, Teamarbeit und Kreativität. Der stolze Moment nach dem Backen, als alle ihre duftenden Lieblingskekse gemeinsam bewundern und probieren konnten, machte den Sonntag zu einem unvergesslichen Gemeinschaftserlebnis.',
+    highlights: [
+      'Veranstaltet am Sonntag, 1. November 2026 im Rahmen unserer Wochenend-Kulturkurse für Kinder.',
+      'Cookie Day: Eigenständiges Ausrollen, Ausstechen und Verzieren von Lieblingskeksen aus hellem und dunklem Teig.',
+      'Fantasievolle Motive wie Bärchen, Pandas, Smileys, Blumen, Herzen und Sterne.',
+      'Förderung von Kreativität, Miteinander und Gemeinschaftsgefühl im Kulturzentrum BVM e.V.',
+    ],
+    speech:
+      '»Wenn Kinder gemeinsam mit Begeisterung kneten, gestalten und ihre Lieblingskekse teilen, entstehen genau die warmen Momente von Gemeinschaft und Freude, für die unsere Wochenendkurse stehen.«',
+    persons: [],
+  },
 ];
 
 const KERZEN_WORKSHOP_COVER_URL =
@@ -223,6 +340,71 @@ const BUILTIN_UPCOMING_EVENTS: EventItem[] = [
     descriptionTr:
       'Yaratıcılığını göster – kendi mumunu tasarla! Kültür merkezimizde kendi mumlarımızı boyuyoruz. Yalnızca üyelerimiz ve davet ettikleri arkadaşları içindir (kayıt alınmamaktadır).',
     link: '/events/kerzen-bemalungs-workshop-2026',
+  },
+  {
+    id: 'suppenverteilung-heiligabend-2026',
+    title: 'Suppenverteilung – Für Bedürftige & Obdachlose',
+    titleTr: 'Sıcak Çorba Dağıtımı – İhtiyaç Sahipleri ve Evsizler İçin',
+    date: '2026-12-24T13:00:00',
+    location: 'Lindenplatz, Gießen (Parkplatz vor dem Turhan Markt)',
+    locationTr: 'Lindenplatz, Gießen (Turhan Markt önündeki otopark)',
+    category: 'SOZIALES',
+    categoryTr: 'TOPLUMSAL',
+    image: 'https://images.unsplash.com/photo-1568886875985-ef8a500f8d17?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description:
+      '24. Dezember (Heiligabend), 13:00 – 16:00 Uhr: Kostenlose warme Suppe & Brot für Bedürftige, Obdachlose und Menschen in Not am Lindenplatz in Gießen (Parkplatz vor dem Turhan Markt). Ohne Anmeldung – jede*r ist herzlich willkommen!',
+    descriptionTr:
+      '24 Aralık (Heiligabend), 13:00 – 16:00: Lindenplatz Gießen’de (Turhan Markt önündeki otopark) ihtiyaç sahipleri ve evsizler için ücretsiz sıcak çorba ve ekmek dağıtımı. Kayıt gerekmez – herkes davetlidir!',
+    link: '/events/suppenverteilung-heiligabend-2026',
+  },
+  {
+    id: 'lebendiger-adventskalender-2026',
+    title: 'Lebendiger Adventskalender – Christlich-Muslimische Begegnung',
+    titleTr: 'Yaşayan Advent Takvimi – Hristiyan ve Müslüman Buluşması',
+    date: '2026-12-18T18:00:00',
+    location: 'Ev. Gemeindehaus Großen-Linden, Junkergasse 7',
+    locationTr: 'Ev. Gemeindehaus Großen-Linden, Junkergasse 7',
+    category: 'DIALOG',
+    categoryTr: 'DİYALOG',
+    image: 'https://images.unsplash.com/photo-1512155381554-31ea36a27426?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description:
+      'Begegnung und Kennenlernen zwischen Christ:innen und Muslim:innen im Ev. Gemeindehaus Großen-Linden (18:00 Uhr) bei warmen Getränken und Gebäck – gemeinsam mit der Ev. Kirchengemeinde Großen-Linden (ohne Anmeldung).',
+    descriptionTr:
+      'Ev. Gemeindehaus Großen-Linden’de (18:00) sıcak içecekler ve ikramlar eşliğinde Hristiyanlar ve Müslümanlar arasında buluşma ve tanışma – Ev. Kirchengemeinde Großen-Linden işbirliğiyle (kayıt gerekmez).',
+    link: '/events/lebendiger-adventskalender-2026',
+  },
+  {
+    id: 'weihnachtsaktion-film-pizza-2026',
+    title: 'Weihnachtsaktion: Film an. Pizza auf. Herz auf.',
+    titleTr: 'Noel Etkinliği: Film Başlasın. Pizza Açılsın. Kalpler Isınsın.',
+    date: '2026-12-19T17:00:00',
+    location: 'Kulturzentrum BVM e.V., Siemensstraße 18, 35394 Gießen',
+    locationTr: 'Kültür Merkezi BVM e.V., Siemensstraße 18, 35394 Gießen',
+    category: 'JUGEND',
+    categoryTr: 'GENÇLİK',
+    image: 'https://images.unsplash.com/photo-1593504049359-74330189a345?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description:
+      'Ein Abend voller Weihnachtszauber und Gemeinschaft: Die Jugendplattform BVM e.V. lädt Jugendliche herzlich zum gemeinsamen Pizza-Essen, Weihnachtsfilm-Schauen und liebevollen Geschenke-Verpacken für die Kinder einer lokalen Wohngruppe ein.',
+    descriptionTr:
+      'Noel büyüsü ve dayanışma dolu bir akşam: BVM e.V. Gençlik Platformu, gençleri yerel bir çocuk yuvasındaki çocuklar için hediye paketlemeye, pizza ve Noel filmi eşliğinde keyifli bir akşama davet ediyor.',
+    link: '/events/weihnachtsaktion-film-pizza-2026',
+  },
+  {
+    id: 'iss-mit-wetzlar-2026',
+    title: 'Iss mit! – Mahlzeit und Gemeinschaft in der Wetzlarer Tafel',
+    titleTr: "Birlikte Ye! (Iss mit!) – Wetzlarer Tafel'da Yemek ve Dayanışma",
+    date: '2026-12-31T12:00:00',
+    location: 'Wetzlarer Tafel „Mahlzeit“, Bahnhofstr. 7, 35576 Wetzlar',
+    locationTr: 'Wetzlarer Tafel „Mahlzeit“, Bahnhofstr. 7, 35576 Wetzlar',
+    category: 'SOZIALES',
+    categoryTr: 'TOPLUMSAL',
+    organizer: 'FeG Wetzlar, Tafel Wetzlar & BVM e.V.',
+    image: 'https://images.unsplash.com/photo-1675647699232-76b8f533b006?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description:
+      'Gemeinsam mit FeG Wetzlar und der Tafel Wetzlar: Warme Mahlzeit zu einem geringen Beitrag, Begegnung, gute Gespräche & Spielecke für Kinder in der Wetzlarer Tafel „Mahlzeit“ (Bahnhofstr. 7) – am 31.12.2026 (12:00–15:00 Uhr) sowie jeden letzten Samstag im Monat. Ohne Anmeldung!',
+    descriptionTr:
+      'FeG Wetzlar ve Tafel Wetzlar işbirliğiyle: Sembolik düşük bir katkı payıyla sıcak yemek, sohbet, çocuklar için oyun köşesi ve dayanışma (31.12.2026 ve her ayın son Cumartesi günü). Kayıt gerekmez!',
+    link: '/events/iss-mit-wetzlar-2026',
   },
 ];
 
@@ -271,7 +453,10 @@ function processFeeds(raw: AktuellesFeeds): AktuellesFeeds {
           : n.id === 'news-maedelsabend-acai-bowl-2026' &&
               (!rawImg || rawImg.includes('/assets/aistudio/'))
             ? ACAI_BOWL_COVER_URL
-            : normalizeAssetUrl(rawImg);
+            : n.id === 'news-kinder-cookie-day-2026' &&
+                (!rawImg || rawImg.includes('/assets/aistudio/'))
+              ? COOKIE_DAY_COVER_URL
+              : normalizeAssetUrl(rawImg);
 
       return {
         ...n,

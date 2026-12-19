@@ -17,7 +17,8 @@ import {
   ArrowRight,
   CheckCircle2,
   UserCheck,
-  Smile
+  Smile,
+  Mail
 } from 'lucide-react';
 import { Link } from 'react-router';
 import Navbar from '../components/Navbar';
@@ -391,9 +392,19 @@ export default function Jugend() {
                       <span>Werde Mentor:in oder bringe Dich in Ferienprogrammen ein</span>
                     </li>
                   </ul>
-                  <a href="#contact" className="btn-primary block text-center w-full py-4 text-sm mt-6">
-                    Jetzt Kontakt aufnehmen
+                  <a href="mailto:jugend@bvm-ev.de?subject=Anfrage%20Jugendplattform" className="btn-primary block text-center w-full py-4 text-sm mt-6">
+                    Direkt schreiben (jugend@bvm-ev.de)
                   </a>
+                  <p className="text-center text-xs text-slate-500">
+                    E-Mail:{' '}
+                    <a href="mailto:jugend@bvm-ev.de" className="font-bold text-brand-teal hover:underline inline-flex items-center gap-1">
+                      <Mail size={12} /> jugend@bvm-ev.de
+                    </a>
+                    {' '}· oder über das{' '}
+                    <a href="#contact" className="font-semibold text-brand-navy hover:text-brand-teal underline">
+                      Kontaktformular
+                    </a>
+                  </p>
                 </div>
               </div>
             </div>

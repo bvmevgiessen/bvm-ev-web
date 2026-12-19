@@ -3,6 +3,7 @@ import { Menu, X, ChevronDown, Mail, Scale } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router';
 import Logo from './Logo';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,6 +17,10 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname, location.hash]);
 
   const navLinks = [
     { name: 'Aktuelles', href: '/aktuelles' },
@@ -34,7 +39,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled || !isHome ? 'bg-white/90 backdrop-blur-md shadow-sm py-2' : 'bg-transparent py-4'}`}>
+    <nav className={`fixed w-full z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 ${isOpen ? 'bg-white shadow-md py-2' : scrolled || !isHome ? 'bg-white/90 backdrop-blur-md shadow-sm py-2' : 'bg-transparent py-4'}`}>
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         <Link to="/" className="flex items-center" aria-label="Zur Startseite von BVM e.V.">
           <Logo className="scale-90 origin-left" />
@@ -137,18 +142,23 @@ export default function Navbar() {
           >
             Mitmachen
           </Link>
+
+          <PWAInstallButton variant="desktop" />
         </div>
 
-        {/* Mobile Toggle */}
-        <button 
-          type="button"
-          aria-expanded={isOpen}
-          aria-label={isOpen ? "Menü schließen" : "Menü öffnen"}
-          className="md:hidden text-slate-900 p-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
-        </button>
+        {/* Mobile Actions & Toggle */}
+        <div className="flex md:hidden items-center gap-2">
+          <PWAInstallButton variant="mobile-bar" />
+          <button 
+            type="button"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Menü schließen" : "Menü öffnen"}
+            className="text-slate-900 p-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -158,70 +168,29 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-b border-slate-100 overflow-hidden"
+            className="md:hidden bg-white border-b border-slate-200 shadow-xl max-h-[calc(100dvh-4.25rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain"
           >
-            <div className="px-6 py-8 flex flex-col gap-6">
-              <div className="space-y-4">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Plattformen</p>
-                {platforms.map((p) => (
-                  <Link
-                    key={p.name}
-                    to={p.href}
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-between text-lg font-semibold text-slate-900 hover:text-brand-teal"
-                  >
-                    <span className="flex items-center gap-2">
-                      {p.isNew && <Scale size={18} className="text-brand-teal shrink-0" />}
-                      <span>{p.name}</span>
-                    </span>
-                    {p.isNew && (
-                      <span className="text-xs font-bold uppercase px-2 py-0.5 rounded bg-brand-teal/10 text-brand-teal">
-                        Fokus
-                      </span>
-                    )}
-                  </Link>
-                ))}
-              </div>
-              <div className="h-px bg-slate-100" />
-              {navLinks.map((link) => (
-                link.href.startsWith('#') ? (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="text-lg font-semibold text-slate-900 hover:text-brand-teal"
-                  >
-                    {link.name}
-                  </a>
-                ) : (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="text-lg font-semibold text-slate-900 hover:text-brand-teal"
-                  >
-                    {link.name}
-                  </Link>
-                )
-              ))}
-
-              <div className="flex flex-col gap-3 pt-2">
+            <div className="px-5 py-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] flex flex-col gap-3.5">
+              {/* Primary CTAs prominently visible right inside the menu */}
+              <div className="grid grid-cols-2 gap-2.5">
                 {isHome ? (
                   <a
                     href="#newsletter"
                     onClick={() => setIsOpen(false)}
-                    className="btn-secondary w-full text-center flex items-center justify-center gap-2"
+                    data-testid="newsletter-cta-mobile"
+                    className="w-full py-2.5 px-3 rounded-full bg-brand-orange text-white text-sm font-semibold text-center flex items-center justify-center gap-1.5 shadow-sm hover:bg-orange-600 active:scale-95 transition-all"
                   >
-                    <Mail size={18} />
+                    <Mail size={16} aria-hidden="true" />
                     <span>Newsletter</span>
                   </a>
                 ) : (
                   <Link
                     to="/#newsletter"
                     onClick={() => setIsOpen(false)}
-                    className="btn-secondary w-full text-center flex items-center justify-center gap-2"
+                    data-testid="newsletter-cta-mobile"
+                    className="w-full py-2.5 px-3 rounded-full bg-brand-orange text-white text-sm font-semibold text-center flex items-center justify-center gap-1.5 shadow-sm hover:bg-orange-600 active:scale-95 transition-all"
                   >
-                    <Mail size={18} />
+                    <Mail size={16} aria-hidden="true" />
                     <span>Newsletter</span>
                   </Link>
                 )}
@@ -229,11 +198,68 @@ export default function Navbar() {
                   to="/mitmachen"
                   onClick={() => setIsOpen(false)}
                   data-testid="mitmachen-cta-mobile"
-                  className="btn-primary w-full text-center"
+                  className="w-full py-2.5 px-3 rounded-full bg-brand-teal text-white text-sm font-semibold text-center flex items-center justify-center shadow-sm hover:bg-teal-700 active:scale-95 transition-all"
                 >
                   Mitmachen
                 </Link>
               </div>
+
+              <div className="h-px bg-slate-100" />
+
+              <div className="space-y-2">
+                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest px-1">Plattformen</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {platforms.map((p) => (
+                    <Link
+                      key={p.name}
+                      to={p.href}
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50/80 hover:bg-slate-100 text-sm font-semibold text-slate-900 hover:text-brand-teal transition-colors"
+                    >
+                      <span className="flex items-center gap-1.5 min-w-0">
+                        {p.isNew && <Scale size={15} className="text-brand-teal shrink-0" />}
+                        <span className="truncate">{p.name}</span>
+                      </span>
+                      {p.isNew && (
+                        <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-brand-teal/10 text-brand-teal shrink-0">
+                          Fokus
+                        </span>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="h-px bg-slate-100" />
+
+              <div className="grid grid-cols-2 gap-1.5">
+                {navLinks.map((link) => (
+                  link.href.startsWith('#') ? (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-900 hover:bg-slate-50 hover:text-brand-teal transition-colors"
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.name}
+                      to={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-900 hover:bg-slate-50 hover:text-brand-teal transition-colors"
+                    >
+                      {link.name}
+                    </Link>
+                  )
+                ))}
+              </div>
+
+              <PWAInstallButton
+                variant="mobile-menu"
+                onActionComplete={() => setIsOpen(false)}
+              />
             </div>
           </motion.div>
         )}

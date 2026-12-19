@@ -22,6 +22,13 @@ export interface BVMEvent {
   badgeTr?: string;
   requiresRegistration?: boolean;
   posterImage?: string;
+  organizer?: string;
+  externalInfoUrl?: string;
+  partnerLogos?: {
+    name: string;
+    logo: string;
+    url?: string;
+  }[];
   registrationBadge?: string;
   registrationBadgeTr?: string;
   noRegistrationTitle?: string;

@@ -21,7 +21,7 @@ import { Link } from 'react-router';
 import PuzzleBackground from '../components/PuzzleBackground';
 import ShareButtons from '../components/ShareButtons';
 
-const CONTACT_EMAIL = 'bvmevgiessen@gmail.com';
+const CONTACT_EMAIL = 'integration@bvm-ev.de';
 
 const services = [
   {

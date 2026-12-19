@@ -1,12 +1,30 @@
 [
   {
     "category": "news",
+    "title": "Unvergessliche 90er-Jahre Frauenparty im Kulturzentrum Wetzlar: Nostalgie, Karaoke & Genuss",
+    "summary": "Am Samstag, den 12. Dezember ab 17:00 Uhr feierten rund 40 Frauen im Kulturzentrum Wetzlar eine stimmungsvolle 90er-Jahre Frauenparty mit Karaoke, Quizrunden, Überraschungsgeschenken, nostalgischer Deko und einem großen hausgemachten Buffet.",
+    "date": "2026-12-12T17:00:00",
+    "image": "https://images.unsplash.com/photo-1642815030081-4ac25bc72618?q=80&w=2352&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "link": "/aktuelles#news-news-90er-frauenparty-wetzlar-2026",
+    "author": "BVM e.V. Wetzlar"
+  },
+  {
+    "category": "news",
     "title": "Gemütlicher Mädelsabend: »Make your own Açaí Bowl« voller Genuss & neuer Freundschaften",
     "summary": "Am Samstag, den 28. November ab 17:00 Uhr verbrachten junge Frauen im Kulturzentrum einen gemütlichen Mädelsabend mit selbst gestalteten Açaí Bowls, vielfältigen Toppings, schönen Gesprächen und neuen Bekanntschaften.",
     "date": "2026-11-28T17:00:00",
     "image": "https://images.unsplash.com/photo-1627308594190-a057cd4bfac8?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     "link": "/aktuelles#news-news-maedelsabend-acai-bowl-2026",
     "author": "BVM e.V. Jugend-Plattform"
+  },
+  {
+    "category": "news",
+    "title": "Cookie Day im Wochenend-Kulturkurs: Kinder backen ihre Lieblingskekse",
+    "summary": "Am Sonntag, den 1. November 2026 gestalteten Kinder im Rahmen unserer Wochenend-Kulturkurse beim fröhlichen »Cookie Day« ihre persönlichen Lieblingskekse im Kulturzentrum BVM e.V.",
+    "date": "2026-11-01T11:00:00",
+    "image": "https://images.unsplash.com/photo-1610558269197-70cfbad7c556?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "link": "/aktuelles#news-news-kinder-cookie-day-2026",
+    "author": "BVM e.V. Wochenend-Kulturkurse"
   },
   {
     "category": "news",
