@@ -49,8 +49,8 @@ export default function About() {
             </div>
             
             <div className="absolute -bottom-10 -right-10 bg-white p-8 rounded-3xl shadow-2xl z-20 hidden md:block border border-slate-100">
-              <div className="text-4xl font-extrabold text-brand-teal mb-1">2019</div>
-              <div className="text-slate-500 font-bold uppercase text-xs tracking-widest">Seit Gründung aktiv</div>
+              <div className="text-4xl font-extrabold tabular-nums text-brand-teal-text mb-1">2019</div>
+              <div className="text-slate-600 font-bold uppercase text-xs tracking-widest">Seit Gründung aktiv</div>
             </div>
             
             <div className="absolute -top-10 -left-10 w-40 h-40 bg-brand-orange/10 rounded-full -z-10 blur-2xl" />
@@ -63,7 +63,7 @@ export default function About() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-3xl md:text-5xl font-extrabold text-brand-navy mb-8">
-              Über <span className="text-brand-teal whitespace-nowrap">BVM e.V.</span>
+              Über <span className="text-brand-teal-text whitespace-nowrap">BVM e.V.</span>
             </h2>
             
             <p className="text-lg text-slate-600 mb-10 leading-relaxed">
@@ -73,11 +73,11 @@ export default function About() {
             <div className="space-y-8">
               <div id="vision" className="flex gap-6 scroll-mt-24">
                 <div className="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center shrink-0">
-                  <Target className="text-brand-teal" size={28} />
+                  <Target className="text-brand-teal-text" size={28} />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-brand-navy mb-2">Unsere Vision</h3>
-                  <p className="text-slate-500 leading-relaxed text-sm md:text-base">
+                  <p className="text-slate-600 leading-relaxed text-sm md:text-base">
                     Eine inklusive Gesellschaft in Mittelhessen, in der kulturelle Vielfalt als Gewinn betrachtet wird.
                   </p>
                 </div>
@@ -85,11 +85,11 @@ export default function About() {
 
               <div className="flex gap-6">
                 <div className="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center shrink-0">
-                  <Eye className="text-brand-orange" size={28} />
+                  <Eye className="text-brand-orange-text" size={28} />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-brand-navy mb-2">Unsere Mission</h3>
-                  <p className="text-slate-500 leading-relaxed text-sm md:text-base">
+                  <p className="text-slate-600 leading-relaxed text-sm md:text-base">
                     Brücken zwischen Menschen unterschiedlicher Herkunft bauen und Vorurteile durch Begegnung abbauen.
                   </p>
                 </div>
@@ -99,13 +99,13 @@ export default function About() {
         </div>
 
         {/* Community Activities */}
-        <div className="bg-slate-900 rounded-[3rem] p-12 md:p-20 text-white relative overflow-hidden">
+        <div className="bg-slate-900 rounded-[3rem] p-12 md:p-20 text-white relative overflow-hidden" data-surface="dark">
           <div className="absolute top-0 right-0 w-64 h-64 bg-brand-teal/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
           
           <div className="relative z-10">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Gemeinschaft erleben</h2>
-              <p className="text-slate-400 max-w-xl mx-auto">Das soziale Gefüge unseres Vereins wird durch vielfältige Aktivitäten gestärkt.</p>
+              <p className="text-slate-300 max-w-xl mx-auto">Das soziale Gefüge unseres Vereins wird durch vielfältige Aktivitäten gestärkt.</p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
@@ -121,8 +121,8 @@ export default function About() {
                   <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${activity.color}`}>
                     {activity.icon}
                   </div>
-                  <h3 className="text-xl font-bold mb-4 group-hover:text-brand-teal transition-colors">{activity.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{activity.description}</p>
+                  <h3 className="text-xl font-bold mb-4 group-hover:text-teal-300 transition-colors">{activity.title}</h3>
+                  <p className="text-slate-300 text-sm leading-relaxed">{activity.description}</p>
                 </motion.div>
               ))}
             </div>

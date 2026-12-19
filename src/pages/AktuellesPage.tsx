@@ -36,7 +36,7 @@ function UpdatedBadge({ iso, testid }: { iso?: string; testid?: string }) {
   return (
     <span
       data-testid={testid}
-      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-[11px] text-slate-500"
+      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 font-sans tabular-nums text-[11px] text-slate-600"
     >
       <RefreshCw size={11} /> Letzte Aktualisierung: {formatDate(iso)}
     </span>
@@ -89,6 +89,7 @@ export default function AktuellesPage() {
       <section
         className="relative overflow-hidden pt-[72px] text-white"
         style={{ backgroundColor: NAVY }}
+        data-surface="dark"
         data-testid="aktuelles-hero"
       >
         <div
@@ -105,8 +106,8 @@ export default function AktuellesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] backdrop-blur">
-                <Sparkles size={14} className="text-brand-orange" /> BVM e.V.
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-sans text-[11px] uppercase tracking-[0.2em] backdrop-blur">
+                <Sparkles size={14} className="text-orange-300" /> BVM e.V.
               </div>
               <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
                 Aktuelles aus dem Verein
@@ -146,7 +147,7 @@ export default function AktuellesPage() {
                 >
                   <c.icon size={34} className="text-white" />
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-white/70">Aktuelles</p>
+                    <p className="font-sans text-[10px] uppercase tracking-widest text-white/85">Aktuelles</p>
                     <p className="text-2xl font-extrabold text-white">{c.label}</p>
                   </div>
                   <div className="h-1.5 w-12 rounded-full bg-white/40" />
@@ -161,13 +162,13 @@ export default function AktuellesPage() {
       <section id="news" className="scroll-mt-20 border-b border-slate-200 py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-10 flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-brand-teal/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand-teal">
+            <div className="inline-flex items-center gap-2 rounded-full bg-brand-teal/10 px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal-text">
               <Newspaper size={13} /> Vereins-News
             </div>
             <UpdatedBadge iso={feeds.lastUpdated?.news} testid="news-updated" />
           </div>
           <h2 className="mb-8 text-3xl font-extrabold tracking-tight text-brand-navy md:text-4xl">
-            News des Vereins <span className="text-slate-400">– Rückblick & Vorschau</span>
+            News des Vereins <span className="text-slate-600">– Rückblick & Vorschau</span>
           </h2>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -198,7 +199,7 @@ export default function AktuellesPage() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/50 to-transparent" />
                       <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
-                        <span className={`rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest ${n.category === 'Vorschau' ? 'bg-brand-orange text-white' : 'bg-white/95 text-brand-teal'}`}>
+                        <span className={`rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest ${n.category === 'Vorschau' ? 'bg-brand-orange-text text-white' : 'bg-white/95 text-brand-teal-text'}`}>
                           {n.category}
                         </span>
                         {n.ticketLink && (
@@ -228,11 +229,11 @@ export default function AktuellesPage() {
                       </div>
                     </div>
                     <div className="flex flex-1 flex-col p-6">
-                      <time className="font-mono text-[11px] uppercase tracking-wide text-slate-400">{formatDate(n.date)}</time>
+                      <time className="font-sans tabular-nums text-[11px] font-medium uppercase tracking-wide text-slate-600">{formatDate(n.date)}</time>
                       <h3 className="mt-1 text-xl font-extrabold leading-snug text-brand-navy">{n.title}</h3>
                       {n.location && (
-                        <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500">
-                          <MapPin size={12} className="text-brand-teal" /> {n.location}
+                        <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-600">
+                          <MapPin size={12} className="text-brand-teal-text" /> {n.location}
                         </p>
                       )}
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">{n.shortText}</p>
@@ -280,14 +281,14 @@ export default function AktuellesPage() {
       <section id="events" className="scroll-mt-20 border-b border-slate-200 bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-10 flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-brand-orange/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand-orange">
+            <div className="inline-flex items-center gap-2 rounded-full bg-brand-orange/10 px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-brand-orange-text">
               <CalendarDays size={13} /> Aktuelle Events
             </div>
             <UpdatedBadge iso={feeds.lastUpdated?.events} testid="events-updated" />
           </div>
           <div className="mb-8 flex items-end justify-between">
             <h2 className="text-3xl font-extrabold tracking-tight text-brand-navy md:text-4xl">Veranstaltungen</h2>
-            <Link to="/events" className="hidden items-center gap-1.5 text-sm font-bold text-brand-teal hover:gap-2.5 sm:inline-flex">
+            <Link to="/events" className="hidden items-center gap-1.5 text-sm font-bold text-brand-teal-text hover:gap-2.5 sm:inline-flex">
               Alle Events <ArrowUpRight size={15} />
             </Link>
           </div>
@@ -318,20 +319,20 @@ export default function AktuellesPage() {
                           }
                         }}
                       />
-                      <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-brand-orange shadow-sm">
+                      <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-brand-orange-text shadow-sm">
                         {e.category}
                       </span>
                       {/* Countdown Badge: noch X Tage */}
                       <EventCountdownBadge date={e.date} className="absolute right-4 top-4" />
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <time className="font-mono text-[11px] uppercase tracking-wide text-slate-400">{formatDate(e.date)}</time>
-                      <h3 className="mt-1 text-lg font-extrabold leading-snug text-brand-navy group-hover:text-brand-teal transition-colors">{e.title}</h3>
-                      <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500">
-                        <MapPin size={12} className="text-brand-teal" /> {e.location}
+                      <time className="font-sans tabular-nums text-[11px] font-medium uppercase tracking-wide text-slate-600">{formatDate(e.date)}</time>
+                      <h3 className="mt-1 text-lg font-extrabold leading-snug text-brand-navy group-hover:text-brand-teal-text transition-colors">{e.title}</h3>
+                      <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-600">
+                        <MapPin size={12} className="text-brand-teal-text" /> {e.location}
                       </p>
                       <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">{e.description}</p>
-                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-brand-teal group-hover:gap-2.5 transition-all">
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-brand-teal-text group-hover:gap-2.5 transition-all">
                         Details <ArrowRight size={14} />
                       </span>
                     </div>
@@ -347,7 +348,7 @@ export default function AktuellesPage() {
       <section id="blogs" className="scroll-mt-20 py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-10 flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-600">
+            <div className="inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-700">
               <BookOpen size={13} /> Aktuelle Blogbeiträge
             </div>
             <UpdatedBadge iso={feeds.lastUpdated?.blogs} testid="blogs-updated" />
@@ -389,11 +390,11 @@ export default function AktuellesPage() {
                         </span>
                       </div>
                       <div className="flex flex-1 flex-col p-5">
-                        <time className="font-mono text-[11px] uppercase tracking-wide text-slate-400">{formatDate(b.date)}</time>
+                        <time className="font-sans tabular-nums text-[11px] font-medium uppercase tracking-wide text-slate-600">{formatDate(b.date)}</time>
                         <h3 className="mt-1 text-lg font-extrabold leading-snug text-brand-navy">{b.title}</h3>
-                        <p className="mt-1 text-xs text-slate-500">von {b.author}</p>
+                        <p className="mt-1 text-xs text-slate-600">von {b.author}</p>
                         <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">{b.excerpt}</p>
-                        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-brand-teal">
+                        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-brand-teal-text">
                           Weiterlesen <ArrowRight size={14} />
                         </span>
                       </div>
@@ -425,7 +426,7 @@ export default function AktuellesPage() {
               className="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl"
             >
               {/* Modal Header */}
-              <div className="relative bg-brand-navy p-6 pb-5 text-white">
+              <div className="relative bg-brand-navy p-6 pb-5 text-white" data-surface="dark">
                 <button
                   type="button"
                   data-testid="news-modal-close"
@@ -440,7 +441,7 @@ export default function AktuellesPage() {
                     <span className="rounded-full bg-brand-teal px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
                       {openNews.category}
                     </span>
-                    <time className="font-mono text-[11px] uppercase tracking-wide text-white/70">
+                    <time className="font-sans tabular-nums text-[11px] uppercase tracking-wide text-slate-200">
                       {formatDate(openNews.date)}
                     </time>
                   </div>
@@ -474,7 +475,7 @@ export default function AktuellesPage() {
                           <Film size={22} />
                         </div>
                         <div>
-                          <span className="font-mono text-[11px] font-black uppercase tracking-wider text-amber-700">
+                          <span className="font-sans text-[11px] font-black uppercase tracking-wider text-amber-800">
                             Kino-Screening & Live-Q&A
                           </span>
                           <h4 className="text-lg font-extrabold text-brand-navy">
@@ -500,10 +501,10 @@ export default function AktuellesPage() {
                         <div className="flex items-start gap-2.5 rounded-xl bg-white/90 p-3 border border-amber-100">
                           <Calendar size={16} className="mt-0.5 text-amber-600 shrink-0" />
                           <div>
-                            <span className="block text-[11px] font-bold uppercase text-slate-400">Datum & Einlass</span>
+                            <span className="block text-[11px] font-bold uppercase text-slate-600">Datum & Einlass</span>
                             <span className="font-semibold text-brand-navy">{openNews.eventDetails.dateFormatted}</span>
                             {openNews.eventDetails.doorsOpen && (
-                              <span className="text-xs text-slate-500 block">Einlass ab {openNews.eventDetails.doorsOpen}</span>
+                              <span className="text-xs text-slate-600 block">Einlass ab {openNews.eventDetails.doorsOpen}</span>
                             )}
                           </div>
                         </div>
@@ -511,12 +512,12 @@ export default function AktuellesPage() {
 
                       {openNews.eventDetails?.time && (
                         <div className="flex items-start gap-2.5 rounded-xl bg-white/90 p-3 border border-amber-100">
-                          <Clock size={16} className="mt-0.5 text-amber-600 shrink-0" />
+                          <Clock size={16} className="mt-0.5 text-amber-700 shrink-0" />
                           <div>
-                            <span className="block text-[11px] font-bold uppercase text-slate-400">Uhrzeit & Ablauf</span>
+                            <span className="block text-[11px] font-bold uppercase text-slate-600">Uhrzeit & Ablauf</span>
                             <span className="font-semibold text-brand-navy">{openNews.eventDetails.time}</span>
                             {openNews.eventDetails.runtime && (
-                              <span className="text-xs text-slate-500 block">{openNews.eventDetails.runtime}</span>
+                              <span className="text-xs text-slate-600 block">{openNews.eventDetails.runtime}</span>
                             )}
                           </div>
                         </div>
@@ -524,23 +525,23 @@ export default function AktuellesPage() {
 
                       {openNews.eventDetails?.address && (
                         <div className="flex items-start gap-2.5 rounded-xl bg-white/90 p-3 border border-amber-100">
-                          <MapPin size={16} className="mt-0.5 text-amber-600 shrink-0" />
+                          <MapPin size={16} className="mt-0.5 text-amber-700 shrink-0" />
                           <div>
-                            <span className="block text-[11px] font-bold uppercase text-slate-400">Veranstaltungsort</span>
+                            <span className="block text-[11px] font-bold uppercase text-slate-600">Veranstaltungsort</span>
                             <span className="font-semibold text-brand-navy">{openNews.eventDetails.venue}</span>
-                            <span className="text-xs text-slate-500 block">{openNews.eventDetails.address}</span>
+                            <span className="text-xs text-slate-600 block">{openNews.eventDetails.address}</span>
                           </div>
                         </div>
                       )}
 
                       {openNews.eventDetails?.language && (
                         <div className="flex items-start gap-2.5 rounded-xl bg-white/90 p-3 border border-amber-100">
-                          <Info size={16} className="mt-0.5 text-amber-600 shrink-0" />
+                          <Info size={16} className="mt-0.5 text-amber-700 shrink-0" />
                           <div>
-                            <span className="block text-[11px] font-bold uppercase text-slate-400">Sprache & Untertitel</span>
+                            <span className="block text-[11px] font-bold uppercase text-slate-600">Sprache & Untertitel</span>
                             <span className="font-semibold text-brand-navy">{openNews.eventDetails.language}</span>
                             {openNews.eventDetails.subtitles && (
-                              <span className="text-xs text-slate-500 block">{openNews.eventDetails.subtitles}</span>
+                              <span className="text-xs text-slate-600 block">{openNews.eventDetails.subtitles}</span>
                             )}
                           </div>
                         </div>
@@ -564,7 +565,7 @@ export default function AktuellesPage() {
                       <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-teal text-white shadow-sm">
                         <Sparkles size={15} />
                       </div>
-                      <h4 className="font-mono text-xs font-black uppercase tracking-wider text-brand-navy">
+                      <h4 className="font-display text-xs font-black uppercase tracking-wider text-brand-navy">
                         {openNews.customSectionTitle || 'Verbindung zu unserem Verein'}
                       </h4>
                     </div>
@@ -578,7 +579,7 @@ export default function AktuellesPage() {
 
                 {openNews.highlights.length > 0 && (
                   <div className="rounded-2xl bg-slate-50 border border-slate-200/70 p-5">
-                    <h4 className="mb-3 font-mono text-[11px] font-bold uppercase tracking-widest text-brand-navy">
+                    <h4 className="mb-3 font-display text-[11px] font-bold uppercase tracking-widest text-brand-navy">
                       Wichtige Ergebnisse & Kernpunkte
                     </h4>
                     <ul className="space-y-2.5">
@@ -594,15 +595,15 @@ export default function AktuellesPage() {
 
                 {openNews.speech && (
                   <div className="rounded-2xl border-l-4 border-brand-teal bg-brand-teal/5 p-5">
-                    <Quote size={20} className="text-brand-teal" />
+                    <Quote size={20} className="text-brand-teal-text" />
                     <p className="mt-2 text-sm italic leading-relaxed text-slate-700">{openNews.speech}</p>
                   </div>
                 )}
 
                 {openNews.persons.length > 0 && (
                   <div>
-                    <p className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-brand-navy">
-                      <Users size={14} className="text-brand-teal" />{' '}
+                    <p className="mb-3 inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-widest text-brand-navy">
+                      <Users size={14} className="text-brand-teal-text" />{' '}
                       {openNews.id.includes('gazelle')
                         ? 'Gäste & Mitwirkende des Abends'
                         : 'Delegation des BVM e.V.'}
@@ -611,7 +612,7 @@ export default function AktuellesPage() {
                       {openNews.persons.map((p) => (
                         <div key={p.name} className="rounded-xl border border-slate-100 bg-slate-50 p-3">
                           <p className="text-sm font-bold text-brand-navy">{p.name}</p>
-                          <p className="text-xs text-slate-500">{p.role}</p>
+                          <p className="text-xs text-slate-600">{p.role}</p>
                         </div>
                       ))}
                     </div>

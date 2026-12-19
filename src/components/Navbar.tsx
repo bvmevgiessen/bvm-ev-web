@@ -52,7 +52,7 @@ export default function Navbar() {
               type="button"
               aria-expanded={showPlatforms}
               aria-haspopup="true"
-              className="flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-brand-teal transition-colors py-2 cursor-pointer focus:outline-none focus:text-brand-teal"
+              className="flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-brand-teal-text transition-colors py-2 cursor-pointer focus-visible:text-brand-teal-text rounded-md"
               onMouseEnter={() => setShowPlatforms(true)}
               onMouseLeave={() => setShowPlatforms(false)}
               onClick={() => setShowPlatforms(!showPlatforms)}
@@ -75,16 +75,16 @@ export default function Navbar() {
                       to={p.href}
                       className={`flex items-center justify-between px-5 py-2.5 text-sm hover:bg-slate-50 transition-colors font-medium ${
                         p.isNew
-                          ? 'text-brand-navy font-bold hover:text-brand-teal' 
-                          : 'text-slate-600 hover:text-brand-teal'
+                          ? 'text-brand-navy font-bold hover:text-brand-teal-text' 
+                          : 'text-slate-700 hover:text-brand-teal-text'
                       }`}
                     >
                       <span className="flex items-center gap-2">
-                        {p.isNew && <Scale size={14} className="text-brand-teal shrink-0" />}
+                        {p.isNew && <Scale size={14} className="text-brand-teal-text shrink-0" />}
                         <span>{p.name}</span>
                       </span>
                       {p.isNew && (
-                        <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-brand-teal/10 text-brand-teal">
+                        <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-brand-teal/10 text-brand-teal-text">
                           Fokus
                         </span>
                       )}
@@ -100,7 +100,7 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-semibold text-slate-600 hover:text-brand-teal transition-colors py-2 whitespace-nowrap"
+                className="text-sm font-semibold text-slate-600 hover:text-brand-teal-text transition-colors py-2 whitespace-nowrap rounded-md"
               >
                 {link.name}
               </a>
@@ -108,7 +108,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 to={link.href}
-                className="text-sm font-semibold text-slate-600 hover:text-brand-teal transition-colors py-2 whitespace-nowrap"
+                className="text-sm font-semibold text-slate-600 hover:text-brand-teal-text transition-colors py-2 whitespace-nowrap rounded-md"
               >
                 {link.name}
               </Link>
@@ -207,21 +207,21 @@ export default function Navbar() {
               <div className="h-px bg-slate-100" />
 
               <div className="space-y-2">
-                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest px-1">Plattformen</p>
+                <p className="text-[11px] font-bold text-slate-600 uppercase tracking-widest px-1">Plattformen</p>
                 <div className="grid grid-cols-2 gap-2">
                   {platforms.map((p) => (
                     <Link
                       key={p.name}
                       to={p.href}
                       onClick={() => setIsOpen(false)}
-                      className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50/80 hover:bg-slate-100 text-sm font-semibold text-slate-900 hover:text-brand-teal transition-colors"
+                      className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50/80 hover:bg-slate-100 text-sm font-semibold text-slate-900 hover:text-brand-teal-text transition-colors"
                     >
                       <span className="flex items-center gap-1.5 min-w-0">
-                        {p.isNew && <Scale size={15} className="text-brand-teal shrink-0" />}
+                        {p.isNew && <Scale size={15} className="text-brand-teal-text shrink-0" />}
                         <span className="truncate">{p.name}</span>
                       </span>
                       {p.isNew && (
-                        <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-brand-teal/10 text-brand-teal shrink-0">
+                        <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-brand-teal/10 text-brand-teal-text shrink-0">
                           Fokus
                         </span>
                       )}
@@ -239,7 +239,7 @@ export default function Navbar() {
                       key={link.name}
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-900 hover:bg-slate-50 hover:text-brand-teal transition-colors"
+                      className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-900 hover:bg-slate-50 hover:text-brand-teal-text transition-colors"
                     >
                       {link.name}
                     </a>
@@ -248,7 +248,7 @@ export default function Navbar() {
                       key={link.name}
                       to={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-900 hover:bg-slate-50 hover:text-brand-teal transition-colors"
+                      className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-900 hover:bg-slate-50 hover:text-brand-teal-text transition-colors"
                     >
                       {link.name}
                     </Link>

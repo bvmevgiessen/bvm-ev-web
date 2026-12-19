@@ -21,20 +21,20 @@ export default function Blog() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-brand-teal/10 rounded-full text-brand-teal text-xs font-black uppercase tracking-[0.2em] mb-6"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-brand-teal/10 rounded-full text-brand-teal-text text-xs font-black uppercase tracking-[0.2em] mb-6"
             >
               <Tag size={14} /> Latest Updates
             </motion.div>
             <h2 className="text-4xl md:text-6xl font-extrabold text-brand-navy mb-6 leading-tight">
-              Neueste Beiträge von unseren <span className="text-brand-teal">Partnern</span>
+              Neueste Beiträge von unseren <span className="text-brand-teal-text">Partnern</span>
             </h2>
-            <p className="text-slate-500 text-lg md:text-xl leading-relaxed">
+            <p className="text-slate-600 text-lg md:text-xl leading-relaxed">
               Live aus den Newsrooms unserer Partner – täglich automatisch aktualisiert.
             </p>
           </div>
           <Link
             to="/blog"
-            className="group flex items-center gap-3 font-black text-brand-navy hover:text-brand-teal transition-all text-lg"
+            className="group flex items-center gap-3 font-black text-brand-navy hover:text-brand-teal-text transition-all text-lg"
           >
             Alle Beiträge
             <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-brand-teal group-hover:text-white transition-all">
@@ -69,7 +69,7 @@ export default function Blog() {
 
                   {/* Category Badge */}
                   <div className="absolute top-4 right-4">
-                    <span className="inline-flex items-center px-4 py-2 bg-white/95 backdrop-blur-sm text-brand-teal text-xs font-black uppercase tracking-[0.15em] rounded-full border border-white/50">
+                    <span className="inline-flex items-center px-4 py-2 bg-white/95 backdrop-blur-sm text-brand-teal-text text-xs font-black uppercase tracking-[0.15em] rounded-full border border-white/50">
                       {blog.category}
                     </span>
                   </div>
@@ -79,9 +79,9 @@ export default function Blog() {
               {/* Content Container */}
               <div className="p-8 flex-1 flex flex-col">
                 {/* Meta Information */}
-                <div className="flex flex-wrap gap-4 mb-4 text-slate-500 text-sm">
+                <div className="flex flex-wrap gap-4 mb-4 text-slate-600 text-sm">
                   <div className="flex items-center gap-1.5">
-                    <Calendar size={14} className="text-brand-teal" />
+                    <Calendar size={14} className="text-brand-teal-text" />
                     <span>
                       {new Date(blog.date).toLocaleDateString('de-DE', {
                         day: '2-digit',
@@ -91,13 +91,13 @@ export default function Blog() {
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <User size={14} className="text-brand-teal" />
+                    <User size={14} className="text-brand-teal-text" />
                     <span className="font-medium">{blog.author}</span>
                   </div>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-extrabold text-brand-navy mb-3 leading-tight line-clamp-2 group-hover:text-brand-teal transition-colors">
+                <h3 className="text-xl font-extrabold text-brand-navy mb-3 leading-tight line-clamp-2 group-hover:text-brand-teal-text transition-colors">
                   <a href={blog.link} target="_blank" rel="noopener noreferrer">
                     {blog.title}
                   </a>
@@ -125,7 +125,7 @@ export default function Blog() {
                   href={blog.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-brand-teal font-black group/link hover:gap-3 transition-all mt-auto"
+                  className="inline-flex items-center gap-2 text-brand-teal-text font-black group/link hover:gap-3 transition-all mt-auto"
                 >
                   Mehr lesen
                   <ExternalLink size={14} className="group-hover/link:translate-x-1 transition-transform" />

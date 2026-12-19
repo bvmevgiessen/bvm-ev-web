@@ -247,15 +247,15 @@ export default function HomeAktuellesHeader() {
         <div className="absolute top-1/2 -right-32 w-96 h-96 bg-brand-orange rounded-full blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 lg:py-12" data-surface="dark">
         {/* Top-Bar: Badge & Steuerung */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-mono font-semibold uppercase tracking-wider text-teal-300 border border-white/10 backdrop-blur-sm">
-              <Sparkles size={13} className="text-teal-400" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-sans font-semibold uppercase tracking-wider text-teal-200 border border-white/15 backdrop-blur-sm">
+              <Sparkles size={13} className="text-teal-300" />
               Aktuelles Live-Ticker
             </span>
-            <span className="text-xs text-slate-400 hidden sm:inline-block">
+            <span className="text-xs text-slate-300 hidden sm:inline-block">
               Letzte Aktualisierung: <span className="text-slate-200 font-medium">{lastUpdatedString}</span>
             </span>
           </div>
@@ -363,7 +363,7 @@ export default function HomeAktuellesHeader() {
               <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-slate-900/90">
                 <div>
                   {/* Metadaten: Kategorie, Datum, Autor */}
-                  <div className="hidden lg:flex items-center gap-3 text-xs text-slate-400 mb-3 font-mono">
+                  <div className="hidden lg:flex items-center gap-3 text-xs text-slate-300 mb-3 font-sans tabular-nums">
                     <span className={`font-bold uppercase tracking-wider ${categoryConfig.accentColor}`}>
                       {categoryConfig.label}
                     </span>
@@ -382,8 +382,8 @@ export default function HomeAktuellesHeader() {
                     )}
                   </div>
 
-                  {/* Titel */}
-                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-snug line-clamp-2 hover:text-teal-300 transition-colors">
+                  {/* Titel (bewusst als <p> statt <h3>, damit die Hero-H1 die erste Überschrift auf der Startseite bleibt) */}
+                  <p className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-snug line-clamp-2 hover:text-teal-300 transition-colors">
                     {activeItem.link.startsWith('http') ? (
                       <a
                         href={activeItem.link}
@@ -392,12 +392,12 @@ export default function HomeAktuellesHeader() {
                         className="hover:underline flex items-center gap-2"
                       >
                         <span>{activeItem.title}</span>
-                        <ExternalLink size={18} className="shrink-0 text-slate-400" />
+                        <ExternalLink size={18} className="shrink-0 text-slate-300" />
                       </a>
                     ) : (
                       <Link to={activeItem.link}>{activeItem.title}</Link>
                     )}
-                  </h3>
+                  </p>
 
                   {/* Kurztext (max. 2–3 Zeilen wie gewünscht) */}
                   <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed line-clamp-3">
@@ -505,11 +505,11 @@ export default function HomeAktuellesHeader() {
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-teal-400 uppercase tracking-wide">
+                  <div className="flex items-center gap-1.5 text-[11px] font-sans tabular-nums text-teal-300 uppercase tracking-wide">
                     <CatIcon size={11} />
                     <span>{item.category}</span>
-                    <span className="text-slate-500">•</span>
-                    <span className="text-slate-400">{formatDate(item.date)}</span>
+                    <span className="text-slate-400">•</span>
+                    <span className="text-slate-300">{formatDate(item.date)}</span>
                   </div>
                   <div className="text-xs font-bold text-white truncate mt-0.5">{item.title}</div>
                 </div>

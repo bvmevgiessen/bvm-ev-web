@@ -25,8 +25,8 @@ export default function Impact() {
       value: 100,
       suffix: '+',
       description: 'Das lebendige Herzstück unseres Vereins in der Region.',
-      icon: <Heart className="text-brand-teal" size={24} fill="currentColor" />,
-      color: 'text-brand-teal',
+      icon: <Heart className="text-brand-teal-text" size={24} fill="currentColor" />,
+      color: 'text-brand-teal-text',
     },
     {
       label: 'Lokale Ankerpunkte',
@@ -39,15 +39,15 @@ export default function Impact() {
       label: 'Fachplattformen',
       value: 3,
       description: 'Gezielte Förderung in den Bereichen Jugend, Dialog und Integration.',
-      icon: <LayoutGrid className="text-brand-orange" size={24} />,
-      color: 'text-brand-orange',
+      icon: <LayoutGrid className="text-brand-orange-text" size={24} />,
+      color: 'text-brand-orange-text',
     },
     {
       label: 'Jahre Brückenbau',
       value: 7,
       description: 'Seit unserer Gründung im Jahr 2019 ein verlässlicher Partner für Integration.',
-      icon: <Calendar className="text-brand-teal" size={24} />,
-      color: 'text-brand-teal',
+      icon: <Calendar className="text-brand-teal-text" size={24} />,
+      color: 'text-brand-teal-text',
     },
   ];
 
@@ -96,7 +96,7 @@ export default function Impact() {
             viewport={{ once: true }}
             className="text-3xl md:text-5xl font-extrabold text-brand-navy mb-6"
           >
-            Gemeinsam Zeichen setzen: <span className="text-brand-teal">BVM in Zahlen</span>
+            Gemeinsam Zeichen setzen: <span className="text-brand-teal-text">BVM in Zahlen</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -123,24 +123,24 @@ export default function Impact() {
               <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto mb-6">
                 {stat.icon}
               </div>
-              <div className={`text-4xl font-extrabold ${stat.color} mb-2`}>
+              <div className={`text-4xl font-extrabold tabular-nums ${stat.color} mb-2`}>
                 <Counter value={stat.value} suffix={stat.suffix} />
               </div>
               <div className="text-sm font-bold text-brand-navy uppercase tracking-widest mb-3">{stat.label}</div>
-              <p className="text-slate-500 text-xs leading-relaxed max-w-[180px] mx-auto">{stat.description}</p>
+              <p className="text-slate-600 text-xs leading-relaxed max-w-[180px] mx-auto">{stat.description}</p>
             </motion.div>
           ))}
         </div>
 
         <div className="text-center mb-16">
-          <motion.h3
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-2xl md:text-4xl font-extrabold text-brand-navy mb-4"
           >
-            Unsere drei <span className="text-brand-teal">Kernplattformen</span>
-          </motion.h3>
+            Unsere drei <span className="text-brand-teal-text">Kernplattformen</span>
+          </motion.h2>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
@@ -175,7 +175,7 @@ export default function Impact() {
                   <h3 className="text-2xl font-extrabold text-brand-navy leading-tight">
                     {platform.title}
                   </h3>
-                  <p className="text-brand-teal font-bold text-sm uppercase tracking-wider">{platform.subtitle}</p>
+                  <p className="text-brand-teal-text font-bold text-sm uppercase tracking-wider">{platform.subtitle}</p>
                 </div>
               </div>
               
@@ -185,7 +185,7 @@ export default function Impact() {
 
               <div className="space-y-3 mb-10">
                 {platform.features.map((feature) => (
-                  <div key={feature} className="flex items-center gap-3 text-sm font-medium text-slate-500">
+                  <div key={feature} className="flex items-center gap-3 text-sm font-medium text-slate-600">
                     <div className={`w-1.5 h-1.5 rounded-full ${platform.accent}`} />
                     {feature}
                   </div>
@@ -205,4 +205,3 @@ export default function Impact() {
     </section>
   );
 }
-
