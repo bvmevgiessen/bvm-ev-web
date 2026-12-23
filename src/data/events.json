@@ -1002,5 +1002,38 @@
       "Tarihler: 31.12.2026 (12:00 – 15:00) ve her ayın son Cumartesi günü (ör. 30.01.2027, 14:00 – 16:00)"
     ],
     "fuerWenTr": "Wetzlar ve çevresindeki tüm vatandaşlar, aileler, çocuklar ve alışveriş sırasında uğrayıp birlikte yemek yemek isteyen herkes davetlidir (kayıt gerekmez)."
+  },
+  {
+    "id": "sprachcafe-januar-2027",
+    "title": "Sprachcafé – Thema: Termin wahrnehmen",
+    "category": "SOZIALES",
+    "stream": "Community Days",
+    "date": "2027-01-09T14:00:00",
+    "location": "Bahnhofstr. 22, 35576 Wetzlar",
+    "image": "/assets/aistudio/WhatsApp_Image_2026-12-22_at_21.10.07_49e30048.jpeg",
+    "posterImage": "/assets/aistudio/WhatsApp_Image_2026-12-22_at_21.10.07_49e30048.jpeg",
+    "badge": "Anmeldung erforderlich",
+    "requiresRegistration": true,
+    "description": "Gemeinsam Deutsch sprechen, lernen und sich austauschen!\n\nUnser Thema am Samstag, den 9. Januar 2027 (14:00 – 16:00 Uhr): »Termin wahrnehmen«. In entspannter und gemütlicher Atmosphäre üben wir alltagsnahes Deutsch rund um das Vereinbaren, Verschieben und Wahrnehmen von Terminen.\n\nIhr könnt gerne Tee, Kaffee, Kuchen oder andere Kleinigkeiten mitbringen. Für Tee, Kaffee, Getränke und kleine Snacks ist aber auch hier vor Ort gesorgt. Eine vorherige Anmeldung ist erforderlich – wir freuen uns auf einen schönen und gemütlichen Nachmittag mit euch!",
+    "wasErwartetSie": [
+      "Gemeinsam Deutsch sprechen, lernen und sich austauschen – Thema: »Termin wahrnehmen«",
+      "Samstag, 9. Januar 2027 von 14:00 bis 16:00 Uhr · Bahnhofstr. 22, 35576 Wetzlar",
+      "Tee, Kaffee, Getränke und kleine Snacks vor Ort (Mitbringen von Kuchen oder Kleinigkeiten ist gerne möglich)",
+      "Offene, herzliche Atmosphäre (Anmeldung erforderlich)"
+    ],
+    "fuerWen": "Frauen und Männer aller Altersgruppen und Herkunft, die gemeinsam Deutsch üben, sich austauschen und einen gemütlichen Nachmittag verbringen möchten (Anmeldung erforderlich).",
+    "titleTr": "Dil Kafesi (Sprachcafé) – Konu: Randevuya Gitmek",
+    "categoryTr": "TOPLUMSAL",
+    "streamTr": "Topluluk Günleri & Buluşmalar",
+    "locationTr": "Bahnhofstr. 22, 35576 Wetzlar",
+    "badgeTr": "Kayıt Gerekli",
+    "descriptionTr": "Birlikte Almanca konuşmak, öğrenmek ve sohbet etmek için buluşuyoruz!\n\n9 Ocak 2027 Cumartesi günü (14:00 – 16:00 arası) konumuz: »Termin wahrnehmen« (Randevuya gitmek / randevuyu takip etmek). Rahat ve samimi bir ortamda günlük hayatta randevu alma, erteleme ve randevuya gitme üzerine Almanca pratik yapıyoruz.\n\nDilerseniz çay, kahve, kek veya başka küçük ikramlar getirebilirsiniz. Çay, kahve, içecekler ve küçük atıştırmalıklar burada da sağlanmaktadır. Katılım için ön kayıt gereklidir – keyifli ve sıcak bir öğleden sonra için sizi bekliyoruz!",
+    "wasErwartetSieTr": [
+      "Birlikte Almanca konuşma ve pratik – Konu: »Termin wahrnehmen« (Randevuya gitmek)",
+      "9 Ocak 2027 Cumartesi, 14:00 – 16:00 arası · Bahnhofstr. 22, 35576 Wetzlar",
+      "Çay, kahve, içecek ve küçük atıştırmalıklar (ikram getirmek serbesttir)",
+      "Samimi ve açık bir ortam (kayıt gereklidir)"
+    ],
+    "fuerWenTr": "Birlikte Almanca pratik yapmak, sohbet etmek ve keyifli bir öğleden sonra geçirmek isteyen her yaştan ve kültürden kadın ve erkekler davetlidir (kayıt gereklidir)."
   }
 ]

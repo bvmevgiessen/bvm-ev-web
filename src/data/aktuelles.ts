@@ -466,6 +466,22 @@ const BUILTIN_UPCOMING_EVENTS: EventItem[] = [
       'FeG Wetzlar ve Tafel Wetzlar işbirliğiyle: Sembolik düşük bir katkı payıyla sıcak yemek, sohbet, çocuklar için oyun köşesi ve dayanışma (31.12.2026 ve her ayın son Cumartesi günü). Kayıt gerekmez!',
     link: '/events/iss-mit-wetzlar-2026',
   },
+  {
+    id: 'sprachcafe-januar-2027',
+    title: 'Sprachcafé – Thema: Termin wahrnehmen',
+    titleTr: 'Dil Kafesi (Sprachcafé) – Konu: Randevuya Gitmek',
+    date: '2027-01-09T14:00:00',
+    location: 'Bahnhofstr. 22, 35576 Wetzlar',
+    locationTr: 'Bahnhofstr. 22, 35576 Wetzlar',
+    category: 'SOZIALES',
+    categoryTr: 'TOPLUMSAL',
+    image: 'https://images.unsplash.com/photo-1706403615881-d83dc2067c5d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+    description:
+      'Gemeinsam Deutsch sprechen, lernen und sich austauschen! Samstag, 9. Januar 2027 (14:00 – 16:00 Uhr) zum Thema »Termin wahrnehmen«. Für Tee, Kaffee, Getränke und kleine Snacks ist gesorgt – bringt gerne auch Kleinigkeiten mit. Anmeldung erforderlich!',
+    descriptionTr:
+      'Birlikte Almanca konuşmak, öğrenmek ve sohbet etmek için buluşuyoruz! 9 Ocak 2027 Cumartesi (14:00 – 16:00), konu: »Termin wahrnehmen«. Çay, kahve ve küçük atıştırmalıklar hazır olacaktır. Kayıt gereklidir!',
+    link: '/events/sprachcafe-januar-2027',
+  },
 ];
 
 const LEGACY_ASSET_MAP: Record<string, string> = {
