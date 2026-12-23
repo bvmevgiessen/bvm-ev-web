@@ -19,9 +19,20 @@ interface PartnerLogoProps {
   fallback: string;
   logoUrl?: string;
   className?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
 }
 
-export default function PartnerLogo({ name, fallback, logoUrl, className = '' }: PartnerLogoProps) {
+export default function PartnerLogo({
+  name,
+  fallback,
+  logoUrl,
+  className = '',
+  alt,
+  width,
+  height,
+}: PartnerLogoProps) {
   const [hasError, setHasError] = React.useState(false);
 
   // If we have a logoUrl and it hasn't errored out, try to render the real image logo
@@ -30,8 +41,11 @@ export default function PartnerLogo({ name, fallback, logoUrl, className = '' }:
       <div className={`flex items-center justify-center w-full h-16 p-2 bg-white rounded-2xl ${className}`}>
         <img 
           src={logoUrl} 
-          alt={name} 
-          className="max-h-full max-w-full object-contain filter hover:brightness-105 transition-all duration-300"
+          alt={alt ?? name}
+          width={width}
+          height={height}
+          loading="lazy"
+          className="max-h-full max-w-full w-auto h-auto object-contain filter hover:brightness-105 transition-all duration-300"
           onError={() => setHasError(true)}
           referrerPolicy="no-referrer"
         />

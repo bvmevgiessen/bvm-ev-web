@@ -711,9 +711,47 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-0 border-t border-white/10 pt-8 text-center text-slate-300 text-xs">
-        <p>© {currentYear} Bildung und Verständigung Mittelhessen e.V. Alle Rechte vorbehalten.</p>
-        <p className="mt-2">Made with ❤️ for the community.</p>
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="border-t border-white/10 py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="text-center sm:text-left space-y-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-teal-300">
+              Mitgliedschaft / Netzwerk
+            </p>
+            <p className="text-sm text-slate-300 leading-relaxed max-w-xl">
+              Mitglied im{' '}
+              <a
+                href="https://www.rze-verband.de/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white font-semibold underline decoration-teal-300/60 underline-offset-4 hover:text-teal-300 transition-colors inline-flex items-center gap-1"
+              >
+                Regionalverband für Zivilgesellschaftliches Engagement (RZE)
+                <ExternalLink size={13} aria-hidden="true" className="shrink-0" />
+              </a>
+            </p>
+          </div>
+          <a
+            href="https://www.rze-verband.de/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Zur Website des Regionalverbands für Zivilgesellschaftliches Engagement (RZE)"
+            className="bg-white rounded-xl px-4 py-2.5 inline-flex items-center justify-center shrink-0 shadow-sm hover:shadow-md transition-shadow"
+          >
+            <img
+              src="/assets/aistudio/rze-logo_1de89687.png"
+              alt="Logo: Regionalverband für Zivilgesellschaftliches Engagement (RZE)"
+              width={434}
+              height={130}
+              loading="lazy"
+              className="h-9 w-auto object-contain"
+            />
+          </a>
+        </div>
+
+        <div className="border-t border-white/10 pt-8 text-center text-slate-300 text-xs">
+          <p>© {currentYear} Bildung und Verständigung Mittelhessen e.V. Alle Rechte vorbehalten.</p>
+          <p className="mt-2">Made with ❤️ for the community.</p>
+        </div>
       </div>
 
       <LegalModal 

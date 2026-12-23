@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Target, Eye, ShieldCheck, Users, Heart, Flower, Gamepad2, Stars } from 'lucide-react';
+import { Target, Eye, Flower, Gamepad2, Stars, ExternalLink } from 'lucide-react';
 import PuzzleBackground from './PuzzleBackground';
 import SafeImage from './SafeImage';
 
@@ -97,6 +97,54 @@ export default function About() {
             </div>
           </motion.div>
         </div>
+
+        {/* Mitgliedschaft & Verbände */}
+        <motion.div
+          id="mitgliedschaft"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="scroll-mt-24 mb-24 rounded-3xl bg-slate-50 border border-slate-100 p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
+        >
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-teal-text mb-3">
+              Verbände &amp; Netzwerke
+            </p>
+            <h3 className="text-2xl md:text-3xl font-extrabold text-brand-navy mb-3">
+              Mitgliedschaft &amp; Verbände
+            </h3>
+            <p className="text-slate-600 leading-relaxed mb-5">
+              Bildung und Verständigung Mittelhessen e.V. ist Mitglied im Regionalverband für Zivilgesellschaftliches Engagement (RZE).
+            </p>
+            <a
+              href="https://www.rze-verband.de/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-brand-teal-text hover:text-brand-teal-text-hover transition-colors underline decoration-brand-teal-text/40 underline-offset-4"
+            >
+              Zur Website von rze-verband.de
+              <ExternalLink size={15} aria-hidden="true" />
+            </a>
+          </div>
+
+          <a
+            href="https://www.rze-verband.de/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Zur Website des Regionalverbands für Zivilgesellschaftliches Engagement (RZE)"
+            className="bg-white rounded-2xl border border-slate-200/80 px-6 py-4 shadow-sm hover:shadow-md transition-shadow shrink-0 inline-flex items-center justify-center"
+          >
+            <img
+              src="/assets/aistudio/rze-logo_1de89687.png"
+              alt="Logo: Regionalverband für Zivilgesellschaftliches Engagement (RZE)"
+              width={434}
+              height={130}
+              loading="lazy"
+              className="h-12 md:h-14 w-auto object-contain"
+            />
+          </a>
+        </motion.div>
 
         {/* Community Activities */}
         <div className="bg-slate-900 rounded-[3rem] p-12 md:p-20 text-white relative overflow-hidden" data-surface="dark">

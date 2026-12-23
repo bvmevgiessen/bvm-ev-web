@@ -4,6 +4,16 @@ import PartnerLogo from './PartnerLogo';
 export default function Partners() {
   const partners = [
     { 
+      name: 'RZE — Regionalverband für Zivilgesellschaftliches Engagement', 
+      location: 'Mitgliedschaft',
+      logo: '/assets/aistudio/rze-logo_1de89687.png',
+      url: 'https://www.rze-verband.de/',
+      fallback: 'RZE',
+      alt: 'Logo: Regionalverband für Zivilgesellschaftliches Engagement (RZE)',
+      width: 434,
+      height: 130
+    },
+    { 
       name: 'Stiftung Dialog und Bildung', 
       location: 'Berlin',
       logo: 'https://wsrv.nl/?url=https://sdub.de/wp-content/uploads/2022/09/sdub-logo.svg&w=400&fit=contain',
@@ -132,7 +142,15 @@ export default function Partners() {
               className="group relative bg-slate-50/50 p-10 rounded-[2rem] border border-slate-100 hover:border-brand-teal/20 hover:bg-white hover:shadow-xl transition-all duration-500 text-center block"
             >
               <div className="h-24 flex items-center justify-center mb-6 transition-all duration-500">
-                <PartnerLogo name={partner.name} fallback={partner.fallback} logoUrl={partner.logo} className="scale-95 group-hover:scale-100 transition-transform duration-300" />
+                <PartnerLogo
+                  name={partner.name}
+                  fallback={partner.fallback}
+                  logoUrl={partner.logo}
+                  alt={partner.alt}
+                  width={partner.width}
+                  height={partner.height}
+                  className="scale-95 group-hover:scale-100 transition-transform duration-300"
+                />
               </div>
               <h3 className="font-bold text-brand-navy mb-1 leading-tight text-sm md:text-base">{partner.name}</h3>
               <p className="text-[11px] font-bold text-slate-600 uppercase tracking-[0.2em]">{partner.location}</p>
