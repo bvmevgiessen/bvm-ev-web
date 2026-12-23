@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-19T22:20:00.000000+00:00",
+  "generatedAt": "2026-12-23T21:20:00.000000+00:00",
   "lastUpdated": {
     "news": "2026-12-19T22:20:00.000000+00:00",
-    "events": "2026-12-17T13:20:00.000000+00:00",
+    "events": "2026-12-23T21:20:00.000000+00:00",
     "blogs": "2026-09-27T10:35:45.641643+00:00"
   },
   "news": [
@@ -439,6 +439,16 @@
       "image": "https://images.unsplash.com/photo-1675647699232-76b8f533b006?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
       "description": "Gemeinsam mit FeG Wetzlar und der Tafel Wetzlar: Warme Mahlzeit zu einem geringen Beitrag, Begegnung, gute Gespräche & Spielecke für Kinder in der Wetzlarer Tafel „Mahlzeit“ (Bahnhofstr. 7) – am 31.12.2026 (12:00–15:00 Uhr) sowie jeden letzten Samstag im Monat. Ohne Anmeldung!",
       "link": "/events/iss-mit-wetzlar-2026"
+    },
+    {
+      "id": "sprachcafe-januar-2027",
+      "title": "Sprachcafé – Thema: Termin wahrnehmen",
+      "date": "2027-01-09T14:00:00",
+      "location": "Bahnhofstr. 22, 35576 Wetzlar",
+      "category": "SOZIALES",
+      "image": "https://images.unsplash.com/photo-1706403615881-d83dc2067c5d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "description": "Gemeinsam Deutsch sprechen, lernen und sich austauschen! Samstag, 9. Januar 2027 (14:00 – 16:00 Uhr) zum Thema »Termin wahrnehmen«. Für Tee, Kaffee, Getränke und kleine Snacks ist gesorgt – bringt gerne auch Kleinigkeiten mit. Anmeldung erforderlich!",
+      "link": "/events/sprachcafe-januar-2027"
     }
   ],
   "blogs": [
