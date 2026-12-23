@@ -6,6 +6,15 @@ import PartnerLogo from './PartnerLogo';
 export default function CommunityPulse() {
   const partners = [
     { 
+      name: 'RZE — Regionalverband für Zivilgesellschaftliches Engagement', 
+      fallback: 'RZE',
+      logo: '/assets/aistudio/rze-logo_1de89687.png',
+      url: 'https://www.rze-verband.de/',
+      alt: 'Logo: Regionalverband für Zivilgesellschaftliches Engagement (RZE)',
+      width: 434,
+      height: 130
+    },
+    { 
       name: 'Forum für Interkulturellen Dialog e.V.', 
       fallback: 'FID',
       logo: 'https://wsrv.nl/?url=https://static.wixstatic.com/media/2d6f92_4fbacb17f90f4b1e9d9267509d322be9~mv2.png/v1/fill/w_406,h_144,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Fid%20Logo.png&w=400&fit=contain'
@@ -97,15 +106,36 @@ export default function CommunityPulse() {
         </div>
 
         <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10">
-          {partners.map((partner) => (
-            <motion.div 
-              key={partner.name}
-              whileHover={{ scale: 1.03, y: -2 }}
-              className="p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-teal/20 hover:bg-white hover:shadow-xl transition-all duration-300 min-w-[200px]"
-            >
-              <PartnerLogo name={partner.name} fallback={partner.fallback} logoUrl={partner.logo} />
-            </motion.div>
-          ))}
+          {partners.map((partner) =>
+            partner.url ? (
+              <motion.a
+                key={partner.name}
+                href={partner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Zur Website von ${partner.name}`}
+                whileHover={{ scale: 1.03, y: -2 }}
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-teal/20 hover:bg-white hover:shadow-xl transition-all duration-300 min-w-[200px] block"
+              >
+                <PartnerLogo
+                  name={partner.name}
+                  fallback={partner.fallback}
+                  logoUrl={partner.logo}
+                  alt={partner.alt}
+                  width={partner.width}
+                  height={partner.height}
+                />
+              </motion.a>
+            ) : (
+              <motion.div 
+                key={partner.name}
+                whileHover={{ scale: 1.03, y: -2 }}
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-brand-teal/20 hover:bg-white hover:shadow-xl transition-all duration-300 min-w-[200px]"
+              >
+                <PartnerLogo name={partner.name} fallback={partner.fallback} logoUrl={partner.logo} />
+              </motion.div>
+            )
+          )}
         </div>
       </div>
     </section>
