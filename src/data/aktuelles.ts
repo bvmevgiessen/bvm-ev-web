@@ -44,6 +44,7 @@ export interface NewsItem {
   };
   customSectionTitle?: string;
   customSectionContent?: string;
+  privacyNotice?: string;
 }
 
 export interface EventItem {
@@ -144,7 +145,82 @@ const NEUNZIGER_PARTY_COVER_URL =
 const WEIHNACHTSAKTION_COVER_URL =
   'https://images.unsplash.com/photo-1593504049359-74330189a345?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
 
+const ISS_MIT_COVER_URL =
+  'https://images.unsplash.com/photo-1675647699232-76b8f533b006?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
+
 const BUILTIN_VEREINS_NEWS: NewsItem[] = [
+  {
+    id: 'news-iss-mit-wetzlar-2026',
+    sourceEventId: 'iss-mit-wetzlar-2026',
+    category: 'Soziales & Gemeinschaft',
+    date: '2026-12-31T12:00:00',
+    title: 'Jahresausklang mit »Iss mit!« in der Wetzlarer Tafel: Warme Suppe, Begegnung & Gemeinschaft',
+    image: ISS_MIT_COVER_URL,
+    gallery: [
+      {
+        url: '/assets/iss_mit_serve_edit.jpg',
+        title: 'Gemeinsame Suppenausgabe vor dem BVM-Banner',
+        caption: 'Hand in Hand schenkten die Ehrenamtlichen am 31. Dezember 2026 frisch gekochte warme Suppe mit Zitronenscheiben an die Gäste aus.',
+      },
+      {
+        url: '/assets/aistudio/1_c7615e5f.jpeg',
+        title: 'Helferteam rund um den Suppenwagen',
+        caption: 'Gemeinsamer Einsatz von BVM e.V., FeG Wetzlar und der Wetzlarer Tafel in den Räumen der »Mahlzeit« in der Bahnhofstraße 7.',
+      },
+      {
+        url: '/assets/iss_mit_side_edit.jpg',
+        title: 'Warme Mahlzeit direkt an die Besucher überreicht',
+        caption: 'Unter bunten Girlanden wurden Schale für Schale heiße Suppe und freundliche Worte geteilt.',
+      },
+      {
+        url: '/assets/iss_mit_queue_edit.jpg',
+        title: 'Reger Zulauf und herzliche Stimmung',
+        caption: 'Viele Nachbarinnen, Nachbarn und Familien nutzten den Jahresausklang für eine warme Mahlzeit und gute Gespräche.',
+      },
+      {
+        url: '/assets/iss_mit_guest_edit.jpg',
+        title: 'Begegnung auf Augenhöhe bei der Ausgabe',
+        caption: 'Am Suppenwagen blieb immer Zeit für ein kurzes Gespräch und ein herzliches Miteinander.',
+      },
+      {
+        url: '/assets/aistudio/4_b2552bb3.jpeg',
+        title: 'Volle Suppentöpfe und gemütliche Tischrunden',
+        caption: 'Während im Vordergrund die heiße Suppe dampfte, tauschten sich die Gäste an den Tischen vor der »Iss mit!«-Pinnwand aus.',
+      },
+      {
+        url: '/assets/aistudio/5_daf3549d.jpeg',
+        title: 'Lebendige Gemeinschaft im geschmückten Tafelladen',
+        caption: 'Jung und Alt kamen zwischen bunten Girlanden zusammen – ein offener Treffpunkt für alle Generationen.',
+      },
+      {
+        url: '/assets/aistudio/7_73ee79f9.jpeg',
+        title: 'Gut besuchte Tische beim Silvester-Treffen',
+        caption: 'Vom Mittag bis in den Nachmittag hinein war die Wetzlarer Tafel »Mahlzeit« bis auf den letzten Platz belebt.',
+      },
+      {
+        url: '/assets/aistudio/8_a13a2ec5.jpeg',
+        title: 'Gemeinsames Essen für Groß und Klein',
+        caption: 'Auch Familien und Kinder fühlten sich beim gemeinsamen Mittagessen in entspannter Atmosphäre rundum willkommen.',
+      },
+    ],
+    location: 'Wetzlarer Tafel „Mahlzeit“, Bahnhofstr. 7, 35576 Wetzlar',
+    shortText:
+      'Am 31. Dezember 2026 kamen zahlreiche Menschen aus Wetzlar und Umgebung zum Jahresausklang bei »Iss mit! – Mahlzeit und Gemeinschaft in der Wetzlarer Tafel« zusammen. Gemeinsam mit der Freien Evangelischen Gemeinde (FeG Wetzlar) und der Wetzlarer Tafel teilte unser Team warme Suppe, gute Gespräche und gelebte Nachbarschaftshilfe.',
+    customSectionTitle: 'Gemeinsam ins neue Jahr: Wärme teilen & Türen öffnen',
+    customSectionContent:
+      'In den bunt geschmückten Räumen der Wetzlarer Tafel »Mahlzeit« in der Bahnhofstraße 7 herrschte am Silvestertag von 12:00 bis 15:00 Uhr eine offene und herzliche Atmosphäre.\n\nEhrenamtliche Helferinnen und Helfer gaben gemeinsam frisch zubereitete warme Suppe mit Zitronenscheiben an Besucherinnen, Besucher und Familien aus. An den voll besetzten Tischen wurde miteinander gegessen, gelacht und das Jahr in Gemeinschaft ausgeklungen – genau dafür steht »Iss mit!« seit 2011: für Begegnung auf Augenhöhe und starken Zusammenhalt in Wetzlar.',
+    highlights: [
+      'Rückblick auf den Jahresausklang von »Iss mit!« am 31. Dezember 2026 (12:00 – 15:00 Uhr) in der Wetzlarer Tafel »Mahlzeit«.',
+      'Gemeinsame Aktion von FeG Wetzlar, Wetzlarer Tafel e.V. und Bildung und Verständigung Mittelhessen e.V. (BVM e.V.).',
+      'Frische warme Suppe, offene Begegnung und volle Tische in bunt geschmückter, herzlicher Atmosphäre.',
+      'Regelmäßige Fortsetzung: Das »Iss mit! Café« findet jeden letzten Samstag im Monat statt (nächster Termin: 30. Januar 2027, 14:00 – 16:00 Uhr).',
+    ],
+    speech:
+      '»Gemeinsam mehr als nur eine Mahlzeit teilen – wenn Menschen aus Wetzlar am letzten Tag des Jahres an einem Tisch zusammenkommen, spürt man, wie wertvoll echte Gemeinschaft ist.«',
+    privacyNotice:
+      'Aus Datenschutzgründen wurden einige der gezeigten Bilder bearbeitet, um die Privatsphäre abgebildeter Personen zu schützen.',
+    persons: [],
+  },
   {
     id: 'news-weihnachtsaktion-film-pizza-2026',
     sourceEventId: 'weihnachtsaktion-film-pizza-2026',

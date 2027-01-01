@@ -20,7 +20,8 @@ import {
   Film,
   Calendar,
   Clock,
-  Info
+  Info,
+  ShieldCheck
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Card3D from '../components/aktuelles/Card3D';
@@ -237,6 +238,15 @@ export default function AktuellesPage() {
                         </p>
                       )}
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">{n.shortText}</p>
+                      {n.privacyNotice && (
+                        <p className="mt-3 inline-flex items-start gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-snug text-slate-600">
+                          <ShieldCheck size={13} className="mt-0.5 shrink-0 text-brand-teal-text" aria-hidden="true" />
+                          <span>
+                            <strong className="font-semibold text-brand-navy">Datenschutzhinweis:</strong>{' '}
+                            {n.privacyNotice}
+                          </span>
+                        </p>
+                      )}
                       
                       {/* Card Footer: Mehr erfahren + Ticket-Button + Teilen-Button */}
                       <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-4 flex-wrap">
@@ -459,6 +469,19 @@ export default function AktuellesPage() {
                   fallbackImage={openNews.image}
                   title={openNews.title}
                 />
+
+                {openNews.privacyNotice && (
+                  <div
+                    role="note"
+                    className="flex items-start gap-2.5 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs sm:text-sm leading-relaxed text-slate-700"
+                  >
+                    <ShieldCheck size={17} className="mt-0.5 shrink-0 text-brand-teal-text" aria-hidden="true" />
+                    <p>
+                      <strong className="font-bold text-brand-navy">Datenschutzhinweis:</strong>{' '}
+                      {openNews.privacyNotice}
+                    </p>
+                  </div>
+                )}
 
                 {openNews.location && (
                   <p className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600">
