@@ -3069,7 +3069,7 @@ finalhandler@^2.1.0:
     parseurl "^1.3.3"
     statuses "^2.0.1"
 
-firebase@^13.4.0:
+firebase@^13.5.1:
   version "13.5.1"
   resolved "https://registry.yarnpkg.com/firebase/-/firebase-13.5.1.tgz#afc6cf65ed6c488c9bfc9305a7da8eb26eda760f"
   integrity sha512-xNH0fYknwGxctmTjY34Zvfhwzup9NqCCZH7G93eGeBmsQ9SRdEtYQ0RtqVzYy+IbCftVbwoREsfnc2Ko3qLRFg==
